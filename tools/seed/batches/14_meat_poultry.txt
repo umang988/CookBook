@@ -1,0 +1,91 @@
+# Batch 14 - meat cuts, poultry, game, offal and deli meats (cuisine-specific cured meats live in their cuisine batch).
+# --- chicken
+whole_chicken|Whole chicken|full chicken,roast chicken|meat|trimmed,butterflied,roasted
+chicken_breast|Chicken breast|breast fillet|meat|cubed,sliced,strips,butterflied,grilled
+chicken_thighs|Chicken thighs|thigh fillets,boneless thighs|meat|deboned,cubed,grilled
+chicken_drumsticks|Chicken drumsticks|leg pieces,chicken legs|meat|grilled,roasted
+chicken_wings|Chicken wings|wings,wingettes|meat|grilled,roasted
+chicken_lollipop|Chicken lollipop||meat||=marinated,fried
+chicken_liver|Chicken liver|chicken kaleji|meat||=cleaned,cut_into_pieces,fried
+chicken_gizzard|Chicken gizzards|pota,gizzard|meat||=cleaned,pressure_cooked,cut_into_pieces
+chicken_feet|Chicken feet|chicken paws|meat||=cleaned,boiled
+chicken_sausages|Chicken sausages||meat||=whole,sliced,fried,grilled
+chicken_salami|Chicken salami||meat||=sliced
+chicken_nuggets|Chicken nuggets|frozen nuggets|meat||=fried
+country_chicken|Country chicken|desi murgi,nati koli,naatu kozhi|meat
+smoked_chicken|Smoked chicken||meat||=sliced,shredded
+# --- other poultry & game birds
+turkey|Turkey|whole turkey|meat|roasted
+turkey_breast|Turkey breast||meat|sliced,roasted
+turkey_mince|Turkey mince|ground turkey|meat||=cleaned,marinated,fried
+duck|Duck|whole duck,batakh|meat|roasted
+duck_breast|Duck breast|magret|meat||=trimmed,sliced,fried,roasted
+goose|Goose||meat|roasted
+quail|Quail|bater|meat|butterflied,grilled
+squab|Pigeon|squab,kabootar|meat|roasted
+guinea_fowl|Guinea fowl||meat|roasted
+# --- lamb & sheep
+lamb|Lamb|lamb meat,bhed ka gosht,sheep meat|meat
+lamb_chops|Lamb chops|lamb cutlets|meat|trimmed,grilled
+leg_of_lamb|Leg of lamb|lamb leg,raan|meat|deboned,butterflied,roasted
+lamb_shoulder|Lamb shoulder||meat|deboned,roasted,shredded
+lamb_shanks|Lamb shanks|lamb nalli|meat|roasted
+lamb_mince|Lamb mince|ground lamb,minced lamb|meat||=cleaned,marinated,fried
+rack_of_lamb|Rack of lamb|lamb rack|meat|trimmed,roasted
+# --- goat (mutton) cuts & offal
+mutton_chops|Mutton chops|champ,mutton ribs|meat|marinated,fried
+mutton_leg|Mutton leg|goat leg,raan mutton|meat|roasted
+mutton_liver|Mutton liver|kaleji,kaleja|meat||=cleaned,cut_into_pieces,fried
+brain|Brain|bheja,maghaz,magaz meat|meat||=cleaned,boiled,fried
+kidneys|Kidneys|gurda|meat||=cleaned,cut_into_pieces
+trotters|Trotters|paya,goat trotters,lamb trotters|meat||=cleaned,pressure_cooked
+marrow_bones|Marrow bones|nalli,bone marrow|meat||=cleaned,pressure_cooked
+tripe|Tripe|boti,ojri,botti|meat||=cleaned,pressure_cooked,cut_into_pieces
+heart|Heart|dil,goat heart|meat||=cleaned,cut_into_pieces
+tongue|Tongue|beef tongue,zubaan|meat||=boiled,peeled,sliced
+beef_liver|Beef liver|ox liver|meat||=cleaned,sliced,fried
+goat_on_the_bone|Goat meat on the bone|bakra gosht,curry cut mutton|meat
+# --- beef & veal
+beef|Beef|beef meat,bade ka gosht|meat
+ground_beef|Ground beef|beef mince,minced beef,hamburger meat|meat||=cleaned,marinated,fried
+ribeye|Ribeye steak|rib eye,scotch fillet|meat||=trimmed,grilled,sliced
+sirloin|Sirloin steak|strip steak,new york strip|meat||=trimmed,grilled,sliced
+tenderloin|Beef tenderloin|fillet steak,filet mignon|meat||=trimmed,grilled,sliced,roasted
+flank_steak|Flank steak||meat||=marinated,grilled,sliced
+skirt_steak|Skirt steak|arrachera|meat||=marinated,grilled,sliced
+brisket|Brisket|beef brisket|meat|smoked,roasted,sliced
+chuck|Beef chuck|chuck roast,braising steak|meat|cubed
+short_ribs|Short ribs|beef short ribs,galbi|meat|marinated,grilled
+oxtail|Oxtail||meat|cut_into_pieces
+beef_shin|Beef shin|shank,osso buco|meat|cut_into_pieces
+stewing_beef|Stewing beef|beef stew meat,diced beef|meat|cubed
+roast_beef|Roast beef slices|deli roast beef|meat||=sliced
+veal|Veal||meat|cubed
+veal_cutlets|Veal cutlets|veal escalopes,schnitzel meat|meat||=trimmed,butterflied,fried
+buffalo_meat|Buffalo meat|carabeef,buff,water buffalo meat|meat
+bison|Bison||meat|minced
+# --- pork
+pork|Pork|pork meat|meat
+pork_belly|Pork belly|samgyeopsal,streaky pork|meat|cubed,sliced,roasted
+pork_shoulder|Pork shoulder|pork butt,boston butt|meat|cubed,roasted,shredded
+pork_loin|Pork loin||meat|sliced,roasted
+pork_tenderloin|Pork tenderloin|pork fillet|meat|sliced,roasted
+pork_chops|Pork chops||meat|trimmed,grilled,fried
+pork_ribs|Pork ribs|spare ribs,baby back ribs|meat|marinated,grilled,roasted
+ground_pork|Ground pork|pork mince,minced pork|meat||=cleaned,marinated,fried
+breakfast_sausages|Pork sausages|breakfast sausages,breakfast links|meat||=whole,sliced,fried,grilled
+bacon|Bacon|streaky bacon,bacon strips,bacon rashers|meat||=chopped,fried,grilled,strips,crumbled
+back_bacon|Back bacon|canadian bacon,rashers|meat||=fried,grilled,chopped
+ham|Ham|cooked ham,deli ham,ham slices|meat||=sliced,cubed,chopped,strips
+ham_hock|Ham hock|pork hock,pork knuckle,eisbein|meat|smoked,shredded
+pigs_trotters|Pig's trotters|pork trotters,pig feet|meat||=cleaned,boiled
+pastrami|Pastrami||meat||=sliced
+deli_turkey|Turkey slices|deli turkey,smoked turkey|meat||=sliced,torn
+meatballs|Meatballs|frozen meatballs|meat||=fried,roasted,warm
+burger_patties|Burger patties|beef patties|meat||=grilled,fried
+# --- game & other
+wild_boar|Wild boar|jungli suar|meat|cubed
+kangaroo|Kangaroo||meat|sliced
+frog_legs|Frog legs|cuisses de grenouille|meat||=cleaned,fried
+snails|Snails|escargots|seafood||=drained,cleaned
+soup_bones|Soup bones|stock bones,bones for stock|meat||=cleaned,roasted,boiled

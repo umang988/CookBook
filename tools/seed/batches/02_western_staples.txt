@@ -1,0 +1,141 @@
+# Batch 02 - everyday Western staples (UK, US, Australia...): vegetables, salad leaves, herbs, dairy, pantry.
+# --- vegetables
+zucchini|Zucchini|courgette,green zucchini|vegetable|spiralized,roasted,grilled,strips
+yellow_squash|Yellow squash|summer squash,yellow zucchini|vegetable|grilled,roasted
+butternut_squash|Butternut squash|butternut pumpkin|vegetable|cubed,roasted,mashed
+acorn_squash|Acorn squash||vegetable|halved,roasted
+spaghetti_squash|Spaghetti squash||vegetable||=halved,roasted,shredded
+celery|Celery|celery sticks,celery stalks|vegetable|trimmed,strips
+celeriac|Celeriac|celery root|vegetable|cubed,mashed,roasted
+leek|Leek|leeks|vegetable|trimmed,rinsed
+asparagus|Asparagus|asparagus spears|vegetable|trimmed,blanched,grilled,roasted,steamed
+globe_artichoke|Globe artichoke|artichoke|vegetable||=trimmed,halved,steamed,boiled,grilled
+brussels_sprouts|Brussels sprouts|brussel sprouts|vegetable|trimmed,halved,roasted,shredded
+red_cabbage|Red cabbage|purple cabbage|vegetable|shredded,cored
+savoy_cabbage|Savoy cabbage||vegetable|shredded,cored
+snow_peas|Snow peas|mangetout,chinese pea pods|vegetable|trimmed,blanched,julienned
+sugar_snap_peas|Sugar snap peas|snap peas|vegetable|trimmed,blanched
+fennel_bulb|Fennel bulb|florence fennel,finocchio|vegetable|cored,roasted,shredded,wedges
+parsnip|Parsnip|parsnips|vegetable|roasted,mashed
+turnip|Turnip|shalgam,shalgum|vegetable|cubed,mashed
+swede|Swede|rutabaga,yellow turnip|vegetable|cubed,mashed
+kohlrabi|Kohlrabi|knol khol,ganth gobhi,monji|vegetable|cubed,julienned
+cherry_tomatoes|Cherry tomatoes|cherry tomato|vegetable||=whole,halved,roasted
+roma_tomatoes|Roma tomatoes|plum tomatoes|vegetable|deseeded,roasted
+beefsteak_tomato|Beefsteak tomato||vegetable|deseeded
+green_tomato|Green tomato|unripe tomato|vegetable|fried
+red_bell_pepper|Red bell pepper|red capsicum|vegetable|deseeded,julienned,roasted,strips,grilled
+yellow_bell_pepper|Yellow bell pepper|yellow capsicum|vegetable|deseeded,julienned,roasted,strips,grilled
+orange_bell_pepper|Orange bell pepper|orange capsicum|vegetable|deseeded,julienned,roasted,strips
+baby_potatoes|Baby potatoes|new potatoes,chhote aloo|vegetable|halved,roasted,wedges
+baking_potatoes|Baking potatoes|russet potatoes,jacket potatoes,idaho potatoes|vegetable|wedges,roasted,mashed,fried
+waxy_potatoes|Waxy potatoes|red potatoes,salad potatoes|vegetable|halved,cubed
+cremini_mushrooms|Cremini mushrooms|chestnut mushrooms,brown mushrooms,baby bella|vegetable|halved,roasted
+portobello_mushrooms|Portobello mushrooms|portobello,portabella|vegetable|grilled,roasted
+corn_on_the_cob|Corn on the cob|corn cob,bhutta,butta|vegetable||=whole,boiled,grilled,roasted,cut_into_pieces
+mixed_vegetables|Mixed vegetables|frozen mixed vegetables,mixed veg|vegetable||=boiled,steamed,thawed
+frozen_peas|Frozen peas||vegetable||=thawed,boiled,steamed,mashed
+radishes_red|Red radishes|salad radishes|vegetable|sliced,halved,trimmed
+alfalfa_sprouts|Alfalfa sprouts||vegetable||=whole,rinsed
+bean_sprouts|Bean sprouts|mung bean sprouts,moong sprouts,fangavela mag|vegetable||=rinsed,blanched,whole
+# --- salad leaves & greens
+lettuce|Lettuce|salad leaf|leafy_green|torn,shredded
+iceberg_lettuce|Iceberg lettuce|iceberg|leafy_green|torn,shredded
+romaine_lettuce|Romaine lettuce|cos lettuce,romaine|leafy_green|torn
+butter_lettuce|Butter lettuce|butterhead lettuce,bibb lettuce,boston lettuce|leafy_green|torn
+mixed_salad_leaves|Mixed salad leaves|salad greens,mesclun,spring mix|leafy_green|torn
+rocket|Rocket|arugula,roquette,rucola|leafy_green|torn
+watercress|Watercress||leafy_green|torn
+kale|Kale|curly kale|leafy_green|torn,shredded
+swiss_chard|Swiss chard|chard,silverbeet,rainbow chard|leafy_green|shredded
+collard_greens|Collard greens|collards,haak|leafy_green|shredded
+baby_spinach|Baby spinach||leafy_green|torn
+lambs_lettuce|Lamb's lettuce|corn salad,mache|leafy_green
+microgreens|Microgreens||leafy_green||=whole,washed
+# --- aromatics
+red_onion|Red onion|purple onion|aromatic|rings,wedges
+white_onion|White onion|safed pyaz|aromatic|rings
+yellow_onion|Yellow onion|brown onion|aromatic|rings,wedges
+pearl_onions|Pearl onions|baby onions,cocktail onions,button onions|aromatic||=peeled,whole,halved,roasted
+fresh_red_chilli|Fresh red chilli|red chili,lal hari mirch|aromatic||=whole,slit,chopped,finely_chopped,deseeded,paste
+garlic_cloves_roasted|Roasted garlic||aromatic||=whole,mashed,paste
+# --- herbs
+parsley|Parsley|flat-leaf parsley,italian parsley,curly parsley|herb
+basil|Basil|sweet basil,italian basil,genovese basil|herb
+oregano|Oregano|dried oregano,oregano leaves,origano|herb||=whole,crushed,chopped
+thyme|Thyme|fresh thyme,thyme sprigs|herb||=whole,chopped,torn
+rosemary|Rosemary|rosemary sprigs|herb||=whole,chopped,finely_chopped
+sage|Sage|sage leaves|herb||=whole,chopped,torn,fried
+marjoram|Marjoram||herb
+chives|Chives||herb||=chopped,finely_chopped
+# --- dried herbs & powders
+mixed_herbs|Mixed herbs|dried mixed herbs|ground_spice
+dried_parsley|Dried parsley|parsley flakes|ground_spice
+dried_basil|Dried basil||ground_spice
+dried_thyme|Dried thyme||ground_spice
+dried_rosemary|Dried rosemary||ground_spice||=whole,crushed
+garlic_powder|Garlic powder|lehsun powder|ground_spice
+onion_powder|Onion powder|pyaz powder|ground_spice
+paprika|Paprika|sweet paprika|ground_spice
+cayenne_pepper|Cayenne pepper|cayenne|ground_spice
+chilli_flakes|Red chilli flakes|chilli flakes,chili flakes,red pepper flakes,crushed red pepper|ground_spice
+white_pepper|White pepper powder|white pepper,safed mirch|ground_spice
+celery_salt|Celery salt||ground_spice||=
+seasoning_salt|Seasoned salt|season-all|ground_spice||=
+lemon_pepper|Lemon pepper seasoning|lemon pepper|ground_spice||=
+# --- dairy & eggs
+skimmed_milk|Skimmed milk|skim milk,low-fat milk,toned milk|dairy||=boiled,warm,chilled
+heavy_cream|Heavy cream|double cream,whipping cream,heavy whipping cream|dairy||=whipped,whisked,chilled
+single_cream|Single cream|light cream,cooking cream|dairy||=whisked,chilled
+sour_cream|Sour cream||dairy||=whisked,chilled
+greek_yogurt|Greek yogurt|greek yoghurt,strained yogurt|dairy||=whisked,chilled
+flavoured_yogurt|Flavoured yogurt|fruit yogurt|dairy||=chilled
+unsalted_butter|Unsalted butter||dairy||=melted,softened,chilled,cubed,room_temperature
+salted_butter|Salted butter||dairy||=melted,softened,chilled,cubed,room_temperature
+evaporated_milk|Evaporated milk||dairy||=
+half_and_half|Half-and-half||dairy||=
+whipped_cream|Whipped cream|whipped topping,squirty cream|dairy||=chilled
+cream_cheese|Cream cheese|philadelphia|cheese||=softened,room_temperature,whipped
+egg_yolk|Egg yolk|yolk,egg yolks|egg||=beaten,whisked,room_temperature
+egg_white|Egg white|egg whites|egg||=whisked,beaten,whipped,room_temperature
+quail_eggs|Quail eggs|quail egg,bater ke ande|egg||=boiled,peeled,fried
+duck_eggs|Duck eggs|duck egg,batak ke ande|egg
+# --- sour
+lime|Lime|limes,green lime|souring||=juiced,zested,halved,wedges,sliced
+lemon_zest|Lemon zest|lemon rind,lemon peel|souring||=grated
+lemon_juice_bottled|Bottled lemon juice||souring||=
+apple_cider_vinegar|Apple cider vinegar|cider vinegar,acv|souring
+malt_vinegar|Malt vinegar||souring
+# --- oils
+canola_oil|Canola oil|rapeseed oil|oil_fat
+corn_oil|Corn oil|maize oil|oil_fat
+cooking_spray|Cooking spray|oil spray|oil_fat
+shortening|Vegetable shortening|shortening,crisco,vanaspati,dalda|oil_fat||=melted,chilled
+lard|Lard|pork fat|oil_fat||=melted
+margarine|Margarine||oil_fat||=melted,softened
+# --- pantry & condiments
+mayonnaise|Mayonnaise|mayo|sauce
+yellow_mustard|Yellow mustard|american mustard,prepared mustard|sauce
+barbecue_sauce|Barbecue sauce|bbq sauce|sauce
+ranch_dressing|Ranch dressing|ranch|sauce
+thousand_island|Thousand Island dressing||sauce
+honey_mustard|Honey mustard||sauce
+hot_dog_relish|Sweet pickle relish|relish|pickle
+dill_pickles|Dill pickles|gherkins,pickled cucumbers|pickle
+peanut_butter|Peanut butter|crunchy peanut butter,smooth peanut butter|pantry
+jam|Jam|fruit jam,preserves|pantry
+marmalade|Marmalade|orange marmalade|pantry
+maple_syrup|Maple syrup||sweetener
+corn_syrup|Corn syrup|light corn syrup,glucose syrup|sweetener
+breadcrumbs|Breadcrumbs|bread crumbs,dried breadcrumbs|bread||=whole,toasted
+croutons|Croutons||bread||=whole,crushed
+crackers|Crackers|cream crackers,saltines,salted biscuits|bread||=whole,crushed
+popcorn_kernels|Popcorn kernels|popcorn,makai dana|grain||=whole
+granola|Granola||grain||=whole,crushed
+cornflakes|Cornflakes|corn flakes|grain||=whole,crushed
+canned_tomatoes|Canned tomatoes|tinned tomatoes,chopped tomatoes,crushed tomatoes|vegetable||=crushed,pureed,drained,chopped
+canned_corn|Canned sweet corn|tinned sweetcorn|vegetable||=drained,rinsed
+potato_chips|Potato chips|crisps,wafers|pantry||=whole,crushed
+french_fries|French fries|fries,chips,frozen fries|vegetable||=fried,roasted
+hash_browns|Hash browns||vegetable||=fried,roasted
+ice_cubes|Ice cubes|ice|pantry||=whole,crushed

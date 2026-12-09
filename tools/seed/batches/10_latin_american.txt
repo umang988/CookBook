@@ -1,0 +1,114 @@
+# Batch 10 - Mexico, Central America, South America (Peru, Brazil, Argentina, Colombia...), the Caribbean.
+# --- fresh chillies & aromatics
+jalapeno|Jalapeño|jalapeno pepper,jalapeño chilli|aromatic||=whole,slit,sliced,chopped,finely_chopped,deseeded,roasted,grilled
+serrano|Serrano chilli|serrano pepper|aromatic||=whole,chopped,finely_chopped,deseeded,roasted
+poblano|Poblano pepper|poblano|vegetable||=roasted,peeled,deseeded,strips,chopped
+anaheim|Anaheim pepper|new mexico chile|vegetable||=roasted,peeled,deseeded,chopped
+habanero|Habanero|habanero chilli|aromatic||=whole,deseeded,finely_chopped,pureed
+aji_amarillo|Ají amarillo|aji amarillo,yellow chilli pepper|aromatic||=deseeded,chopped,paste
+rocoto|Rocoto|manzano pepper|aromatic||=deseeded,chopped
+cubanelle|Cubanelle pepper|italian frying pepper|vegetable|deseeded,strips
+pickled_jalapenos|Pickled jalapeños|jalapeños en escabeche|pickle||=sliced,chopped,drained
+chipotle_in_adobo|Chipotles in adobo|chipotle peppers in adobo sauce|sauce||=whole,chopped,pureed
+# --- dried chillies
+ancho|Ancho chilli|ancho chile,dried poblano|whole_spice||=whole,deseeded,toasted,soaked,pureed
+guajillo|Guajillo chilli|guajillo|whole_spice||=whole,deseeded,toasted,soaked,pureed
+pasilla|Pasilla chilli|chile negro|whole_spice||=whole,deseeded,toasted,soaked
+chipotle|Chipotle chilli|dried chipotle,morita|whole_spice||=whole,soaked,ground
+arbol|Chile de árbol|arbol chile|whole_spice||=whole,toasted,ground
+mulato|Mulato chilli||whole_spice||=whole,deseeded,toasted,soaked
+cascabel|Cascabel chilli||whole_spice||=whole,toasted,soaked
+chipotle_powder|Chipotle powder|ground chipotle|ground_spice||=
+ancho_powder|Ancho chilli powder||ground_spice||=
+chili_powder_blend|Chili powder blend|american chili powder,tex-mex chili powder|ground_spice||=
+taco_seasoning|Taco seasoning|fajita seasoning|ground_spice||=
+adobo_seasoning|Adobo seasoning||ground_spice||=
+sazon|Sazón|sazon seasoning|ground_spice||=
+achiote|Annatto seeds|achiote,annatto,sindoor seeds,latkan|whole_spice||=whole,soaked,ground
+achiote_paste|Achiote paste|recado rojo|sauce
+mexican_oregano|Mexican oregano||herb||=whole,crushed
+epazote|Epazote||herb
+ceylon_cinnamon|Ceylon cinnamon|canela,true cinnamon,mexican cinnamon|whole_spice
+jerk_seasoning|Jerk seasoning|jamaican jerk spice|ground_spice||=
+jerk_marinade|Jerk marinade|jerk paste|sauce
+# --- vegetables & fruit used as veg
+tomatillo|Tomatillo|green tomato husk,tomate verde|vegetable||=whole,halved,roasted,boiled,pureed
+avocado|Avocado|butter fruit,makhanphal,aguacate|fruit||=halved,pitted,mashed,sliced,diced,cubed
+nopales|Nopales|cactus paddles,nopalitos|vegetable||=trimmed,strips,diced,grilled,boiled
+ripe_plantain|Ripe plantain|maduro,sweet plantain|fruit||=sliced,fried,mashed,roasted
+hearts_of_palm|Hearts of palm|palmito|pickle||=sliced,drained
+huitlacoche|Huitlacoche|corn smut,corn truffle|vegetable||=chopped,fried
+squash_blossoms|Squash blossoms|zucchini flowers,flor de calabaza|vegetable||=whole,cleaned,torn,fried
+boniato|Boniato|cuban sweet potato,white sweet potato|vegetable|boiled,mashed,fried
+callaloo|Callaloo|jamaican callaloo|leafy_green
+ackee|Ackee|canned ackee|fruit||=drained,boiled
+breadfruit|Breadfruit|ulu,kadachakka|vegetable|roasted,boiled,fried
+cherimoya|Cherimoya|chirimoya|fruit
+lucuma|Lucuma powder|lúcuma|baking
+# --- beans & corn
+black_beans|Black beans|frijoles negros,turtle beans|dal|drained,rinsed,mashed
+pinto_beans|Pinto beans|frijoles pintos|dal|drained,rinsed,mashed
+refried_beans|Refried beans|frijoles refritos|pantry||=warm
+green_pigeon_peas|Green pigeon peas|gandules,gungo peas,hara toor,tuvar lilva,lilva,lili tuver,tuver na dana|dal|drained,boiled
+masa_harina|Masa harina|corn masa flour,maseca,nixtamalized corn flour|flour
+masa|Fresh masa|masa dough|flour
+hominy|Hominy|pozole corn,maiz mote|grain||=drained,rinsed,boiled
+cornmeal|Cornmeal|yellow cornmeal,makki ka dalia|grain
+corn_husks|Corn husks|hojas para tamales|pantry||=soaked
+arepa_flour|Arepa flour|harina pan,precooked corn flour|flour
+quinoa|Quinoa|quinoa seeds|grain||=rinsed,cooked,toasted
+amaranth_seeds|Amaranth seeds|rajgira,ramdana,kiwicha,rajgaro|grain||=whole,dry_roasted,cooked
+chia_seeds|Chia seeds|chia|nut_seed||=whole,soaked,ground
+# --- breads, wraps, snacks
+corn_tortillas|Corn tortillas||bread||=warm,toasted,fried,strips,torn
+tortilla|Flour tortillas|tortilla,tortillas,wheat tortillas,wraps|bread||=warm,toasted,halved,strips
+tostadas|Tostadas|tostada shells|bread||=whole,warm
+taco_shells|Taco shells|hard taco shells|bread||=whole,warm
+tortilla_chips|Tortilla chips|nachos,totopos|bread||=whole,crushed
+chicharron|Chicharrón|pork rinds,pork crackling|meat||=crumbled,whole
+cheese_bread_mix|Cassava cheese bread mix|pao de queijo mix|flour
+farofa|Farofa|toasted cassava flour,farinha de mandioca|flour||=toasted
+# --- sauces, salsas, condiments
+salsa_verde|Salsa verde|green salsa,tomatillo salsa|sauce
+salsa_roja|Salsa roja|red salsa,salsa|sauce
+pico_de_gallo|Pico de gallo|salsa fresca|sauce
+guacamole|Guacamole||sauce
+mole_paste|Mole paste|mole poblano,mole negro|sauce
+enchilada_sauce|Enchilada sauce||sauce
+hot_sauce|Hot sauce|tabasco,louisiana hot sauce,valentina,cholula|sauce
+chimichurri|Chimichurri||sauce
+aji_sauce|Ají verde|aji sauce,green peruvian sauce|sauce
+huancaina|Huancaína sauce|salsa huancaina|sauce
+sofrito|Sofrito|recaito|sauce
+mojo|Mojo sauce|mojo criollo|sauce
+adobo_sauce|Adobo sauce||sauce
+dulce_de_leche|Dulce de leche|cajeta,manjar|sweetener
+panela|Panela|piloncillo,rapadura,chancaca|sweetener||=grated,crushed,melted
+agave|Agave syrup|agave nectar|sweetener
+# --- dairy & cheese
+queso_fresco|Queso fresco|fresh cheese|cheese||=crumbled,cubed
+cotija|Cotija|queso cotija,añejo cheese|cheese||=crumbled,grated
+oaxaca|Oaxaca cheese|quesillo|cheese||=shredded,torn,melted
+queso_blanco|Queso blanco|queso para freir,frying cheese|cheese||=cubed,fried,sliced
+panela_cheese|Panela cheese|queso panela|cheese||=cubed,grilled,sliced
+chihuahua|Chihuahua cheese|queso menonita|cheese
+monterey_jack|Monterey Jack|jack cheese,pepper jack|cheese
+crema|Mexican crema|crema mexicana,crema fresca|dairy||=whisked,chilled
+requeijao|Requeijão|brazilian cream cheese|cheese
+queijo_coalho|Queijo coalho|grilling cheese|cheese||=grilled,cubed
+# --- meat & fish
+mexican_chorizo|Mexican chorizo|fresh chorizo|meat||=crumbled,fried
+carne_seca|Carne seca|machaca,dried beef|meat||=shredded,soaked
+cecina|Cecina||meat||=sliced,grilled
+# --- drinks & sweets
+tequila|Tequila||drink
+mezcal|Mezcal||drink
+rum|Rum|dark rum,white rum|drink
+cachaca|Cachaça|cachaca|drink
+pisco|Pisco||drink
+yerba_mate|Yerba mate|mate|drink
+horchata|Horchata||drink||=chilled
+mexican_chocolate|Mexican chocolate|abuelita,chocolate de mesa|baking||=grated,chopped,melted
+guava_paste|Guava paste|goiabada,pasta de guayaba|pantry||=sliced,cubed
+cream_of_coconut|Cream of coconut|coco lopez|pantry
+tamarind_pods|Tamarind pods|sweet tamarind,tamarindo|fruit||=peeled,soaked,pulp

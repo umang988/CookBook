@@ -1,0 +1,85 @@
+# Batch 15 - fruits and dried fruits of the world.
+# --- citrus
+orange|Orange|santra,narangi,oranges|fruit|segmented,juiced,zested,wedges
+mandarin|Mandarin|tangerine,clementine,satsuma,kinnow|fruit|segmented,juiced,zested
+sweet_lime|Sweet lime|mosambi,mausambi,musambi|fruit|segmented,juiced
+blood_orange|Blood orange||fruit|segmented,juiced,zested
+grapefruit|Grapefruit||fruit|segmented,juiced,halved
+pomelo|Pomelo|chakotra,bombay grapefruit,pummelo|fruit|segmented
+kumquat|Kumquat||fruit||=whole,halved,sliced
+bilimbi|Bilimbi|irumban puli,bilin,tree sorrel|souring||=whole,sliced,juiced
+orange_zest|Orange zest|orange peel,orange rind|fruit||=grated
+# --- berries & small fruit
+strawberries|Strawberries|strawberry|fruit|hulled,halved,sliced,pureed
+raspberries|Raspberries|raspberry|fruit||=whole,mashed,pureed
+blueberries|Blueberries|blueberry|fruit||=whole,mashed,pureed
+blackberries|Blackberries|blackberry|fruit||=whole,mashed,pureed
+cranberries|Cranberries|fresh cranberries|fruit||=whole,chopped,cooked
+cape_gooseberry|Cape gooseberry|physalis,rasbhari,golden berry|fruit||=whole,halved
+gooseberries|Gooseberries|european gooseberry|fruit||=whole,cooked
+redcurrants|Redcurrants|red currants|fruit||=whole
+blackcurrants|Blackcurrants|black currants|fruit||=whole,cooked
+mulberries|Mulberries|shahtoot|fruit||=whole,mashed
+cherries|Cherries|sweet cherries,cherry|fruit|pitted,halved
+grapes|Grapes|green grapes,angoor,draksh|fruit||=whole,halved,juiced
+black_grapes|Black grapes|red grapes,kale angoor|fruit||=whole,halved,juiced
+jamun|Jamun|java plum,black plum,jambul,jambu|fruit||=whole,pitted,pulp
+phalsa|Phalsa|falsa|fruit||=whole,pulp
+karonda|Karonda|karvanda,carissa|fruit||=whole,halved,deseeded
+ber|Ber|indian jujube,bor,elandai|fruit||=whole,pitted
+# --- melons
+watermelon|Watermelon|tarbooz,tarbuj,kalingad,tarbuch|fruit|cubed,juiced,deseeded
+muskmelon|Muskmelon|kharbuja,cantaloupe,rockmelon,sakkar teti,teti|fruit|cubed,deseeded
+honeydew|Honeydew melon|honeydew|fruit|cubed,deseeded
+# --- tropical
+papaya|Papaya|papita,ripe papaya,papaiyu|fruit|deseeded,cubed
+guava|Guava|amrood,amrud,peru,koyya,jamfal|fruit|deseeded,cubed,pulp
+chikoo|Chikoo|sapota,sapodilla,chiku|fruit|deseeded,pulp
+custard_apple|Custard apple|sitaphal,sharifa,sugar apple,seetaphal,sitafal|fruit||=pulp,deseeded
+ripe_jackfruit|Ripe jackfruit|pakka kathal,chakka pazham,phanas,fanas|fruit||=deseeded,chopped,pulp
+lychee|Lychee|litchi|fruit||=peeled,pitted,halved
+longan|Longan||fruit||=peeled,pitted
+rambutan|Rambutan||fruit||=peeled,pitted
+mangosteen|Mangosteen|mangustan|fruit||=peeled,segmented
+durian|Durian||fruit||=pulp
+dragon_fruit|Dragon fruit|pitaya,pitahaya,kamalam|fruit|cubed,halved
+passion_fruit|Passion fruit|maracuya|fruit||=halved,pulp
+kiwi|Kiwi|kiwifruit,chinese gooseberry|fruit|peeled,sliced
+persimmon|Persimmon|japani phal,sharon fruit,kaki|fruit|sliced
+star_fruit|Star fruit|carambola,kamrakh|fruit|sliced
+water_apple|Water apple|rose apple,jamrul,champakka,wax apple|fruit|sliced
+soursop|Soursop|graviola,hanuman phal,guanabana|fruit||=pulp,deseeded
+prickly_pear|Prickly pear|cactus pear,tuna fruit,nagphani|fruit|peeled
+tadgola|Ice apple|tadgola,nungu,taal,palm fruit|fruit||=peeled,chopped
+bael|Bael|bel,stone apple,bengal quince|fruit||=pulp
+wood_apple|Wood apple|kaith,kavath,velampazham|fruit||=pulp
+pink_guava|Pink guava||fruit|deseeded,cubed,pulp
+mango_pulp|Mango pulp|aamras,alphonso pulp,canned mango pulp|fruit||=chilled
+# --- temperate fruit
+pear|Pear|nashpati,pears|fruit|cored,boiled,grated
+peach|Peach|aadu,peaches|fruit|pitted,halved,grilled
+plum|Plum|plums,alubukhara fresh|fruit|pitted,halved
+apricot|Apricot|fresh apricots,khumani|fruit|pitted,halved
+nectarine|Nectarine||fruit|pitted,halved
+fresh_figs|Fresh figs|anjeer fresh,fig|fruit||=whole,halved,wedges,sliced
+rhubarb|Rhubarb||fruit||=trimmed,chopped,cooked
+green_apple|Green apple|granny smith|fruit|cored,grated,julienned
+red_apple|Red apple|gala,fuji,royal gala|fruit|cored
+canned_peaches|Canned peaches|peach slices in syrup|fruit||=drained,sliced
+canned_pineapple|Canned pineapple|pineapple chunks,pineapple rings|fruit||=drained,chopped
+fruit_cocktail|Fruit cocktail|canned mixed fruit|fruit||=drained
+maraschino_cherries|Glacé cherries|maraschino cherries,candied cherries,cocktail cherries|baking||=whole,halved,chopped
+# --- dried fruit
+prunes|Prunes|dried plums,aloo bukhara|dried_fruit|pitted
+dried_cranberries|Dried cranberries|craisins|dried_fruit
+dried_blueberries|Dried blueberries||dried_fruit
+golden_raisins|Golden raisins|sultanas,golden kishmish|dried_fruit|soaked
+currants|Currants|zante currants,dried currants|dried_fruit|soaked
+munakka|Munakka|black raisins,kali kishmish,large raisins|dried_fruit|deseeded,soaked
+dried_mango|Dried mango|mango slices dried|dried_fruit|chopped
+dry_dates|Dry dates|chhuara,kharik,kharek|dried_fruit|deseeded,soaked,powdered
+dried_pineapple|Dried pineapple||dried_fruit
+dried_kiwi|Dried kiwi||dried_fruit
+dried_papaya|Dried papaya|papaya cubes dried|dried_fruit
+dried_apple|Dried apple rings|apple chips|dried_fruit
+mixed_dried_fruit|Mixed dried fruit|trail mix,dry fruit mix|dried_fruit

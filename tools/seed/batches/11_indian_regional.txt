@@ -1,0 +1,175 @@
+# Batch 11 - more of India: South Indian, Bengali & Odia, Goan & Konkan, Kashmiri, North-East, Gujarati, Rajasthani,
+# Maharashtrian, Hyderabadi, Punjabi & Sindhi kitchens. (Indian fish and meat cuts are in batches 13 and 14.)
+# --- spices & masalas
+black_cumin|Black cumin seeds|shahi jeera,kala jeera,kashmiri jeera|whole_spice
+stone_flower|Stone flower|dagad phool,kalpasi,pathar ke phool|whole_spice||=whole,crushed,dry_roasted,ground
+marathi_moggu|Marathi moggu|kapok buds,lavang moggu|whole_spice||=whole,dry_roasted,ground
+radhuni|Radhuni|wild celery seeds,ajmod|whole_spice
+cubeb|Cubeb pepper|kebab chini,tailed pepper|whole_spice
+long_pepper|Long pepper|pippali,pipli,thippili|whole_spice
+nagkesar|Nagkesar|cobra saffron|whole_spice
+byadgi_chilli|Byadgi chilli|byadagi mirchi|whole_spice|deseeded,soaked,paste
+guntur_chilli|Guntur chilli|guntur sannam|whole_spice|deseeded,soaked,paste
+gundu_chilli|Gundu chilli|round chilli,mundu chilli|whole_spice|fried
+mathania_chilli|Mathania chilli||whole_spice|soaked,paste
+bhut_jolokia|Bhut jolokia|ghost pepper,raja mircha,naga chilli,king chilli|aromatic||=whole,slit,chopped,paste
+kanthari_chilli|Kanthari chilli|bird's eye chilli kerala|aromatic||=whole,crushed
+dalle_khursani|Dalle khursani|dalle chilli,cherry pepper sikkim|aromatic||=whole,chopped,paste
+curd_chillies|Curd chillies|mor milagai,majjige menasu,sandige mirchi|pickle||=fried
+kashmiri_ver|Kashmiri ver|spice cake ver|ground_spice||=crushed
+mawal|Mawal|cockscomb flower,dried mawal|whole_spice||=soaked
+ratanjot|Ratanjot|alkanet root|whole_spice||=whole,soaked
+kachri_powder|Kachri powder|wild melon powder|ground_spice||=
+curry_powder|Curry powder|madras curry powder|ground_spice||=
+bengali_garam_masala|Bengali garam masala|elaichi dalchini laung masala|ground_spice||=
+malvani_masala|Malvani masala||ground_spice||=
+kolhapuri_masala|Kolhapuri masala|kolhapuri kanda lasun masala|ground_spice||=
+kanda_lasun_masala|Kanda lasun masala|onion garlic masala|ground_spice||=
+chettinad_masala|Chettinad masala||ground_spice||=
+puliyogare_mix|Puliyogare mix|pulihora paste,tamarind rice mix|sauce
+bisi_bele_bath_powder|Bisi bele bath powder||ground_spice||=
+vangi_bath_powder|Vangi bath powder||ground_spice||=
+idli_podi|Idli podi|gunpowder,milagai podi,chutney powder|ground_spice||=
+paruppu_podi|Paruppu podi|dal powder|ground_spice||=
+pani_puri_masala|Pani puri masala|golgappa masala|ground_spice||=
+jaljeera|Jaljeera powder|jal jeera|ground_spice||=
+dabeli_masala|Dabeli masala||ground_spice||=
+dhansak_masala|Dhansak masala||ground_spice||=
+parsi_sambhar_masala|Parsi sambhar masala||ground_spice||=
+east_indian_bottle_masala|East Indian bottle masala|bottle masala|ground_spice||=
+recheado_masala|Recheado masala|rechad masala|sauce
+xacuti_masala|Xacuti masala||ground_spice||=
+cafreal_masala|Cafreal masala|cafreal paste|sauce
+achar_masala|Achar masala|pickle masala,methia masala,methiya masalo,athana no masalo|ground_spice||=
+chai_masala|Chai masala|tea masala|ground_spice||=
+thandai_masala|Thandai masala||ground_spice||=
+metkut|Metkut||ground_spice||=
+amritsari_masala|Amritsari fish masala|fish fry masala|ground_spice||=
+haleem_mix|Haleem mix|haleem dalia|grain||=soaked,pressure_cooked
+panchkuta|Panchkuta|ker sangri mix|vegetable||=soaked,boiled
+# --- vegetables & greens
+gongura|Gongura|ambadi,pitwa,roselle leaves,pulicha keerai|leafy_green
+colocasia_leaves|Colocasia leaves|arbi ke patte,alu vadi leaves,patra leaves,pathrode leaves,patra,alvi na pan|leafy_green||=washed,steamed,finely_chopped
+banana_stem|Banana stem|vazhaithandu,thor,kele ka tana|vegetable|cleaned,cubed
+sponge_gourd|Sponge gourd|gilki,nenua,ghiya tori,dhundul,galka|vegetable
+spiny_gourd|Spiny gourd|kantola,kakrol,kartoli,phagil|vegetable|halved,fried
+hyacinth_beans|Hyacinth beans|sem,valor,avarekai,avarekalu,papdi|vegetable|shelled,cut_into_pieces
+surti_papdi|Surti papdi|val papdi|vegetable|shelled,cut_into_pieces
+fresh_green_chickpeas|Green chickpeas|hara chana,choliya,chholia,harbhara,lila chana,jinjra|dal||=shelled,boiled,crushed
+green_garlic|Green garlic|hara lehsun,spring garlic,lilu lasan,lila lasan|aromatic||=chopped,finely_chopped,paste
+radish_greens|Radish leaves|mooli ke patte|leafy_green
+radish_pods|Radish pods|mogri,sangri radish,rat-tail radish|vegetable|cut_into_pieces
+malabar_spinach|Malabar spinach|poi saag,basale,mayalu|leafy_green
+agathi|Agathi leaves|agathi keerai,hummingbird tree leaves|leafy_green
+ponnanganni|Ponnanganni keerai|dwarf copperleaf|leafy_green
+chane_ka_saag|Chickpea greens|chane ka saag|leafy_green
+ker|Ker berries|kair,desert caper|vegetable||=soaked,boiled
+sangri|Sangri|khejri beans|vegetable||=soaked,boiled
+kachri|Kachri|wild cucumber|vegetable||=halved,soaked,paste
+lasoda|Lasoda|gunda,glue berries|pickle||=whole,pitted
+fiddlehead_ferns|Fiddlehead ferns|lingdi,dhekia,kasrod|leafy_green||=cleaned,cut_into_pieces,blanched
+mango_ginger|Mango ginger|amba haldi,aam ada,amba haldar|aromatic||=peeled,grated,julienned
+gondhoraj_lebu|Gondhoraj lemon|gandharaj lebu|souring||=juiced,zested,wedges
+neem_flowers|Neem flowers|vepampoo,bevu hoovu|herb||=whole,fried
+betel_leaves|Betel leaves|paan,paan ke patte,vettilai,vidyache pan|leafy_green||=whole,chopped,torn
+betel_nut|Betel nut|supari,areca nut|nut_seed||=sliced,crushed
+jackfruit_seeds|Jackfruit seeds|kathal ke beej,chakkakuru|vegetable||=boiled,peeled,roasted
+vathal|Sun-dried vegetables|vathal,vattal,sundakkai vathal,manathakkali vathal|vegetable||=fried,whole
+# --- pulses, grains, flours
+val_dal|Field bean dal|val dal,split hyacinth beans,val ni dal|dal
+vadiyan|Amritsari wadi|vadiyan,wadi,badi|dal||=whole,crushed,fried
+mangodi|Moong dal mangodi|mangodi,moong vadi|dal||=whole,fried,soaked
+bori|Bori|bengali lentil dumplings|dal||=whole,fried
+hara_vatana|Dried green peas|hara vatana,hare matar sukhe|dal
+gobindobhog_rice|Gobindobhog rice||grain
+ambemohar_rice|Ambemohar rice||grain
+jeerakasala_rice|Jeerakasala rice|kaima rice,seeraga samba|grain
+idli_rava|Idli rava|rice rava,cream of rice|grain||=washed,soaked
+red_poha|Red poha|red aval,red rice flakes|grain||=washed,soaked
+thick_poha|Thick poha|jada poha,mota poha|grain||=washed,soaked
+foxtail_millet|Foxtail millet|kangni,navane,thinai,korra|grain
+little_millet|Little millet|kutki,samai,saame|grain
+kodo_millet|Kodo millet|kodra,varagu,arikelu|grain
+proso_millet|Proso millet|chena,baragu,panivaragu|grain
+browntop_millet|Browntop millet|korale,andu korralu|grain
+sattu|Sattu|roasted gram flour,chana sattu|flour
+rajgira_flour|Amaranth flour|rajgira atta,ramdana atta,rajgara no lot|flour
+multigrain_atta|Multigrain flour|multigrain atta|flour
+urad_flour|Urad dal flour|urad atta,papad flour|flour
+idiyappam_flour|Idiyappam flour|string hopper flour,steamed rice flour|flour
+puttu_flour|Puttu flour|puttu podi|flour
+dosa_batter|Idli dosa batter|dosa batter,idli batter|pantry||=
+dhokla_flour|Dhokla flour|dhokla mix,handvo flour,dhokla no lot|flour
+fruit_salt|Fruit salt|eno|pantry||=
+alum|Alum|phitkari|pantry||=
+lime_paste|Slaked lime|chuna,edible lime|pantry||=
+# --- dairy
+chhena|Chhena|chenna,chena paneer,chena|dairy||=crumbled,mashed
+rabri|Rabri|rabdi|dairy||=chilled
+chakka|Chakka|shrikhand base,hung curd chakka|dairy||=whisked,chilled
+mishti_doi|Mishti doi|sweet curd|dairy||=chilled
+kalari|Kalari cheese|kalari,maish krej|cheese||=fried,sliced
+chhurpi|Chhurpi|durkha,himalayan cheese|cheese||=grated,soaked
+bandel|Bandel cheese||cheese
+lassi|Lassi|sweet lassi|drink||=chilled
+# --- pickles, chutneys, condiments
+mango_pickle|Mango pickle|aam ka achar,avakaya,kaduku manga,keri nu athanu,athanu|pickle||=whole,chopped
+lemon_pickle|Lemon pickle|nimbu ka achar,lime pickle|pickle||=whole,chopped
+mixed_pickle|Mixed pickle|mix achar|pickle||=whole,chopped
+green_chilli_pickle|Green chilli pickle|hari mirch ka achar|pickle||=whole,chopped
+garlic_pickle|Garlic pickle|lehsun ka achar|pickle||=whole
+gongura_pickle|Gongura pickle|gongura pachadi|pickle
+kasundi|Kasundi|bengali mustard sauce|sauce
+chhunda|Chhunda|grated mango sweet pickle,chunda|pickle
+methia_keri|Methia keri||pickle
+amla_murabba|Amla murabba|murabba|pickle||=whole,chopped
+gulkand|Gulkand|rose petal jam|pantry
+coconut_chutney|Coconut chutney|thengai chutney,nariyal chutney|sauce
+garlic_chutney|Dry garlic chutney|lehsun chutney,vada pav chutney,lasan ni chutney|sauce
+thecha|Thecha|mirchi thecha|sauce
+toddy_vinegar|Goan coconut vinegar|toddy vinegar,coconut vinegar|souring
+kokum_agal|Kokum agal|kokum concentrate|souring
+malabar_tamarind|Malabar tamarind|kudampuli,garcinia cambogia,fish tamarind|souring||=soaked,whole
+raw_tamarind|Raw tamarind|green tamarind,kacchi imli|souring||=paste,chopped
+fried_onions|Fried onions|birista,barista,crispy fried onions|aromatic||=whole,crushed
+# --- breads & snacks
+chapati|Chapati|roti,phulka,fulka,poli|bread||=warm,torn,shredded
+naan|Naan|nan,butter naan|bread||=warm,torn
+malabar_parotta|Malabar parotta|kerala porotta,lachha paratha,parotta|bread||=warm,shredded
+frozen_paratha|Frozen paratha|ready paratha|bread||=warm
+kulcha|Kulcha||bread||=warm
+bhakri|Bhakri|bhakar|bread||=warm,crumbled
+thepla|Thepla||bread||=warm
+bun_pav|Soft bun|bun,brun pav,maska bun|bread
+papdi|Chaat papdi|papdi,papri|bread||=whole,crushed
+pani_puri_shells|Pani puri shells|golgappe,puchka,gol gappe puri|bread||=whole,crushed
+bhujia|Bhujia|aloo bhujia,bikaneri bhujia|pantry||=whole
+namkeen_mix|Namkeen mixture|chivda,mixture,farsan|pantry||=whole
+khakhra|Khakhra||bread||=whole,crushed
+bhel_mix|Bhel mix|bhel puri mix|pantry||=whole
+falooda_sev|Falooda sev|falooda noodles|pasta_noodle||=boiled,chilled
+# --- sweets, flavourings
+edible_gum|Edible gum|gond,dink,acacia gum|baking||=fried,crushed
+gond_katira|Gond katira|tragacanth gum|baking||=soaked
+basil_seeds|Basil seeds|sabja,sabja seeds,tukmaria,falooda seeds|nut_seed||=soaked
+silver_leaf|Silver leaf|chandi ka varq,vark,varak|baking||=whole
+edible_camphor|Edible camphor|pachai karpooram,bhimseni kapur|baking||=crushed
+kewra_essence|Kewra essence|kewra extract|baking
+rose_syrup|Rose syrup|rooh afza,rose sherbet|sweetener
+khus_syrup|Khus syrup|vetiver syrup|sweetener
+kokum_syrup|Kokum syrup|kokum sharbat|sweetener
+jaggery_powder|Jaggery powder|gur powder|sweetener
+karupatti|Palm jaggery|karupatti,panam vellam,tal gur|sweetener||=grated,crushed,melted
+nolen_gur|Date palm jaggery|nolen gur,khejur gur,patali gur|sweetener||=grated,crushed,melted
+khand|Desi khand|khandsari,raw sugar|sweetener
+bura|Bura|tagar,boora sugar|sweetener
+gulab_jamun_mix|Gulab jamun mix||baking
+custard_powder|Custard powder||baking
+mukhwas|Sugar-coated fennel|saunf mix,mukhwas|pantry
+aam_papad|Aam papad|mango leather|dried_fruit||=chopped,torn
+filter_coffee|Filter coffee powder|south indian coffee,degree coffee|drink
+kahwa|Kashmiri kahwa|kahwa tea|drink
+pink_tea_leaves|Pink tea leaves|noon chai,sheer chai,gunpowder green tea|drink
+feni|Feni|cashew feni,coconut feni,urrak|drink
+axone|Axone|akhuni,fermented soybean|tofu||=whole,paste
+ngari|Ngari|fermented fish,shidal,sheedal|seafood||=whole,crushed

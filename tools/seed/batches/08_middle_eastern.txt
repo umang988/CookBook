@@ -1,0 +1,92 @@
+# Batch 08 - Levant, Turkey, Iran (Persia), Iraq, the Gulf, Israel, Armenia, Georgia, Caucasus.
+# --- spices & blends
+sumac|Sumac|sumak|ground_spice||=
+zaatar|Za'atar|zaatar,zatar,zahtar|ground_spice||=
+baharat|Baharat|seven spice,lebanese 7 spices|ground_spice||=
+aleppo_pepper|Aleppo pepper|pul biber,halaby pepper|ground_spice||=
+urfa_biber|Urfa pepper|urfa biber,isot|ground_spice||=
+dried_mint|Dried mint|nana,pudina powder|ground_spice||=crushed,powdered
+advieh|Advieh|persian spice mix|ground_spice||=
+dried_limes|Dried limes|loomi,black limes,omani limes|souring||=whole,crushed,ground
+barberries|Barberries|zereshk,zarishk|dried_fruit|soaked,fried
+dried_rose_petals|Dried rose petals|gulab pankhuri,rose buds|baking||=whole,crushed,powdered
+mahlab|Mahleb|mahlab,mahlepi|ground_spice||=
+mastic|Mastic|mastiha,mastic gum|baking||=crushed,powdered
+dukkah|Dukkah|duqqa|ground_spice||=
+shawarma_spice|Shawarma spice||ground_spice||=
+kofta_spice|Kofta spice||ground_spice||=
+hawaij|Hawaij|yemeni spice|ground_spice||=
+zhug|Zhug|schug,skhug|sauce
+# --- pastes, sauces, preserved
+tahini|Tahini|tahina,sesame paste|sauce
+pomegranate_molasses|Pomegranate molasses|dibs rumman,narsharab|sauce
+date_syrup|Date syrup|silan,dibs|sweetener
+grape_molasses|Grape molasses|pekmez|sweetener
+carob_molasses|Carob molasses|carob syrup,harrub|sweetener
+pepper_paste|Turkish pepper paste|biber salçası,red pepper paste|sauce
+muhammara|Muhammara||sauce
+hummus|Hummus|houmous,hommus|sauce
+baba_ganoush|Baba ganoush|baba ghanoush,mutabal|sauce
+labneh|Labneh|labne,strained yogurt cheese|dairy||=whisked,chilled
+ayran|Ayran|doogh,tan|drink||=chilled
+kashk|Kashk|qurut|dairy||=whisked
+toum|Toum|garlic sauce|sauce
+amba|Amba|mango pickle sauce|sauce
+preserved_lemons|Preserved lemons|salted lemons,citron confit|pickle||=chopped,rinsed,finely_chopped
+pickled_turnips|Pickled turnips|lift,torshi left|pickle||=sliced,strips
+torshi|Torshi|persian mixed pickles|pickle
+orange_blossom_water|Orange blossom water|orange flower water,mazaher|baking
+saffron_water|Saffron water|bloomed saffron|baking
+# --- cheese & dairy
+akkawi|Akkawi cheese|akawi|cheese
+nabulsi|Nabulsi cheese||cheese
+kashkaval|Kashkaval|kasar,kaşar|cheese
+beyaz_peynir|Turkish white cheese|beyaz peynir|cheese
+lighvan|Lighvan cheese||cheese
+kaymak|Kaymak|qashta,clotted milk cream|dairy||=chilled
+jameed|Jameed|dried yogurt balls|dairy||=soaked,crumbled,whisked
+# --- grains, legumes, breads
+bulgur|Bulgur|bulgur wheat,burghul|grain||=soaked,cooked,rinsed
+freekeh|Freekeh|frikeh,green roasted wheat|grain
+pearl_couscous|Pearl couscous|israeli couscous,giant couscous,ptitim|pasta_noodle||=boiled,toasted,cooked
+toasted_vermicelli|Toasted vermicelli|sh'arieh|pasta_noodle||=fried,boiled
+sabzi_herbs|Sabzi herb mix|sabzi khordan|herb
+dried_fava|Dried fava beans|ful,foul medames beans|dal|soaked,mashed
+split_fava|Split fava beans|bakla split|dal
+pita|Pita bread|pita,pitta,khubz|bread
+lavash|Lavash|lavosh|bread
+markook|Markook|saj bread,shrak|bread
+taboon|Taboon bread||bread
+simit|Simit|turkish sesame bagel|bread
+barbari|Barbari bread|nan-e barbari|bread
+sangak|Sangak bread||bread
+kataifi|Kataifi pastry|kunafa dough,kadayif,shredded phyllo|baking||=thawed,torn
+yufka|Yufka|turkish pastry sheets|baking||=thawed
+coarse_semolina|Coarse semolina|smeed|grain||=dry_roasted
+# --- vegetables, herbs, fruit
+purslane|Purslane|kulfa,ghol,luni|leafy_green
+mallow|Mallow leaves|molokhia,jute leaves,mulukhiyah|leafy_green||=chopped,finely_chopped,blanched
+vine_leaves|Vine leaves|grape leaves,dolma leaves|leafy_green||=rinsed,blanched,drained
+armenian_cucumber|Armenian cucumber|snake melon,kakri|vegetable|sliced
+kousa_squash|Kousa squash|lebanese zucchini,grey squash|vegetable|cored,halved
+sour_cherries|Sour cherries|morello cherries,albaloo|fruit|pitted
+dried_sour_cherries|Dried sour cherries||dried_fruit
+dried_mulberries|Dried mulberries||dried_fruit
+medjool_dates|Medjool dates|mejdool dates|dried_fruit|pitted
+loquat|Loquat|lokat|fruit|pitted
+quince|Quince|bihi,safarjal|fruit|cored,boiled
+unripe_grapes|Unripe grapes|ghooreh,verjuice grapes|souring
+verjuice|Verjuice|abghooreh|souring
+# --- meat
+sujuk|Sucuk|sujuk,turkish sausage|meat||=sliced,fried
+pastirma|Pastırma|basturma,pastirma|meat||=sliced
+kofta_mix|Kofta mix|kofta meat|meat||=minced,marinated,grilled
+doner_meat|Döner meat|doner kebab meat,shawarma meat|meat||=sliced,warm
+# --- sweets
+halva|Halva|halawa,tahini halva|baking||=crumbled,sliced
+lokum|Turkish delight|lokum,rahat lokum|baking
+pistachio_paste|Pistachio paste|pistachio cream|baking
+ghraybeh|Ghraybeh|ghorayeba|baking
+arabic_coffee|Arabic coffee|qahwa,gahwa|drink
+turkish_coffee|Turkish coffee||drink
+arak|Arak|raki,raki anise spirit|drink

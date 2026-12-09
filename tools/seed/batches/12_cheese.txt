@@ -1,0 +1,82 @@
+# Batch 12 - cheeses of the world not already in a cuisine batch (Italian 03, European 04, Middle Eastern 08,
+# Latin 10, Indian 11 hold their own).
+# --- everyday & processed
+cheese_slices|Cheese slices|processed cheese slices,cheese singles,american cheese|cheese||=whole,torn,melted
+cheese_spread|Cheese spread|spreadable cheese|cheese||=
+cheese_cubes|Cheese cubes|processed cheese cubes|cheese||=grated,cubed,melted
+string_cheese|String cheese|mozzarella sticks|cheese||=whole,torn
+cottage_cheese_western|Cottage cheese (Western)|cottage cheese curds|cheese||=drained,whisked
+blue_cheese|Blue cheese|blue cheese crumbles|cheese||=crumbled,softened
+smoked_cheese|Smoked cheese||cheese
+vegetarian_hard_cheese|Vegetarian hard cheese|parmesan-style vegetarian cheese|cheese
+colby|Colby||cheese
+colby_jack|Colby Jack||cheese
+brick_cheese|Brick cheese||cheese
+mexican_cheese_blend|Mexican cheese blend|taco cheese|cheese
+low_moisture_mozzarella|Low-moisture mozzarella|block mozzarella,dry mozzarella|cheese
+# --- Italy (more)
+caciocavallo|Caciocavallo||cheese
+stracchino|Stracchino|crescenza|cheese||=torn,softened
+robiola|Robiola||cheese
+ricotta_salata|Ricotta salata||cheese
+montasio|Montasio||cheese
+pecorino_sardo|Pecorino Sardo||cheese
+stracciatella|Stracciatella||cheese||=torn,room_temperature
+# --- France (more)
+munster|Munster||cheese
+morbier|Morbier||cheese
+saint_nectaire|Saint-Nectaire||cheese
+pont_leveque|Pont-l'Évêque|pont l'eveque|cheese
+epoisses|Époisses|epoisses|cheese
+brillat_savarin|Brillat-Savarin||cheese
+cantal|Cantal||cheese
+beaufort|Beaufort||cheese
+tomme|Tomme de Savoie|tomme|cheese
+mimolette|Mimolette||cheese
+bleu_dauvergne|Bleu d'Auvergne||cheese
+saint_agur|Saint Agur||cheese
+petit_suisse|Petit-suisse||cheese
+fromage_blanc|Fromage blanc||cheese||=whisked,chilled
+# --- Britain, Netherlands, Switzerland, Germany, Scandinavia
+caerphilly|Caerphilly||cheese
+cheshire|Cheshire cheese||cheese
+shropshire_blue|Shropshire Blue||cheese
+maasdam|Maasdam||cheese
+tete_de_moine|Tête de Moine|tete de moine|cheese||=sliced,grated
+sbrinz|Sbrinz||cheese
+vacherin|Vacherin||cheese
+butterkase|Butterkäse|butterkase|cheese
+limburger|Limburger||cheese
+cambozola|Cambozola||cheese
+vasterbotten|Västerbotten|vasterbotten|cheese
+prastost|Prästost|prastost|cheese
+# --- Spain & Portugal
+idiazabal|Idiazábal|idiazabal|cheese
+cabrales|Cabrales||cheese
+torta_del_casar|Torta del Casar||cheese
+murcia_al_vino|Murcia al Vino|drunken goat cheese|cheese
+zamorano|Zamorano||cheese
+serra_da_estrela|Serra da Estrela||cheese
+sao_jorge|São Jorge cheese|queijo sao jorge|cheese
+# --- Greece, Balkans, Caucasus, Middle East
+kasseri|Kasseri||cheese
+mizithra|Mizithra|myzithra|cheese
+manouri|Manouri||cheese
+kefalograviera|Kefalograviera||cheese
+anthotyros|Anthotyros||cheese
+sulguni|Sulguni|suluguni,georgian cheese|cheese
+imeruli|Imeruli||cheese
+jibneh|Jibneh arabieh|arabic white cheese|cheese
+shanklish|Shanklish|syrian aged cheese|cheese||=crumbled
+tulum|Tulum cheese||cheese
+mihalic|Mihaliç cheese|mihalic|cheese
+# --- Americas & Asia
+asadero|Asadero cheese|queso asadero|cheese
+queso_de_bola|Queso de bola|edam ball|cheese
+queijo_minas|Queijo Minas|minas cheese|cheese
+catupiry|Catupiry||cheese
+reggianito|Reggianito||cheese
+provoleta|Provoleta||cheese||=grilled,sliced
+queso_llanero|Queso llanero||cheese
+datshi|Datshi|bhutanese cheese|cheese
+yak_cheese|Yak cheese|yak milk cheese|cheese

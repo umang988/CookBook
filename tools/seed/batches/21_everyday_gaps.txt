@@ -1,0 +1,44 @@
+# Batch 21 - everyday items found missing in a review of batches 01-20.
+# --- vegetables & herbs
+black_carrots|Black carrots|kali gajar,purple carrots|vegetable|julienned
+baby_carrots|Baby carrots|carrot sticks|vegetable||=whole,halved,steamed,roasted
+english_cucumber|English cucumber|seedless cucumber,hothouse cucumber|vegetable|julienned,cubed
+persian_cucumbers|Persian cucumbers|mini cucumbers,baby cucumbers|vegetable|halved
+sweet_onion|Sweet onion|vidalia onion|aromatic|rings
+garlic_scapes|Garlic scapes||aromatic||=chopped,grilled
+wild_garlic|Wild garlic|ramsons,ramps,bear's garlic|leafy_green||=chopped,torn,paste
+purple_sweet_potato|Purple sweet potato||vegetable|cubed,mashed,roasted,steamed
+ajwain_leaves|Ajwain leaves|doddapatre,karpooravalli,mexican mint,indian borage|herb||=whole,chopped,fried
+lemon_balm|Lemon balm||herb
+lemon_verbena|Lemon verbena||herb
+summer_savory|Savory|summer savory,winter savory|herb
+culinary_lavender|Culinary lavender|dried lavender|herb||=whole,crushed
+edible_flowers|Edible flowers|nasturtium,pansies|herb||=whole,torn
+# --- fruit
+baby_banana|Baby banana|elaichi banana,yelakki,lady finger banana|fruit|sliced,mashed
+red_banana|Red banana|chenkadali,lal kela|fruit|sliced,mashed
+meyer_lemon|Meyer lemon||souring||=juiced,zested,sliced
+acai|Açaí|acai,acai berry pulp|fruit||=thawed,pureed
+fresh_anchovies|Fresh anchovies|nethili meen,kozhuva fresh,mandeli fresh|seafood|cleaned,fried
+# --- dairy
+buffalo_milk|Buffalo milk|bhains ka doodh,mhashicha dudh|dairy||=boiled,warm,chilled
+goat_milk|Goat milk|bakri ka doodh|dairy||=boiled,warm,chilled
+lactose_free_milk|Lactose-free milk||dairy||=warm,chilled
+colostrum_milk|Colostrum milk|kharvas,junnu,cheek,posu|dairy||=steamed
+dairy_whitener|Dairy whitener|everyday whitener,tea whitener|dairy||=
+# --- meat
+boneless_mutton|Boneless mutton|boneless goat meat,mutton boneless|meat|cubed
+# --- pulses & canned
+adzuki_beans|Adzuki beans|azuki beans,small red beans|dal
+great_northern_beans|Great Northern beans|white beans|dal|drained,rinsed
+canned_chickpeas|Canned chickpeas|tinned chickpeas,canned garbanzo beans|dal||=drained,rinsed,mashed
+canned_kidney_beans|Canned kidney beans|tinned kidney beans,canned rajma|dal||=drained,rinsed,mashed
+canned_black_beans|Canned black beans||dal||=drained,rinsed,mashed
+chitra_rajma|Chitra rajma|jammu rajma,speckled kidney beans|dal
+# --- pantry & sweets
+maggi_masala|Maggi masala|tastemaker,noodle masala|ground_spice||=
+instant_soup|Instant soup mix|soup powder,cup soup|pantry||=
+fryums|Fryums|fryms,papad fryums|pantry||=fried
+rasgulla|Rasgulla|rosogolla,canned rasgulla|baking||=whole,pressed,halved
+agra_petha|Agra petha|petha sweet,candied ash gourd|baking||=chopped
+elderflower_cordial|Elderflower cordial|elderflower syrup|drink

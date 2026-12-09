@@ -1,0 +1,369 @@
+# Built-in Method hints, most useful first.
+# A line with a capital can start a step; a line in lower case only continues one.
+# 2 to 8 words each, no full stop at the end. Checked by PhraseAssetTest.
+
+# --- Heating and tempering
+Heat the oil in a kadhai
+Heat the ghee in a pressure cooker
+Heat the oil in a pan
+Heat the ghee in a small pan
+Heat the oil in a pressure cooker
+Heat the butter in a pan
+Add the cumin seeds
+Add the mustard seeds
+Add the curry leaves
+Add a pinch of asafoetida
+Add the chopped onions
+Add the ginger-garlic paste
+Add the green chillies
+Add the chopped tomatoes
+Add the turmeric and chilli powder
+Add the spice powders
+Add salt to taste
+Add water as needed
+Add the garam masala
+Add the kasuri methi
+Add the lemon juice
+Add the cooked dal
+Add the boiled potatoes
+Add the soaked rice
+Add the vegetables
+Add the paneer cubes
+Add the cream
+Add the curd
+Add the coconut milk
+Add the tamarind water
+Add the jaggery
+Add the sugar
+Add hot water
+Add 1 cup of water
+Temper with mustard seeds and curry leaves
+Prepare the tadka
+Pour the tadka over the dal
+and let it crackle
+and let them crackle
+and let them splutter
+when the seeds splutter
+when it crackles
+
+# --- Cooking the masala
+Fry the onions until golden brown
+Sauté the onions until soft
+Sauté for a minute
+Cook the masala until oil separates
+Cook until the tomatoes turn mushy
+Cook until the raw smell goes
+Cover and cook on low heat
+Cover and cook for 10 minutes
+Cook covered for 5 minutes
+Cook uncovered until thick
+Simmer for 10 minutes
+Simmer on low heat
+Bring to a boil
+Lower the heat and simmer
+Stir well and cook for 2 minutes
+Mix well
+Mix everything well
+Mash lightly with the back of a ladle
+Taste and adjust the salt
+Turn off the heat
+Switch off the flame
+Let it rest for 5 minutes
+Let it cool completely
+Let it cool slightly
+Keep aside
+Remove from the heat
+Transfer to a serving bowl
+until golden brown
+until golden
+until light golden
+until soft
+until soft and translucent
+until translucent
+until the raw smell goes
+until oil separates
+until the oil separates from the masala
+until the tomatoes turn mushy
+until the tomatoes break down
+until the water is absorbed
+until the water evaporates
+until thick
+until it thickens
+until fragrant
+until aromatic
+until crisp
+until crisp and golden
+until cooked through
+until tender
+until fork tender
+until the dal is soft
+until it leaves the sides of the pan
+until bubbles appear
+until it starts boiling
+until the gravy thickens
+until done
+till golden brown
+till soft
+and mix well
+and stir well
+and cook for a minute
+and cook for 2 minutes
+and sauté for a minute
+and bring to a boil
+and simmer for 5 minutes
+and cover with a lid
+and keep aside
+and serve hot
+on low heat
+on medium heat
+on high heat
+on low flame
+on medium flame
+on high flame
+over medium heat
+over low heat
+stirring now and then
+stirring continuously
+stirring occasionally
+without stirring
+
+# --- Pressure cooking and dal
+Pressure-cook the dal with turmeric and salt
+Pressure-cook for 3 whistles
+Close the lid and cook
+Let the pressure drop on its own
+Open the cooker and stir well
+Whisk the dal until smooth
+Wash the dal 2 or 3 times
+for 3 whistles
+for 2 whistles
+for 4 whistles
+for 5 whistles
+for 1 whistle
+along with the water
+with turmeric and salt
+
+# --- Prep
+Wash and soak for 30 minutes
+Soak overnight in plenty of water
+Soak for 2 hours
+Wash the rice until the water runs clear
+Drain and keep aside
+Drain well
+Chop the onions finely
+Finely chop the onion and tomato
+Peel and cube the potatoes
+Peel and grate the carrots
+Cut into small pieces
+Cut into cubes
+Slit the green chillies
+Grate the ginger and garlic
+Crush the garlic
+Grind to a smooth paste
+Grind without water
+Blend into a smooth purée
+Make a smooth paste
+Boil the potatoes until soft
+Boil the potatoes and mash them
+Dry-roast on low heat
+Dry-roast the spices until fragrant
+Roast the peanuts and keep aside
+Toast the cumin and crush it
+Rinse and drain
+Wash and pat dry
+Clean and wash the greens
+Pick the leaves off the stems
+Blanch in boiling water for 2 minutes
+Shell the peas
+for 2 minutes
+for 5 minutes
+for 10 minutes
+for 15 minutes
+for 20 minutes
+for 30 minutes
+for a minute
+for a few seconds
+for 1 hour
+for a few hours
+in a kadhai
+in a pressure cooker
+in a heavy-bottomed pan
+in a mixing bowl
+in a blender
+in a mixer jar
+in batches
+in a single layer
+with a pinch of salt
+with chopped coriander
+with a ladle
+with the back of a spoon
+with a lid
+with a fork
+into a smooth paste
+into small pieces
+into thin slices
+into thin strips
+into a soft dough
+into a stiff dough
+into equal portions
+into a bowl
+as needed
+to taste
+without lumps
+
+# --- Finishing and serving
+Garnish with chopped coriander
+Garnish with fresh coriander leaves
+Garnish with grated coconut
+Garnish with chopped nuts
+Sprinkle chaat masala
+Squeeze over lemon juice
+Serve hot with
+Serve hot with rice or roti
+Serve with curd and pickle
+Serve with green chutney
+Serve warm
+Serve chilled
+Serve immediately
+Drizzle a spoon of ghee on top
+Top with a dollop of butter
+
+# --- Rotis, parathas and dough
+Knead into a soft dough
+Knead for 5 minutes
+Cover and rest for 20 minutes
+Divide the dough into equal balls
+Roll out into a thin circle
+Dust with dry flour
+Cook on a hot tawa
+Flip and cook the other side
+Apply ghee on both sides
+Press lightly with a spatula
+Stuff with the filling and seal
+until brown spots appear
+on both sides
+
+# --- Rice and biryani
+Rinse the rice 3 times
+Cook the rice until 90 percent done
+Drain the excess water
+Fluff with a fork
+Layer the rice and the gravy
+Seal the pot with foil
+Cook on dum for 20 minutes
+Mix gently so the grains don't break
+
+# --- Batters, frying and steaming
+Make a thick batter
+Make a smooth batter
+Ferment the batter overnight
+Grease the pan with oil
+Spread the batter thin
+Steam for 15 minutes
+Heat oil for deep frying
+Deep fry until golden and crisp
+Drain on kitchen paper
+Shallow fry on both sides
+Dip in the batter
+Coat well with the batter
+Fry in batches
+on a hot griddle
+
+# --- Sweets
+Roast the semolina until fragrant
+Add sugar and stir until it dissolves
+Cook until it leaves the pan
+Add cardamom powder
+Make a one-string syrup
+Boil the milk and reduce it
+Reduce the milk to half
+Soak the saffron in warm milk
+until the sugar dissolves
+until it reaches one-string consistency
+
+# --- Meat, fish and eggs
+Marinate for 30 minutes
+Marinate overnight in the fridge
+Pat dry with kitchen paper
+Season with salt and pepper
+Sear on high heat
+Brown the chicken on all sides
+Cut the chicken into pieces
+Clean and devein the prawns
+Grill for 5 minutes on each side
+Roast in the oven
+Rest the meat for 10 minutes
+Slice against the grain
+Beat the eggs with salt
+Boil the eggs for 10 minutes
+until the chicken is cooked through
+until the fish flakes easily
+on each side
+
+# --- Baking
+Preheat the oven to 180°C
+Preheat the oven to 200°C
+Grease and line a baking tin
+Sift the flour and baking powder
+Mix the dry ingredients
+Mix the wet ingredients
+Add the wet to the dry
+Whisk the eggs and sugar
+Cream the butter and sugar
+Melt the butter
+Fold in the flour gently
+Do not overmix
+Pour into the tin
+Bake for 30 to 35 minutes
+Bake until a skewer comes out clean
+Cool on a wire rack
+Dust with icing sugar
+Chill the dough for 30 minutes
+Brush with egg wash
+Let it rise in a warm place
+Punch down the dough
+Shape into a loaf
+until a skewer comes out clean
+until doubled in size
+until light and fluffy
+until well combined
+until just combined
+
+# --- Pasta, noodles and stir-fries
+Boil the pasta in salted water
+Cook until al dente
+Reserve a cup of pasta water
+Drain and toss with the sauce
+Toss everything together
+Boil the noodles and drain
+Rinse under cold water
+Stir-fry on high heat
+Stir-fry for 2 minutes
+Add the soy sauce
+Mix cornflour with water
+Add the cornflour slurry
+Sprinkle with spring onions
+Toss with the sauce
+until al dente
+until the sauce coats the pasta
+
+# --- Salads, soups and drinks
+Toss the salad
+Whisk together the dressing
+Drizzle with olive oil
+Blend until smooth
+Strain through a fine sieve
+Chill before serving
+Pour into glasses
+Top with ice cubes
+Bring the stock to a boil
+Blend with a hand blender
+Adjust the seasoning
+Simmer until reduced
+Boil the water with the tea leaves
+Add milk and sugar
+Strain into cups
+Brew for 3 minutes
+until smooth
+until reduced by half
+until frothy

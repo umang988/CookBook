@@ -1,0 +1,79 @@
+# Batch 13 - fish and seafood of the world, with Indian market names.
+# --- sea fish
+salmon|Salmon|salmon fillet,atlantic salmon|seafood|filleted,skinned,cubed,grilled,smoked
+trout|Trout|rainbow trout|seafood|filleted,deboned,grilled
+tuna|Tuna|tuna steak,kera,choora|seafood|cubed,sliced,grilled
+canned_tuna|Canned tuna|tinned tuna,tuna in brine,tuna in oil|seafood||=drained,crumbled
+canned_salmon|Canned salmon|tinned salmon|seafood||=drained,crumbled
+canned_sardines|Canned sardines|tinned sardines,sardines in oil|seafood||=drained,mashed,whole
+cod|Cod|cod fillet|seafood|filleted,skinned
+haddock|Haddock|smoked haddock|seafood|filleted,skinned,smoked
+pollock|Pollock|alaska pollock,coley,saithe|seafood|filleted
+hake|Hake||seafood|filleted
+halibut|Halibut||seafood|filleted,skinned
+sole|Sole|dover sole,lemon sole|seafood|filleted
+plaice|Plaice|flounder|seafood|filleted
+turbot|Turbot||seafood|filleted
+barramundi|Barramundi|bhetki,asian sea bass,koduva|seafood|filleted,scaled
+sea_bass|Sea bass|branzino,european sea bass,loup de mer|seafood|filleted,scaled,grilled
+sea_bream|Sea bream|dorade,gilt-head bream|seafood|scaled,filleted,grilled
+red_snapper|Red snapper|snapper,rane,chempalli|seafood|scaled,filleted
+grouper|Grouper|hamour,gobra|seafood|filleted,scaled
+mahi_mahi|Mahi-mahi|dorado,dolphinfish|seafood|filleted
+swordfish|Swordfish||seafood|cubed,grilled
+monkfish|Monkfish||seafood|filleted
+mackerel|Mackerel|atlantic mackerel|seafood|filleted,scaled,grilled
+indian_mackerel|Indian mackerel|bangda,bangude,ayala,aila|seafood|scaled,filleted,fried
+rawas|Indian salmon|rawas,threadfin,gurjali|seafood|filleted
+bombil|Bombay duck|bombil,bummalo|seafood|filleted,fried
+ribbon_fish|Ribbonfish|bale,baga,hairtail,vaala|seafood|cut_into_pieces,fried
+ladyfish|Ladyfish|kane,kilimeen,silver whiting|seafood|scaled,fried
+black_pomfret|Black pomfret|kala paplet,halwa fish|seafood|scaled,fried
+mullet|Mullet|grey mullet,boi,kanambu|seafood|scaled,filleted
+whiting|Whiting||seafood|filleted
+whitebait|Whitebait|baby fish|seafood||=whole,fried
+sprats|Sprats|brisling|seafood||=whole,fried,smoked
+smelt|Smelt|capelin|seafood||=whole,fried
+oil_sardines|Oil sardines|indian oil sardine,mathi chaala|seafood|scaled,cleaned,fried
+skipjack|Skipjack tuna|bonito|seafood|cubed
+shark|Shark|baby shark,mori,sura|seafood|cleaned,cut_into_pieces
+eel|Eel|freshwater eel|seafood|cleaned,cut_into_pieces,smoked
+# --- freshwater fish
+rohu|Rohu|rui,rohu fish|seafood|scaled,cut_into_pieces,fried
+katla|Katla|catla,bhakur|seafood|scaled,cut_into_pieces,fried
+hilsa|Hilsa|ilish,ilish maach,pulasa|seafood|scaled,cut_into_pieces,fried
+tilapia|Tilapia|jalebi fish|seafood|filleted,scaled
+catfish|Catfish|magur,singhi|seafood|cleaned,cut_into_pieces
+basa|Basa|pangasius,river cobbler,swai|seafood|filleted
+carp|Carp|common carp,mrigal|seafood|scaled,cut_into_pieces
+pearl_spot|Pearl spot|karimeen,green chromide|seafood|scaled,cleaned,fried
+pabda|Pabda|butter catfish|seafood|cleaned
+murrel|Murrel|snakehead,sol,viral,shol|seafood|scaled,cut_into_pieces
+perch|Perch|river perch,koi fish|seafood|scaled
+pike|Pike|zander,pike-perch|seafood|filleted
+# --- shellfish & molluscs
+tiger_prawns|Tiger prawns|jumbo prawns,king prawns,tiger shrimp|seafood|deveined,butterflied,grilled,shelled
+small_prawns|Small prawns|baby shrimp,kolambi small,jawla fresh|seafood|deveined,shelled
+crab|Crab|kekda,khekda,mud crab,blue crab|seafood|cleaned,cut_into_pieces,steamed
+crab_meat|Crab meat|lump crab meat|seafood||=whole,crumbled
+lobster|Lobster|rock lobster|seafood|halved,steamed,grilled
+langoustine|Langoustine|scampi,dublin bay prawns|seafood|halved,grilled
+crayfish|Crayfish|crawfish,crawdads|seafood|boiled,shelled
+mussels|Mussels|blue mussels,green-lipped mussels,kallummakkaya|seafood||=cleaned,steamed,shucked
+clams|Clams|teesrya,tisrya,vongole,kakka|seafood||=cleaned,steamed,shucked
+oysters|Oysters|kalvan|seafood||=shucked,whole,grilled,fried
+scallops|Scallops|sea scallops,king scallops|seafood||=cleaned,halved,fried,grilled
+squid|Squid|calamari,koonthal,makul|seafood|cleaned,rings,strips
+cuttlefish|Cuttlefish|seppia,kanava|seafood|cleaned,strips
+octopus|Octopus|baby octopus,pulpo|seafood|cleaned,boiled,grilled
+sea_urchin|Sea urchin|uni|seafood||=whole
+abalone|Abalone|paua|seafood||=sliced,steamed
+cockles|Cockles||seafood||=cleaned,steamed,shucked
+razor_clams|Razor clams||seafood||=cleaned,steamed
+conch|Conch||seafood||=cleaned,chopped
+fish_roe|Fish roe|machli ke ande,maacher dim,fish eggs|seafood||=whole,fried,steamed
+# --- prepared
+fish_fingers|Fish fingers|fish sticks|seafood||=fried
+frozen_fish_fillets|Frozen fish fillets|white fish fillets|seafood||=thawed,cubed,fried
+seafood_mix|Seafood mix|frozen seafood mix,marinara mix|seafood||=thawed,cleaned
+fish_stock_cubes|Fish stock cubes|fish bouillon|pantry||=crushed,whole

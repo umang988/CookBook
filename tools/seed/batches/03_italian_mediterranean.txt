@@ -1,0 +1,160 @@
+# Batch 03 - Italian & Mediterranean (Italy, Greece, Spain, Portugal, Malta, Cyprus).
+# --- vegetables & fungi
+san_marzano_tomatoes|San Marzano tomatoes|pelati,peeled plum tomatoes|vegetable||=whole,crushed,pureed
+sun_dried_tomatoes|Sun-dried tomatoes|sundried tomatoes,pomodori secchi|pickle||=chopped,sliced,drained,soaked
+radicchio|Radicchio|red chicory|leafy_green|shredded,grilled,wedges
+endive|Endive|belgian endive,chicory,witlof|leafy_green|trimmed,halved,grilled
+escarole|Escarole||leafy_green
+dandelion_greens|Dandelion greens||leafy_green
+broccoli_rabe|Broccoli rabe|rapini,cime di rapa|leafy_green|trimmed,blanched
+cavolo_nero|Cavolo nero|lacinato kale,tuscan kale,black kale|leafy_green|shredded
+romanesco|Romanesco|romanesco broccoli|vegetable|florets,blanched,roasted
+cardoon|Cardoon|cardoons|vegetable|trimmed,boiled
+porcini|Porcini mushrooms|porcini,cep,penny bun|vegetable|soaked,sliced
+dried_porcini|Dried porcini||vegetable||=soaked,chopped,ground
+truffle|Black truffle|truffle,tartufo|vegetable||=grated,sliced
+padron_peppers|Padrón peppers|pimientos de padron|vegetable||=whole,fried,grilled
+piquillo_peppers|Piquillo peppers||pickle||=whole,strips,drained
+friarielli|Friarielli|neapolitan broccoli greens|leafy_green
+# --- herbs & flavourings
+purple_basil|Purple basil|opal basil|herb
+bay_laurel|Mediterranean bay leaves|bay laurel,laurel leaves|whole_spice||=whole,torn
+italian_seasoning|Italian seasoning|italian herbs|ground_spice
+herbes_de_provence|Herbes de Provence||ground_spice||=
+smoked_paprika|Smoked paprika|pimenton,pimentón de la vera|ground_spice
+hot_paprika|Hot paprika|picante paprika|ground_spice
+saffron_threads_spanish|Spanish saffron|azafran|whole_spice||=whole,crushed,soaked
+fennel_pollen|Fennel pollen||ground_spice||=
+greek_oregano|Greek oregano|rigani|herb||=whole,crushed
+peperoncino|Peperoncino|calabrian chilli,italian dried chilli|whole_spice||=whole,crushed
+# --- oils, vinegars, preserved
+olive_oil|Olive oil|pure olive oil|oil_fat
+extra_virgin_olive_oil|Extra virgin olive oil|evoo|oil_fat
+pomace_olive_oil|Pomace olive oil|light olive oil|oil_fat
+truffle_oil|Truffle oil||oil_fat
+balsamic_vinegar|Balsamic vinegar|aceto balsamico|souring
+balsamic_glaze|Balsamic glaze|balsamic reduction|sauce
+red_wine_vinegar|Red wine vinegar||souring
+white_wine_vinegar|White wine vinegar||souring
+sherry_vinegar|Sherry vinegar|vinagre de jerez|souring
+olives_black|Black olives|kalamata olives,kalamata|pickle|pitted,halved
+olives_green|Green olives|manzanilla olives,castelvetrano olives|pickle|pitted,halved
+stuffed_olives|Stuffed olives|pimento-stuffed olives|pickle||=whole,sliced
+capers|Capers|caper berries|pickle||=whole,chopped,rinsed,drained,fried
+artichoke_hearts|Artichoke hearts|marinated artichokes|pickle||=whole,halved,chopped,drained
+roasted_red_peppers|Roasted red peppers|jarred red peppers|pickle||=strips,chopped,drained
+anchovies|Anchovies|anchovy fillets,acciughe|seafood||=whole,chopped,minced,drained
+pesto|Pesto|basil pesto,pesto genovese|sauce
+red_pesto|Red pesto|sun-dried tomato pesto|sauce
+tomato_paste|Tomato paste|tomato concentrate,double concentrate|sauce
+passata|Passata|tomato puree,strained tomatoes|sauce
+marinara_sauce|Marinara sauce|pasta sauce,tomato pasta sauce|sauce
+pizza_sauce|Pizza sauce||sauce
+alfredo_sauce|Alfredo sauce|white pasta sauce|sauce
+bechamel|Béchamel sauce|white sauce,besciamella|sauce
+aioli|Aioli|alioli,garlic mayonnaise|sauce
+romesco|Romesco sauce|romesco|sauce
+tzatziki|Tzatziki|cacik|sauce
+taramasalata|Taramasalata|tarama|sauce
+# --- cheese
+parmesan|Parmesan|parmigiano reggiano,parmigiano,parmesan cheese|cheese
+grana_padano|Grana Padano||cheese
+pecorino_romano|Pecorino Romano|pecorino|cheese
+mozzarella|Mozzarella|mozzarella cheese,pizza cheese|cheese
+buffalo_mozzarella|Buffalo mozzarella|mozzarella di bufala|cheese||=torn,sliced,room_temperature
+burrata|Burrata||cheese||=torn,room_temperature
+bocconcini|Bocconcini|mozzarella pearls,ciliegine|cheese||=whole,halved,torn
+ricotta|Ricotta|ricotta cheese|cheese||=crumbled,whipped,drained
+mascarpone|Mascarpone||cheese||=softened,whipped,room_temperature
+gorgonzola|Gorgonzola||cheese
+provolone|Provolone||cheese
+fontina|Fontina||cheese
+taleggio|Taleggio||cheese
+scamorza|Scamorza|smoked scamorza|cheese
+asiago|Asiago||cheese
+feta|Feta|feta cheese|cheese||=crumbled,cubed,sliced
+halloumi|Halloumi|hellim|cheese||=sliced,grilled,fried
+kefalotyri|Kefalotyri||cheese
+graviera|Graviera||cheese
+manchego|Manchego||cheese
+mahon|Mahón||cheese
+queso_de_tetilla|Tetilla cheese|queso tetilla|cheese
+# --- cured meats
+prosciutto|Prosciutto|parma ham,prosciutto crudo|meat||=sliced,torn,chopped,fried
+pancetta|Pancetta||meat||=cubed,sliced,fried
+guanciale|Guanciale|cured pork cheek|meat||=cubed,strips,fried
+salami|Salami|salame|meat||=sliced,cubed,chopped
+pepperoni|Pepperoni||meat||=sliced,chopped
+mortadella|Mortadella||meat||=sliced,cubed
+bresaola|Bresaola||meat||=sliced
+nduja|Nduja|'nduja,spreadable salami|meat||=crumbled,melted
+italian_sausage|Italian sausage|salsiccia|meat||=whole,sliced,crumbled,grilled,fried
+chorizo|Chorizo|spanish chorizo|meat||=sliced,cubed,crumbled,fried
+serrano_ham|Serrano ham|jamon serrano|meat||=sliced,torn,chopped
+iberico_ham|Ibérico ham|jamon iberico,pata negra|meat||=sliced
+morcilla|Morcilla|spanish blood sausage|meat||=sliced,fried
+sobrasada|Sobrassada|sobrasada|meat||=crumbled
+linguica|Linguiça|portuguese sausage|meat||=sliced,fried,grilled
+# --- fish
+salt_cod|Salt cod|bacalao,bacalhau,baccala|seafood||=soaked,boiled,crumbled,cut_into_pieces
+sardines|Sardines|pilchards,mathi,tarli|seafood|scaled,filleted,grilled
+squid_ink|Squid ink|cuttlefish ink,nero di seppia|sauce
+bottarga|Bottarga|cured fish roe|seafood||=grated,sliced
+# --- grains, beans, pasta
+arborio_rice|Arborio rice|risotto rice|grain
+carnaroli_rice|Carnaroli rice||grain
+bomba_rice|Bomba rice|paella rice,calasparra rice|grain
+polenta|Polenta|cornmeal polenta|grain||=cooked,dry_roasted
+farro|Farro|emmer wheat|grain
+orzo|Orzo|risoni|pasta_noodle
+cannellini_beans|Cannellini beans|white kidney beans|dal|drained,rinsed,mashed
+borlotti_beans|Borlotti beans|cranberry beans,roman beans|dal|drained,rinsed
+butter_beans|Butter beans|gigantes,giant beans,lima beans|dal|drained,rinsed
+fava_beans|Fava beans|broad beans,bakla|dal|shelled,peeled,blanched
+lupini_beans|Lupini beans|lupin beans|pickle||=whole,peeled,rinsed
+spaghetti|Spaghetti||pasta_noodle
+penne|Penne|penne rigate|pasta_noodle
+fusilli|Fusilli|rotini,spirals|pasta_noodle
+farfalle|Farfalle|bow-tie pasta,bowtie pasta|pasta_noodle
+macaroni|Macaroni|elbow macaroni|pasta_noodle
+rigatoni|Rigatoni||pasta_noodle
+linguine|Linguine||pasta_noodle
+fettuccine|Fettuccine||pasta_noodle
+tagliatelle|Tagliatelle||pasta_noodle
+pappardelle|Pappardelle||pasta_noodle
+lasagne_sheets|Lasagne sheets|lasagna sheets,lasagna noodles|pasta_noodle
+cannelloni|Cannelloni|manicotti|pasta_noodle
+conchiglie|Conchiglie|pasta shells|pasta_noodle
+orecchiette|Orecchiette||pasta_noodle
+bucatini|Bucatini||pasta_noodle
+angel_hair|Angel hair pasta|capellini|pasta_noodle
+gnocchi|Gnocchi|potato gnocchi|pasta_noodle
+ravioli|Ravioli||pasta_noodle
+tortellini|Tortellini||pasta_noodle
+ditalini|Ditalini||pasta_noodle
+paccheri|Paccheri||pasta_noodle
+fregola|Fregola|sardinian couscous|pasta_noodle
+fresh_egg_pasta|Fresh egg pasta|pasta all'uovo|pasta_noodle
+semola_rimacinata|Semola rimacinata|double-milled semolina,durum wheat semolina|flour
+tipo_00_flour|Tipo 00 flour|00 flour,pizza flour|flour
+# --- breads & bakes
+focaccia|Focaccia||bread
+ciabatta|Ciabatta||bread
+pizza_base|Pizza base|pizza crust|bread||=whole,toasted
+grissini|Grissini|breadsticks|bread||=whole,crushed
+phyllo|Filo pastry|phyllo dough,filo|baking||=thawed
+ladyfingers|Ladyfinger biscuits|savoiardi,sponge fingers|baking||=whole,soaked,crushed
+amaretti|Amaretti biscuits|amaretti|baking||=whole,crushed
+biscotti|Biscotti|cantucci|baking||=whole,crushed
+# --- nuts, sweets, drinks
+pine_nuts|Pine nuts|pignoli,chilgoza|nut_seed|dry_roasted,toasted
+marcona_almonds|Marcona almonds||nut_seed
+nutella|Hazelnut spread|nutella,chocolate hazelnut spread|pantry
+greek_honey|Thyme honey|greek honey|sweetener
+quince_paste|Quince paste|membrillo|pantry||=sliced,cubed
+limoncello|Limoncello||drink
+marsala|Marsala wine|marsala|drink
+vermouth|Vermouth|dry vermouth,sweet vermouth|drink
+sherry|Sherry|dry sherry,fino|drink
+ouzo|Ouzo||drink
+espresso|Espresso|espresso coffee|drink||=chilled,warm

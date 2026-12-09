@@ -1,0 +1,39 @@
+# Batch 18 - sauces, dressings, condiments, pickles and vinegars not already in a cuisine batch.
+# --- sauces & dressings
+buffalo_sauce|Buffalo sauce|wing sauce|sauce
+steak_sauce|Steak sauce|a1 sauce|sauce
+cocktail_sauce|Cocktail sauce|marie rose sauce,seafood sauce|sauce
+caesar_dressing|Caesar dressing||sauce
+blue_cheese_dressing|Blue cheese dressing||sauce
+italian_dressing|Italian dressing||sauce
+salad_cream|Salad cream||sauce
+cheese_sauce|Cheese sauce|nacho cheese sauce,queso dip|sauce||=warm
+hot_honey|Hot honey|chilli honey|sweetener
+mint_jelly|Mint jelly||sauce
+redcurrant_jelly|Redcurrant jelly||sauce
+anchovy_paste|Anchovy paste||sauce
+liquid_smoke|Liquid smoke||sauce
+coconut_aminos|Coconut aminos||sauce
+liquid_aminos|Liquid aminos|bragg liquid aminos|sauce
+japanese_curry_roux|Japanese curry roux|curry roux,golden curry|sauce||=chopped,melted
+tomato_chutney|Tomato chutney|tamatar chutney,thakkali chutney|sauce
+mint_chutney|Mint chutney|pudina chutney|sauce
+peanut_chutney|Peanut chutney|shengdana chutney|sauce
+prawn_balchao|Prawn balchão|balchao|pickle
+onion_relish|Onion relish|caramelised onion chutney|sauce
+chilli_jam|Chilli jam|pepper jelly|sauce
+tomato_relish|Tomato relish||sauce
+# --- pickles
+pickled_red_onions|Pickled red onions|pink pickled onions,sirke wale pyaz|pickle||=sliced,rings,drained
+giardiniera|Giardiniera|italian pickled vegetables|pickle||=chopped,drained
+atchara|Atchara|pickled green papaya|pickle||=drained
+acar|Acar|indonesian pickle,achar kuning|pickle||=drained
+carrot_pickle|Carrot pickle|gajar ka achar|pickle
+vinegar_chillies|Vinegar chillies|sirke wali mirch,pickled green chillies|pickle||=whole,sliced
+curtido|Curtido|salvadoran slaw|pickle
+black_garlic|Black garlic|fermented black garlic|aromatic||=whole,mashed,sliced
+# --- vinegars
+cane_vinegar|Cane vinegar|sukang iloko,sugarcane vinegar|souring
+champagne_vinegar|Champagne vinegar||souring
+ume_vinegar|Ume plum vinegar|umezu|souring
+coconut_water_vinegar|Coconut water vinegar||souring

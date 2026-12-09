@@ -1,0 +1,102 @@
+# Batch 20 - drinks used in cooking (wines, spirits, juices, teas, coffee), stocks, plant milks, tofu & plant-based foods,
+# sweeteners and health-food pantry items.
+# --- wines, beers, spirits, liqueurs
+red_wine|Red wine|dry red wine,cooking red wine|drink
+white_wine|White wine|dry white wine,cooking white wine|drink
+rose_wine|Rosé wine|rose wine|drink
+port|Port wine|port|drink
+madeira|Madeira||drink
+sparkling_wine|Sparkling wine|champagne,prosecco,cava|drink
+beer|Beer|lager|drink||=chilled
+whisky|Whisky|whiskey,bourbon,scotch|drink
+gin|Gin||drink
+orange_liqueur|Orange liqueur|triple sec,cointreau,grand marnier|drink
+amaretto|Amaretto|almond liqueur|drink
+coffee_liqueur|Coffee liqueur|kahlua|drink
+irish_cream|Irish cream liqueur|baileys|drink
+cherry_liqueur|Cherry liqueur|maraschino liqueur|drink
+non_alcoholic_wine|Alcohol-free wine||drink
+# --- stocks & broths
+chicken_stock|Chicken stock|chicken broth|pantry||=warm
+vegetable_stock|Vegetable stock|vegetable broth,veg stock|pantry||=warm
+beef_stock|Beef stock|beef broth|pantry||=warm
+fish_stock|Fish stock|fish broth,fumet|pantry||=warm
+mutton_stock|Mutton stock|yakhni,mutton broth|pantry||=warm
+mushroom_stock|Mushroom stock||pantry||=warm
+dashi|Dashi|dashi stock,japanese soup stock|pantry||=warm
+bone_broth|Bone broth|paya shorba|pantry||=warm
+stock_powder|Stock powder|bouillon powder,chicken powder|pantry||=
+# --- juices & soft drinks
+coconut_water|Coconut water|nariyal pani,tender coconut water|drink||=chilled
+orange_juice|Orange juice|santra juice|drink||=chilled
+apple_juice|Apple juice||drink||=chilled
+pineapple_juice|Pineapple juice||drink||=chilled
+pomegranate_juice|Pomegranate juice|anar juice|drink||=chilled
+cranberry_juice|Cranberry juice||drink||=chilled
+tomato_juice|Tomato juice||drink||=chilled
+mango_juice|Mango juice|mango drink,frooti,maaza|drink||=chilled
+sugarcane_juice|Sugarcane juice|ganne ka ras,ganna juice|drink||=chilled
+lime_cordial|Lime cordial|lime juice cordial,rose's lime|drink
+orange_squash|Orange squash|orange cordial|drink
+grenadine|Grenadine|pomegranate syrup|sweetener
+soda_water|Soda water|club soda,sparkling water,soda|drink||=chilled
+cola|Cola|coca-cola,coke,pepsi,thums up|drink||=chilled
+lemon_lime_soda|Lemon-lime soda|sprite,7up,lemonade fizzy|drink||=chilled
+tonic_water|Tonic water||drink||=chilled
+ginger_ale|Ginger ale||drink||=chilled
+lemonade|Lemonade|nimbu pani,shikanji|drink||=chilled
+kombucha|Kombucha||drink||=chilled
+# --- tea, coffee, malt
+instant_coffee|Instant coffee|coffee powder,nescafe,bru|drink
+ground_coffee|Ground coffee|coffee beans,filter coffee grounds|drink
+cold_brew|Cold brew coffee||drink||=chilled
+earl_grey|Earl Grey tea||drink
+chamomile|Chamomile tea|chamomile flowers|drink
+jasmine_tea|Jasmine tea||drink
+oolong|Oolong tea||drink
+herbal_tea|Herbal tea|tisane|drink
+drinking_chocolate|Drinking chocolate|hot chocolate powder,cocoa mix|drink
+malted_drink|Malted drink powder|horlicks,bournvita,boost,milo,ovaltine|drink
+milkshake_powder|Milkshake mix|flavoured milk powder,rose milk powder|drink
+# --- plant milks & vegan dairy
+soy_milk|Soy milk|soya milk|drink||=chilled,warm,boiled
+oat_milk|Oat milk||drink||=chilled,warm
+almond_milk|Almond milk|badam milk unsweetened|drink||=chilled,warm
+rice_milk|Rice milk||drink||=chilled,warm
+cashew_milk|Cashew milk||drink||=chilled,warm
+coconut_milk_drink|Coconut milk drink|coconut beverage|drink||=chilled
+vegan_butter|Vegan butter|plant butter,dairy-free butter|oil_fat||=melted,softened,chilled
+vegan_cheese|Vegan cheese|dairy-free cheese,plant-based cheese|cheese
+coconut_yogurt|Coconut yogurt|dairy-free yogurt,vegan curd|dairy||=whisked,chilled
+vegan_cream|Vegan cream|oat cream,soy cream,cashew cream|dairy||=whisked,whipped
+eggless_mayo|Eggless mayonnaise|vegan mayo,veg mayonnaise|sauce
+nutritional_yeast|Nutritional yeast|nooch,savoury yeast flakes|ground_spice||=
+aquafaba|Aquafaba|chickpea water|pantry||=whipped,whisked
+egg_replacer|Egg replacer|vegan egg,flax egg|baking
+# --- tofu, soy & mock meats
+tofu|Tofu|bean curd,soya paneer,firm tofu|tofu
+silken_tofu|Silken tofu|soft tofu,silk tofu|tofu||=cubed,whisked,pureed,drained
+extra_firm_tofu|Extra-firm tofu||tofu
+smoked_tofu|Smoked tofu||tofu
+tofu_puffs|Fried tofu puffs|tau pok,tofu puffs|tofu||=halved,whole,soaked
+tofu_skin|Tofu skin|yuba,bean curd sheets,fu pi|tofu||=soaked,sliced,fried
+seitan|Seitan|wheat gluten,mian jin,wheat meat|tofu
+soya_granules|Soya granules|soya keema,soy mince,soya mince|tofu||=soaked,drained,fried
+edamame|Edamame|green soybeans,mukimame|dal||=boiled,shelled,steamed
+soybeans|Soybeans|soya beans,bhatmas|dal
+plant_based_mince|Plant-based mince|vegan mince,meat-free mince|tofu||=fried,thawed
+vegan_sausages|Vegan sausages|veggie sausages|tofu||=whole,sliced,fried,grilled
+veggie_burger_patties|Veggie burger patties|vegan burgers,aloo tikki patties|tofu||=fried,grilled,thawed
+plant_based_chicken|Plant-based chicken|vegan chicken,mock chicken|tofu||=shredded,fried
+mock_duck|Mock duck|gluten mock duck|tofu||=drained,sliced
+# --- sweeteners & health foods
+stevia|Stevia||sweetener
+monk_fruit|Monk fruit sweetener|luo han guo|sweetener
+erythritol|Erythritol||sweetener
+sucralose|Sucralose|splenda,sugar-free sweetener|sweetener
+spirulina|Spirulina||baking
+protein_powder|Protein powder|whey protein|pantry||=
+moringa_powder|Moringa powder|drumstick leaf powder|ground_spice||=
+wheatgrass_powder|Wheatgrass powder||ground_spice||=
+beetroot_powder|Beetroot powder||ground_spice||=
+collagen|Collagen powder||pantry||=

@@ -1,0 +1,13 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+dist/
+.superpowers/
+
+# Local Claude Code setup and Python caches
+.claude/
+__pycache__/

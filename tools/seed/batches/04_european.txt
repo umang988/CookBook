@@ -1,0 +1,160 @@
+# Batch 04 - France, Britain & Ireland, Germany & Austria, Benelux, Switzerland, Eastern Europe, Russia, Scandinavia.
+# --- vegetables, fungi, greens
+shallot_banana|Banana shallots|echalion shallots,french shallots|aromatic||=peeled,finely_chopped,sliced,halved,roasted
+flageolet_beans|Flageolet beans|flageolets|dal|drained,rinsed
+puy_lentils|Puy lentils|french green lentils,lentilles vertes|dal
+green_lentils|Green lentils||dal
+beluga_lentils|Black beluga lentils|beluga lentils|dal
+split_peas|Split peas|green split peas,yellow split peas,lappeh|dal
+marrowfat_peas|Marrowfat peas|mushy peas|dal|mashed
+navy_beans|Haricot beans|navy beans,pea beans|dal|drained,rinsed
+baked_beans|Baked beans|beans in tomato sauce|pantry||=warm
+chanterelles|Chanterelle mushrooms|chanterelles,girolles|vegetable|cleaned,torn,fried
+morels|Morel mushrooms|morels,guchhi,gucchi|vegetable||=whole,soaked,halved,cleaned
+wild_mushrooms|Wild mushroom mix|mixed wild mushrooms|vegetable|torn,fried
+sorrel|Sorrel|chukka,khatta palak|leafy_green|torn
+nettles|Stinging nettles|nettles|leafy_green|blanched
+samphire|Samphire|sea asparagus,sea beans|vegetable||=whole,trimmed,blanched,steamed
+jerusalem_artichoke|Jerusalem artichoke|sunchoke,topinambur|vegetable|roasted,pureed
+salsify|Salsify|black salsify,scorzonera|vegetable|boiled
+horseradish|Horseradish root|horseradish|aromatic||=peeled,grated
+sauerkraut|Sauerkraut|fermented cabbage|pickle||=drained,rinsed,chopped
+pickled_beetroot|Pickled beetroot||pickle||=sliced,cubed,drained
+pickled_onions|Pickled onions|silverskin onions|pickle||=whole,halved,drained
+pickled_herring|Pickled herring|rollmops,sild|seafood||=drained,cut_into_pieces
+cornichons|Cornichons|mini gherkins|pickle||=whole,sliced,chopped
+# --- herbs, spices
+tarragon|Tarragon|estragon|herb
+chervil|Chervil||herb
+lovage|Lovage||herb
+fines_herbes|Fines herbes||ground_spice||=
+bouquet_garni|Bouquet garni||herb||=whole
+juniper_berries|Juniper berries||whole_spice||=whole,crushed
+caraway_seeds|Caraway seeds|vilayati jeera|whole_spice
+allspice|Allspice|pimento,jamaican pepper|whole_spice
+pink_peppercorns|Pink peppercorns||whole_spice||=whole,crushed
+green_peppercorns|Green peppercorns||whole_spice||=whole,crushed
+dill_seeds|Dill seeds|suva seeds|whole_spice
+mustard_powder|Mustard powder|english mustard powder,dry mustard|ground_spice
+quatre_epices|Quatre épices|french four spice|ground_spice||=
+mixed_spice|Mixed spice|pudding spice|ground_spice||=
+pumpkin_pie_spice|Pumpkin pie spice|pumpkin spice|ground_spice||=
+fleur_de_sel|Fleur de sel|sea salt flakes,flaky salt,maldon salt|pantry||=
+sea_salt|Sea salt|coarse sea salt|pantry||=whole,ground
+# --- sauces, condiments
+dijon_mustard|Dijon mustard|dijon|sauce
+wholegrain_mustard|Wholegrain mustard|grainy mustard,moutarde a l'ancienne|sauce
+english_mustard|English mustard|hot mustard|sauce
+worcestershire_sauce|Worcestershire sauce|worcester sauce|sauce
+brown_sauce|Brown sauce|hp sauce|sauce
+mint_sauce|Mint sauce||sauce
+horseradish_sauce|Horseradish sauce|creamed horseradish|sauce
+tartare_sauce|Tartare sauce|tartar sauce|sauce
+hollandaise|Hollandaise sauce|hollandaise|sauce
+bearnaise|Béarnaise sauce|bearnaise|sauce
+gravy_granules|Gravy granules|gravy mix,instant gravy|sauce
+cranberry_sauce|Cranberry sauce||sauce
+apple_sauce|Apple sauce|applesauce|sauce
+piccalilli|Piccalilli||pickle
+branston|Branston pickle|ploughman's pickle|pickle
+mango_chutney|Mango chutney|sweet mango chutney|sauce
+vinaigrette|Vinaigrette|french dressing|sauce
+remoulade|Rémoulade|remoulade|sauce
+tapenade|Tapenade|olive tapenade|sauce
+lingonberry_jam|Lingonberry jam|lingonberry sauce|pantry
+# --- dairy & cheese
+creme_fraiche|Crème fraîche|creme fraiche|dairy||=whisked,chilled
+clotted_cream|Clotted cream||dairy||=chilled
+quark|Quark|tvorog,farmer's cheese|cheese||=crumbled,drained,whisked
+fromage_frais|Fromage frais||dairy||=chilled,whisked
+kefir|Kefir||dairy||=chilled
+smetana|Smetana|russian sour cream|dairy||=chilled,whisked
+skyr|Skyr|icelandic yogurt|dairy||=chilled,whisked
+brie|Brie||cheese||=sliced,cubed,melted,room_temperature
+camembert|Camembert||cheese||=whole,sliced,melted,room_temperature
+roquefort|Roquefort||cheese
+comte|Comté|comte|cheese
+gruyere|Gruyère|gruyere,gruyère cheese|cheese
+emmental|Emmental|swiss cheese,emmentaler|cheese
+raclette|Raclette cheese|raclette|cheese
+reblochon|Reblochon||cheese
+goat_cheese|Goat's cheese|chèvre,chevre,goat cheese|cheese
+boursin|Boursin|garlic and herb cream cheese|cheese
+cheddar|Cheddar|cheddar cheese,mature cheddar|cheese
+red_leicester|Red Leicester||cheese
+double_gloucester|Double Gloucester||cheese
+wensleydale|Wensleydale||cheese
+stilton|Stilton|blue stilton|cheese
+lancashire|Lancashire cheese||cheese
+gouda|Gouda||cheese
+edam|Edam||cheese
+leerdammer|Leerdammer||cheese
+jarlsberg|Jarlsberg||cheese
+havarti|Havarti||cheese
+danish_blue|Danish blue||cheese
+brunost|Brunost|brown cheese,gjetost|cheese
+appenzeller|Appenzeller||cheese
+tilsit|Tilsit cheese|tilsiter|cheese
+oscypek|Oscypek|smoked sheep cheese|cheese
+bryndza|Bryndza||cheese
+sirene|Sirene|bulgarian white cheese|cheese
+# --- meat, game, fish
+bacon_lardons|Lardons|lardons,bacon lardons|meat||=fried,cubed
+duck_confit|Duck confit|confit de canard|meat||=shredded,warm,fried
+foie_gras|Foie gras||meat||=sliced,chilled,fried
+black_pudding|Black pudding|blood sausage|meat||=sliced,fried,grilled
+haggis|Haggis||meat||=warm,crumbled
+bratwurst|Bratwurst||meat||=whole,sliced,grilled,fried
+frankfurters|Frankfurters|hot dog sausages,wieners,frankfurter,hot dogs,cocktail sausages,vienna sausages|meat||=whole,sliced,boiled,grilled
+kielbasa|Kielbasa|polish sausage|meat||=sliced,fried,grilled
+cumberland_sausage|Cumberland sausage|british sausages,bangers|meat||=whole,grilled,fried
+weisswurst|Weisswurst||meat||=whole,boiled
+speck|Speck||meat||=sliced,cubed
+gammon|Gammon|ham joint|meat||=whole,sliced,boiled,roasted
+corned_beef|Corned beef|salt beef|meat||=sliced,cubed,shredded
+venison|Venison|deer meat|meat|minced,roasted
+rabbit|Rabbit||meat|deboned,roasted
+pheasant|Pheasant||meat|roasted
+smoked_salmon|Smoked salmon|lox,gravlax|seafood||=sliced,torn,chopped
+kippers|Kippers|smoked herring|seafood||=whole,filleted,grilled
+herring|Herring||seafood|filleted,smoked
+smoked_mackerel|Smoked mackerel||seafood||=filleted,crumbled
+caviar|Caviar|sturgeon roe|seafood||=whole
+lumpfish_roe|Lumpfish roe|lumpfish caviar|seafood||=whole
+# --- grains, breads, pastry
+pearl_barley|Pearl barley|jau|grain
+rye_flour|Rye flour||flour
+spelt_flour|Spelt flour||flour
+buckwheat_groats|Buckwheat groats|kasha,kuttu|grain|toasted
+rye_bread|Rye bread|pumpernickel,dark rye|bread
+sourdough|Sourdough bread|sourdough|bread
+baguette|Baguette|french bread,french loaf|bread
+brioche|Brioche||bread
+croissant|Croissant|croissants|bread
+pretzel|Pretzel|soft pretzel,brezel|bread
+english_muffins|English muffins||bread
+crumpets|Crumpets||bread
+scones|Scones||bread
+crispbread|Crispbread|knäckebröd,ryvita|bread||=whole,crushed
+puff_pastry|Puff pastry|pâte feuilletée|baking||=thawed,chilled
+shortcrust_pastry|Shortcrust pastry|pie crust,pâte brisée|baking||=chilled,thawed
+choux_pastry|Choux pastry|pâte à choux|baking||=
+suet|Suet|beef suet|oil_fat||=grated,chilled
+duck_fat|Duck fat|goose fat|oil_fat||=melted
+dripping|Beef dripping|dripping,tallow|oil_fat||=melted
+golden_syrup|Golden syrup|light treacle|sweetener
+black_treacle|Black treacle|treacle,molasses|sweetener
+muesli|Muesli|bircher muesli|grain||=whole,soaked
+digestive_biscuits|Digestive biscuits|graham crackers,digestives|baking||=whole,crushed
+speculoos|Speculoos biscuits|biscoff,lotus biscuits|baking||=whole,crushed
+marzipan|Marzipan|almond paste|baking
+poppy_seed_filling|Poppy seed filling|makowiec filling|baking
+# --- drinks used in cooking
+cognac|Cognac|brandy|drink
+calvados|Calvados|apple brandy|drink
+kirsch|Kirsch|cherry brandy|drink
+cider|Cider|hard cider|drink
+stout|Stout|guinness,dark beer|drink
+pale_ale|Pale ale|ale,beer for cooking|drink
+vodka|Vodka||drink
+aquavit|Aquavit|akvavit|drink

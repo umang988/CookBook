@@ -1,0 +1,10 @@
+# Batch 22 - Gujarati kitchen staples missing from earlier batches.
+# Gujarati names (in English letters) for items that already existed sit on those items' own lines.
+cottonseed_oil|Cottonseed oil|kapasiya tel,kapas tel,cotton seed oil|oil_fat
+split_mustard_seeds|Split mustard seeds|rai na kuria,rai kuria,rai dal,split rai|whole_spice
+split_fenugreek_seeds|Split fenugreek seeds|methi na kuria,methi kuria,split methi|whole_spice
+coriander_cumin_powder|Coriander-cumin powder|dhana jiru,dhana jeeru,dhana jeera powder,dhania jeera powder|ground_spice
+chhundo|Chhundo|chundo,sweet mango pickle,grated mango pickle|pickle
+gor_keri|Gor keri|gol keri,gud keri,jaggery mango pickle|pickle
+gathiya|Gathiya|ganthiya,bhavnagari gathiya,papdi gathiya|pantry
+field_beans|Field beans (whole)|val,vaal,dried val,lablab beans|dal

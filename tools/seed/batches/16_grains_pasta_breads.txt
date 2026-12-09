@@ -1,0 +1,81 @@
+# Batch 16 - grains, flours, pasta, noodles, dumplings and breads of the world not already in a cuisine batch.
+# --- grains & cereals
+wild_rice|Wild rice||grain
+long_grain_rice|Long-grain rice|american long grain rice,patna rice|grain
+sella_basmati|Sella basmati rice|golden sella rice,parboiled basmati|grain
+brown_basmati|Brown basmati rice||grain
+steel_cut_oats|Steel-cut oats|irish oats,pinhead oats|grain||=soaked,cooked
+instant_oats|Instant oats|quick oats,quick-cooking oats|grain||=dry_roasted,ground,soaked
+oat_bran|Oat bran||grain||=whole
+wheat_bran|Wheat bran|chokar|grain||=whole
+wheat_germ|Wheat germ||grain||=whole,toasted
+whole_wheat_grains|Whole wheat grains|wheat berries,gehun,sabut gehun,ghau|grain||=washed,soaked,pressure_cooked,sprouted
+hulled_barley|Hulled barley|whole barley,jau sabut|grain||=washed,soaked,cooked
+grits|Grits|corn grits,hominy grits|grain||=cooked
+brown_poha|Brown rice flakes|brown poha|grain||=washed,soaked
+puffed_wheat|Puffed wheat|gehun murmura|grain||=whole,dry_roasted
+# --- flours & starches
+bread_flour|Bread flour|strong flour,strong white flour|flour
+cake_flour|Cake flour|soft flour,pastry flour|flour||=sifted
+self_raising_flour|Self-raising flour|self-rising flour|flour||=sifted
+whole_wheat_pastry_flour|Whole wheat pastry flour||flour
+oat_flour|Oat flour|ground oats,oats atta|flour
+barley_flour|Barley flour|jau ka atta|flour
+soy_flour|Soy flour|soya atta|flour
+almond_flour|Almond flour|almond meal,ground almonds,badam atta|flour
+coconut_flour|Coconut flour||flour
+gluten_free_flour|Gluten-free flour|gf flour,gluten free flour blend|flour
+vital_wheat_gluten|Vital wheat gluten|gluten flour|flour
+arrowroot|Arrowroot powder|arrowroot,ararot|flour
+potato_flakes|Instant mashed potato|potato flakes,potato powder|vegetable||=
+fine_semolina|Fine semolina|bareek sooji,fine rava|grain||=dry_roasted
+# --- pasta & dumplings
+spaghettini|Spaghettini||pasta_noodle
+tagliolini|Tagliolini|tagliarini|pasta_noodle
+ziti|Ziti||pasta_noodle
+tortiglioni|Tortiglioni||pasta_noodle
+cavatappi|Cavatappi|cellentani|pasta_noodle
+gemelli|Gemelli||pasta_noodle
+campanelle|Campanelle||pasta_noodle
+radiatori|Radiatori||pasta_noodle
+rotelle|Rotelle|wagon wheels,ruote|pasta_noodle
+soup_pasta|Soup pasta|stelline,alphabet pasta,pastina|pasta_noodle
+mafaldine|Mafaldine|reginette|pasta_noodle
+trofie|Trofie||pasta_noodle
+strozzapreti|Strozzapreti||pasta_noodle
+casarecce|Casarecce||pasta_noodle
+pici|Pici||pasta_noodle
+whole_wheat_pasta|Whole wheat pasta|atta pasta,wholemeal pasta|pasta_noodle
+gluten_free_pasta|Gluten-free pasta|rice pasta,chickpea pasta,lentil pasta|pasta_noodle
+spaetzle|Spätzle|spaetzle,knöpfle|pasta_noodle
+pierogi|Pierogi|varenyky,vareniki|pasta_noodle||=boiled,fried,thawed
+pelmeni|Pelmeni||pasta_noodle||=boiled,thawed
+manti|Mantı|manti,turkish dumplings|pasta_noodle||=boiled
+frozen_dumplings|Frozen dumplings|gyoza,potstickers,momos,jiaozi|pasta_noodle||=steamed,fried,boiled,thawed
+knife_cut_noodles|Knife-cut noodles|dao xiao mian|pasta_noodle
+thick_rice_noodles|Thick rice noodles|lai fun,silver needle noodles|pasta_noodle
+# --- breads, buns, crackers
+whole_wheat_bread|Whole wheat bread|brown bread,wholemeal bread,atta bread|bread
+multigrain_bread|Multigrain bread|seeded bread|bread
+burger_buns|Burger buns|hamburger buns|bread||=halved,toasted
+hot_dog_buns|Hot dog buns|hot dog rolls|bread||=halved,toasted
+dinner_rolls|Dinner rolls|soft rolls|bread
+bagels|Bagels|bagel|bread||=halved,toasted
+pizza_dough|Pizza dough|fresh pizza dough|bread||=room_temperature
+garlic_bread|Garlic bread||bread||=toasted,warm
+matzo|Matzo|matzah,matzo crackers|bread||=whole,crushed
+matzo_meal|Matzo meal||bread||=
+challah|Challah||bread
+soda_bread|Soda bread||bread
+cornbread|Cornbread||bread||=crumbled,warm
+american_biscuits|Biscuits (American)|buttermilk biscuits|bread
+waffles|Waffles|frozen waffles|bread||=toasted,warm
+bao_buns|Bao buns|gua bao,steamed buns|bread||=steamed,warm
+mantou|Mantou|plain steamed buns|bread||=steamed,warm
+pandesal|Pandesal|pan de sal|bread
+rusk|Rusk|toast rusk,cake rusk,khari|bread||=whole,crushed,soaked
+tart_shells|Tart shells|tartlet cases,pastry cases|baking
+vol_au_vent|Vol-au-vent cases|puff pastry cases|baking
+melba_toast|Melba toast|toast crisps|bread||=whole,crushed
+pita_chips|Pita chips||bread||=whole,crushed
+rice_crackers|Rice crackers|senbei,rice cakes puffed|bread||=whole,crushed

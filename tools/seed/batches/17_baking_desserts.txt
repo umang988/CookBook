@@ -1,0 +1,63 @@
+# Batch 17 - baking and desserts: chocolate, sugars, leaveners, setting agents, flavourings, decorations, ready mixes.
+# --- chocolate & cocoa
+cocoa_powder|Cocoa powder|cocoa,unsweetened cocoa,dutch-process cocoa|baking||=sifted
+dark_chocolate|Dark chocolate|bittersweet chocolate,semisweet chocolate|baking||=chopped,melted,grated
+milk_chocolate|Milk chocolate||baking||=chopped,melted,grated
+white_chocolate|White chocolate||baking||=chopped,melted,grated
+chocolate_chips|Chocolate chips|choco chips,chocolate chunks|baking||=whole,melted
+compound_chocolate|Compound chocolate|cooking chocolate,chocolate slab|baking||=chopped,melted
+cacao_nibs|Cacao nibs|cocoa nibs|baking
+cocoa_butter|Cocoa butter|cacao butter|oil_fat||=melted
+chocolate_syrup|Chocolate syrup|chocolate sauce,hershey's syrup|baking
+caramel_sauce|Caramel sauce|salted caramel|baking||=warm
+butterscotch_chips|Butterscotch chips|butterscotch|baking
+# --- sugars
+caster_sugar|Caster sugar|superfine sugar,castor sugar|sweetener
+icing_sugar|Icing sugar|powdered sugar,confectioners' sugar|sweetener||=sifted
+demerara_sugar|Demerara sugar|turbinado sugar,raw cane sugar|sweetener
+dark_brown_sugar|Dark brown sugar|muscovado|sweetener
+vanilla_sugar|Vanilla sugar||sweetener
+sugar_syrup|Sugar syrup|simple syrup,chashni,chasni|sweetener||=warm,chilled
+fondant|Fondant|sugar paste,ready-to-roll icing|baking
+marshmallows|Marshmallows|mini marshmallows|baking||=whole,melted,chopped
+# --- leaveners & setting agents
+instant_yeast|Instant yeast|fast-action yeast,rapid-rise yeast|pantry||=
+fresh_yeast|Fresh yeast|cake yeast,compressed yeast|pantry||=crumbled
+cream_of_tartar|Cream of tartar||baking
+gelatin|Gelatin|gelatine,gelatin powder,gelatin sheets|baking||=bloomed,melted
+agar_agar|Agar agar|china grass,agar,kanten|baking||=soaked,boiled
+pectin|Pectin|fruit pectin|baking
+xanthan_gum|Xanthan gum||baking
+guar_gum|Guar gum||baking
+# --- flavourings & colours
+vanilla_extract|Vanilla extract|vanilla essence|baking
+vanilla_pod|Vanilla pod|vanilla bean|baking||=whole,halved
+almond_extract|Almond extract|almond essence|baking
+rose_essence|Rose essence|rose extract|baking
+pineapple_essence|Pineapple essence||baking
+peppermint_extract|Peppermint extract|mint essence|baking
+food_colouring|Food colouring|food color,liquid food colour|baking
+gel_food_colouring|Gel food colouring|gel colour|baking
+kesari_colour|Kesari colour|kesar colour,orange food colour|baking
+# --- decorations
+sprinkles|Sprinkles|hundreds and thousands,nonpareils,chocolate vermicelli|baking
+sugar_pearls|Sugar pearls|dragees,sugar balls|baking
+edible_gold|Edible gold leaf|sone ka varq|baking
+tutti_frutti|Tutti frutti|candied papaya,tooty fruity|baking
+candied_peel|Candied peel|mixed peel,candied orange peel|baking||=chopped
+crystallised_ginger|Crystallised ginger|candied ginger,stem ginger|baking||=chopped
+# --- biscuits & ready-made
+chocolate_sandwich_biscuits|Chocolate sandwich biscuits|oreo,cream biscuits|baking||=whole,crushed
+marie_biscuits|Marie biscuits|marie,tea biscuits|baking||=whole,crushed
+glucose_biscuits|Glucose biscuits|parle-g|baking||=whole,crushed
+wafer_biscuits|Wafer biscuits|cream wafers|baking||=whole,crushed
+ice_cream_cones|Ice cream cones|wafer cones|baking||=whole,crushed
+cake_mix|Cake mix|sponge cake mix,brownie mix|baking
+pancake_mix|Pancake mix|pancake batter mix,waffle mix|flour
+jelly_crystals|Jelly crystals|jello,jelly powder,jelly|baking
+instant_pudding|Instant pudding mix|pudding mix|baking
+non_dairy_whipping_cream|Non-dairy whipping cream|vegetable whipping cream,whipping cream powder,non-dairy topping|dairy||=whipped,chilled
+ice_cream|Ice cream|vanilla ice cream|dairy||=softened,chilled
+frozen_yogurt|Frozen yogurt||dairy||=chilled
+sponge_cake|Sponge cake|ready sponge,cake base|baking||=sliced,crumbled,cubed
+meringue|Meringue nests|meringues|baking||=whole,crushed

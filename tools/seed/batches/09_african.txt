@@ -1,0 +1,79 @@
+# Batch 09 - Africa: North (Morocco, Tunisia, Egypt...), West (Nigeria, Ghana, Senegal...), East (Ethiopia, Kenya...), Southern.
+# --- spices, blends, pastes
+harissa|Harissa|harissa paste|sauce
+rose_harissa|Rose harissa||sauce
+ras_el_hanout|Ras el hanout||ground_spice||=
+berbere|Berbere|berbere spice|ground_spice||=
+mitmita|Mitmita||ground_spice||=
+niter_kibbeh|Niter kibbeh|ethiopian spiced butter|oil_fat||=melted
+smen|Smen|moroccan aged butter|oil_fat||=melted
+chermoula|Chermoula|charmoula|sauce
+tabil|Tabil|tunisian spice mix|ground_spice||=
+suya_spice|Suya spice|yaji,kuli-kuli spice|ground_spice||=
+grains_of_paradise|Grains of paradise|melegueta pepper,alligator pepper|whole_spice
+grains_of_selim|Grains of selim|uda,hwentia,kili pepper|whole_spice
+calabash_nutmeg|Calabash nutmeg|ehuru,african nutmeg|whole_spice
+dawadawa|Dawadawa|iru,locust bean,soumbala|sauce
+ogiri|Ogiri|fermented sesame paste|sauce
+peri_peri|Peri-peri sauce|piri piri,peri peri|sauce
+african_birds_eye_chillies|African bird's eye chillies|piri piri chillies|aromatic||=whole,chopped,crushed
+scotch_bonnet|Scotch bonnet|ata rodo,scotch bonnet pepper|aromatic||=whole,deseeded,chopped,finely_chopped,pureed
+shito|Shito|ghanaian black pepper sauce|sauce
+chakalaka|Chakalaka||sauce
+monkey_gland_sauce|Monkey gland sauce||sauce
+fruit_chutney|Fruit chutney|mrs ball's chutney|sauce
+seasoning_cubes|Seasoning cubes|maggi cubes,knorr cubes,stock cubes|pantry||=crushed,whole
+ground_crayfish|Ground crayfish|dried crayfish powder|seafood||=ground
+# --- vegetables & greens
+dried_okra|Dried okra|okra powder,lalo|ground_spice||=
+cassava|Cassava|yuca,manioc,tapioca root,kappa|vegetable|boiled,fried,mashed
+cassava_leaves|Cassava leaves|pondu,saka saka,kisamvu|leafy_green|
+bitter_leaf|Bitter leaf|ewuro,onugbu,ndole|leafy_green|washed
+ugu|Fluted pumpkin leaves|ugu,ugwu|leafy_green
+waterleaf|Waterleaf|gbure|leafy_green
+african_spinach|African spinach|efo tete,green amaranth,callaloo amaranth|leafy_green
+moringa_leaves|Moringa leaves|drumstick leaves,sahjan ke patte,murungai keerai|leafy_green
+garden_egg|Garden egg|african eggplant,anara|vegetable|halved
+african_yam|African yam|white yam,puna yam,ji|vegetable|boiled,fried,mashed
+cocoyam|Cocoyam|malanga,tannia,yautia|vegetable|boiled,mashed
+egusi|Egusi seeds|egusi,melon seeds ground|nut_seed||=ground,whole
+ogbono|Ogbono|bush mango seeds,dika nut|nut_seed||=ground
+tiger_nuts|Tiger nuts|chufa,aya|nut_seed||=soaked,ground
+bambara_nuts|Bambara groundnuts|bambara beans,okpa|dal
+# --- grains, flours
+teff|Teff|teff grain|grain
+teff_flour|Teff flour|injera flour|flour
+fonio|Fonio|acha|grain
+sorghum|Sorghum|jowar grain,whole jowar,juvar|grain||=soaked,cooked
+pearl_millet|Pearl millet|bajra grain,whole bajra,bajri|grain||=soaked,cooked
+garri|Garri|gari,cassava granules,eba|grain||=soaked
+fufu_flour|Fufu flour|poundo yam,yam flour,elubo|flour
+cassava_flour|Cassava flour|tapioca flour whole,kokonte|flour
+maize_meal|Maize meal|mielie meal,ugali flour,posho|flour
+couscous|Couscous|moroccan couscous,semolina couscous|grain||=soaked,steamed,cooked
+injera|Injera||bread||=torn,warm
+kitcha|Kitcha|ethiopian flatbread|bread
+chapo|East African chapati|chapo|bread
+puff_puff_mix|Puff-puff mix||flour
+plantain_flour|Plantain flour|unripe plantain flour|flour
+# --- meat & fish
+boerewors|Boerewors||meat||=whole,grilled
+biltong|Biltong|dried meat|meat||=sliced,shredded
+droewors|Droëwors|dried sausage|meat
+stockfish|Stockfish|okporoko,dried cod|seafood||=soaked,cleaned,cut_into_pieces
+smoked_catfish|Smoked catfish|eja kika|seafood||=cleaned,crumbled,soaked
+salted_dried_fish|Salted dried fish|sukhi machhli,karuvadu,bombil dried|seafood||=soaked,cleaned,fried
+mopane_worms|Mopane worms|madora|meat||=soaked,fried
+assorted_meat|Assorted meat|offal mix,orisirisi|meat
+# --- preserved & other
+preserved_lemon_paste|Preserved lemon paste||sauce
+argan_oil|Argan oil||oil_fat
+red_palm_oil|Red palm oil|palm oil,zomi|oil_fat
+shea_butter|Shea butter|ori|oil_fat
+amlou|Amlou|almond argan spread|pantry
+baobab_powder|Baobab powder|monkey bread fruit powder|baking
+hibiscus|Dried hibiscus|sorrel flowers,zobo,bissap,karkade,gudhal|drink||=whole,soaked
+rooibos|Rooibos|red bush tea|drink
+honeybush|Honeybush tea||drink
+ginger_beer|Ginger beer||drink||=chilled
+palm_wine|Palm wine|toddy,kallu|drink

@@ -1,0 +1,102 @@
+# Batch 05 - Chinese (Cantonese, Sichuan, Hunan, Shanghai, northern) and Indo-Chinese.
+# --- vegetables & fungi
+bok_choy|Bok choy|pak choi,pak choy,chinese white cabbage|leafy_green|halved,trimmed,steamed
+baby_bok_choy|Baby bok choy|shanghai bok choy,baby pak choi|leafy_green|halved,trimmed,steamed
+choy_sum|Choy sum|yu choy,chinese flowering cabbage|leafy_green|trimmed,cut_into_pieces
+gai_lan|Gai lan|chinese broccoli,kai lan|leafy_green|trimmed,cut_into_pieces
+napa_cabbage|Napa cabbage|chinese cabbage,wombok,celery cabbage|vegetable|shredded,cut_into_pieces
+chinese_eggplant|Chinese eggplant|long eggplant,asian eggplant|vegetable|strips,fried,steamed
+yardlong_beans|Yardlong beans|chinese long beans,snake beans,barbati,chawli beans|vegetable|cut_into_pieces,fried
+pea_shoots|Pea shoots|dou miao,snow pea shoots|leafy_green
+soybean_sprouts|Soybean sprouts|soy sprouts|vegetable||=rinsed,blanched,whole
+water_chestnuts|Water chestnuts|singhara|vegetable||=peeled,sliced,chopped,drained
+lotus_root|Lotus root|kamal kakdi,bhein,nadru|vegetable|sliced,fried
+bamboo_shoot|Bamboo shoot|bamboo shoots,baans ka kopal,khorisa|vegetable||=sliced,strips,boiled,drained
+chinese_yam|Chinese yam|nagaimo,shan yao|vegetable|grated
+winter_melon|Winter melon|ash gourd,petha,kumhada|vegetable|cubed
+chayote|Chayote|chow chow,bangalore brinjal,mirliton|vegetable|cubed
+chinese_celery|Chinese celery||vegetable|cut_into_pieces
+garlic_chives|Garlic chives|chinese chives,jiu cai|herb||=chopped,cut_into_pieces
+shiitake|Shiitake mushrooms|shiitake,shitake,chinese black mushrooms|vegetable|soaked,trimmed
+dried_shiitake|Dried shiitake||vegetable||=soaked,sliced,whole
+wood_ear|Wood ear mushrooms|black fungus,cloud ear|vegetable||=soaked,torn,sliced
+enoki|Enoki mushrooms|enoki,golden needle mushrooms|vegetable||=trimmed,whole,torn
+king_oyster|King oyster mushrooms|king trumpet,eryngii|vegetable|sliced,strips,grilled
+oyster_mushrooms|Oyster mushrooms||vegetable|torn,fried
+straw_mushrooms|Straw mushrooms||vegetable||=whole,halved,drained
+snow_fungus|Snow fungus|white fungus,silver ear|vegetable||=soaked,torn
+dried_lily_flowers|Dried lily flowers|golden needles|vegetable||=soaked,whole
+# --- dried goods
+goji_berries|Goji berries|wolfberries|dried_fruit|soaked
+red_dates|Red dates|jujubes,hong zao|dried_fruit|pitted
+dried_tangerine_peel|Dried tangerine peel|chenpi,dried orange peel|whole_spice||=soaked,whole,finely_chopped
+dried_shrimp|Dried shrimp|sukhi jhinga,sode|seafood||=soaked,chopped,ground
+dried_scallops|Dried scallops|conpoy|seafood||=soaked,shredded
+ginkgo_nuts|Ginkgo nuts||nut_seed||=shelled,peeled,boiled
+dried_mushroom_mix|Dried mushroom mix||vegetable||=soaked
+# --- spices
+sichuan_peppercorns|Sichuan peppercorns|szechuan pepper,timur,tirphal|whole_spice|dry_roasted
+five_spice|Chinese five-spice powder|five spice|ground_spice||=
+cassia_bark|Cassia bark|chinese cinnamon|whole_spice
+dried_chillies_sichuan|Sichuan dried chillies|facing heaven chillies,heaven-facing chillies|whole_spice|deseeded,cut_into_pieces
+msg|MSG|monosodium glutamate,ajinomoto,accent|pantry||=
+# --- sauces, pastes, oils
+light_soy_sauce|Light soy sauce|thin soy sauce,sheng chou|sauce
+dark_soy_sauce|Dark soy sauce|lao chou|sauce
+mushroom_soy_sauce|Mushroom soy sauce||sauce
+oyster_sauce|Oyster sauce||sauce
+vegetarian_oyster_sauce|Vegetarian oyster sauce|mushroom stir-fry sauce|sauce
+hoisin_sauce|Hoisin sauce|hoisin|sauce
+plum_sauce|Plum sauce|duck sauce|sauce
+sweet_and_sour_sauce|Sweet and sour sauce||sauce
+char_siu_sauce|Char siu sauce|chinese bbq sauce|sauce
+black_bean_sauce|Black bean sauce||sauce
+fermented_black_beans|Fermented black beans|douchi,salted black beans|pickle||=rinsed,chopped,crushed
+doubanjiang|Doubanjiang|chilli bean paste,toban djan,pixian bean paste|sauce
+sweet_bean_sauce|Sweet bean sauce|tianmianjiang|sauce
+chinese_sesame_paste|Chinese sesame paste|zhi ma jiang|sauce
+chilli_oil|Chilli oil|chili oil,la you,hong you|sauce
+chili_crisp|Chilli crisp|chili crunch,lao gan ma|sauce
+xo_sauce|XO sauce||sauce
+fermented_tofu|Fermented bean curd|fu ru,preserved tofu|pickle||=crushed,whole
+sacha_sauce|Shacha sauce|sa cha|sauce
+chinkiang_vinegar|Chinkiang vinegar|black vinegar,zhenjiang vinegar|souring
+rice_vinegar|Rice vinegar|rice wine vinegar|souring
+shaoxing_wine|Shaoxing wine|shaoxing,chinese cooking wine,huangjiu|drink
+baijiu|Baijiu||drink
+toasted_sesame_oil|Toasted sesame oil|dark sesame oil,chinese sesame oil|oil_fat
+scallion_oil|Scallion oil||oil_fat
+# --- Indo-Chinese
+schezwan_sauce|Schezwan sauce|szechuan sauce,sichuan sauce|sauce
+red_chilli_sauce|Red chilli sauce||sauce
+green_chilli_sauce|Green chilli sauce||sauce
+chilli_garlic_sauce|Chilli garlic sauce||sauce
+manchurian_mix|Manchurian gravy mix||pantry||=
+hakka_noodles|Hakka noodles|chowmein noodles,chow mein noodles|pasta_noodle
+# --- noodles, wrappers, starches, rice
+egg_noodles|Egg noodles|wheat egg noodles|pasta_noodle
+lo_mein|Lo mein noodles|fresh egg noodles|pasta_noodle
+hand_pulled_noodles|Hand-pulled noodles|lamian|pasta_noodle
+wide_rice_noodles|Wide rice noodles|ho fun,shahe fen,kway teow,char kway teow noodles,flat rice noodles fresh|pasta_noodle
+glass_noodles|Glass noodles|cellophane noodles,mung bean noodles,fensi|pasta_noodle||=soaked,boiled,drained,fried
+sweet_potato_noodles|Sweet potato noodles|dangmyeon,japchae noodles,korean glass noodles|pasta_noodle
+wonton_wrappers|Wonton wrappers|wonton skins|pasta_noodle||=thawed,boiled,steamed,fried
+dumpling_wrappers|Dumpling wrappers|gyoza wrappers,jiaozi wrappers,momo wrappers|pasta_noodle||=thawed,boiled,steamed,fried
+spring_roll_wrappers|Spring roll wrappers|spring roll pastry,spring roll sheets,lumpia wrappers,lumpia|pasta_noodle||=thawed,fried
+glutinous_rice|Glutinous rice|sticky rice,sweet rice|grain
+glutinous_rice_flour|Glutinous rice flour|sweet rice flour,mochiko|flour
+wheat_starch|Wheat starch|tang flour|flour
+potato_starch|Potato starch|katakuriko|flour
+water_chestnut_starch|Water chestnut starch||flour
+# --- meat, eggs, preserved
+chinese_sausage|Chinese sausage|lap cheong,lop chong,lap xuong,vietnamese sausage|meat||=sliced,steamed
+char_siu|Char siu|chinese bbq pork|meat||=sliced,cubed
+roast_duck|Chinese roast duck|cantonese roast duck|meat||=cut_into_pieces,shredded
+century_egg|Century egg|preserved egg,pidan|egg||=peeled,chopped,wedges
+salted_duck_egg|Salted duck egg||egg||=boiled,peeled,mashed
+preserved_mustard_greens|Preserved mustard greens|zha cai,sui mi ya,mei cai|pickle||=rinsed,chopped
+pickled_mustard_greens|Pickled mustard greens|suan cai|pickle||=rinsed,chopped,shredded
+maltose|Maltose|malt syrup|sweetener
+osmanthus|Dried osmanthus|osmanthus flowers|baking
+red_bean_paste|Red bean paste|sweet adzuki paste,anko|baking
+lotus_seed_paste|Lotus seed paste||baking

@@ -1,0 +1,5 @@
+<resources>
+    <color name="paper">#FFFFFFFF</color>
+    <color name="paper_dark">#FF121412</color>
+    <color name="launcher_green">#FF1E5B3A</color>
+</resources>

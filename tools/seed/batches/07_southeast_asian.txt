@@ -1,0 +1,90 @@
+# Batch 07 - Southeast Asia: Thailand, Vietnam, Indonesia, Malaysia, Singapore, Philippines, Myanmar, Cambodia, Laos.
+# --- aromatics & herbs
+galangal|Galangal|blue ginger,kha,lengkuas|aromatic||=peeled,sliced,minced,paste,grated
+lemongrass|Lemongrass|lemon grass,gavati chaha,serai|aromatic||=trimmed,sliced,finely_chopped,crushed,paste
+kaffir_lime_leaves|Makrut lime leaves|kaffir lime leaves,lime leaves,bai makrut|herb||=whole,torn,julienned
+makrut_lime|Makrut lime|kaffir lime|souring||=zested,juiced
+thai_basil|Thai basil|horapha,asian basil|herb||=whole,torn,chopped
+holy_basil|Holy basil|tulsi,kaprao|herb||=whole,torn,chopped
+lemon_basil|Lemon basil|sabja leaves,kemangi|herb||=whole,torn
+vietnamese_coriander|Vietnamese coriander|rau ram,laksa leaf,daun kesum|herb||=whole,chopped
+culantro|Culantro|sawtooth coriander,ngo gai,recao,bhandhanya|herb
+vietnamese_perilla|Vietnamese perilla|tia to|herb||=whole,torn
+pandan_leaves|Pandan leaves|screwpine leaves,rampe,daun pandan|herb||=whole,torn,paste
+thai_chillies|Bird's eye chillies|thai chillies,bird's eye chili,prik kee noo,dhani|aromatic||=whole,slit,chopped,finely_chopped,crushed
+thai_shallots|Asian shallots|thai shallots,red shallots|aromatic||=peeled,sliced,fried,paste
+fried_shallots|Fried shallots|crispy shallots,bawang goreng|aromatic||=whole,crushed
+fried_garlic|Fried garlic|crispy garlic|aromatic||=whole,crushed
+krachai|Fingerroot|krachai,chinese keys|aromatic||=julienned,sliced
+turmeric_fresh|Fresh turmeric|kachi haldi,turmeric root,lili haldar,kachi haldar|aromatic||=peeled,grated,sliced,paste
+torch_ginger|Torch ginger flower|bunga kantan|herb||=julienned,sliced
+banana_leaves|Banana leaves|kele ka patta,daun pisang|pantry||=whole,cut_into_pieces,warm
+banana_blossom|Banana blossom|banana flower,kele ka phool,mocha,vazhaipoo|vegetable|cleaned,shredded,soaked
+# --- vegetables & fruit used as veg
+morning_glory|Water spinach|morning glory,kangkong,kalmi saag|leafy_green|cut_into_pieces
+thai_eggplant|Thai eggplant|apple eggplant,makhuea pro|vegetable|halved,wedges
+pea_eggplant|Pea eggplant|makhuea phuang,turkey berry,sundakkai|vegetable||=whole,crushed
+green_papaya|Green papaya|raw papaya,kaccha papita,kachu papaiyu|vegetable|julienned,shredded
+young_jackfruit_brine|Young jackfruit in brine|canned jackfruit|vegetable||=drained,shredded
+snake_gourd|Snake gourd|chichinda,padwal,potlakaya|vegetable|cut_into_pieces
+jicama|Jicama|yam bean,mishrikand,sankalu|vegetable|julienned,cubed
+sweet_potato_leaves|Sweet potato leaves||leafy_green
+taro_stem|Taro stems|arbi ke patte stalk|vegetable|peeled,cut_into_pieces
+young_coconut|Young coconut|tender coconut,nariyal pani coconut|fruit||=whole,sliced,chopped
+# --- sauces, pastes, condiments
+fish_sauce|Fish sauce|nam pla,nuoc mam,patis|sauce
+shrimp_paste|Shrimp paste|kapi,belacan,terasi,bagoong|sauce
+thai_red_curry_paste|Thai red curry paste|red curry paste|sauce
+thai_green_curry_paste|Thai green curry paste|green curry paste|sauce
+thai_yellow_curry_paste|Thai yellow curry paste|yellow curry paste|sauce
+massaman_paste|Massaman curry paste|massaman paste|sauce
+panang_paste|Panang curry paste|phanaeng paste|sauce
+tom_yum_paste|Tom yum paste|nam prik pao,thai chilli jam|sauce
+laksa_paste|Laksa paste||sauce
+rendang_paste|Rendang paste|rempah|sauce
+sambal_oelek|Sambal oelek|sambal ulek,chilli paste|sauce
+sambal_belacan|Sambal belacan||sauce
+sriracha|Sriracha|sriracha sauce|sauce
+sweet_chilli_sauce|Sweet chilli sauce|thai sweet chili sauce|sauce
+kecap_manis|Kecap manis|sweet soy sauce,ketjap manis|sauce
+peanut_sauce|Peanut sauce|satay sauce,bumbu kacang|sauce
+nuoc_cham|Nuoc cham|vietnamese dipping sauce|sauce
+thai_seasoning_sauce|Golden Mountain sauce|thai seasoning sauce,maggi seasoning|sauce
+banana_ketchup|Banana ketchup|banana sauce|sauce
+tamarind_concentrate|Tamarind concentrate|tamarind paste|souring
+calamansi|Calamansi|calamondin,kalamansi|souring||=halved,juiced
+palm_sugar|Palm sugar|coconut sugar,gula melaka,gula jawa|sweetener||=grated,crushed,melted
+coconut_cream|Coconut cream|santan,kara|pantry||=chilled,whipped
+coconut_milk_powder|Coconut milk powder||pantry||=
+desiccated_coconut|Desiccated coconut|shredded coconut,coconut flakes|dried_fruit||=whole,toasted,dry_roasted
+toasted_rice_powder|Toasted rice powder|khao khua|ground_spice||=
+# --- seafood & meat
+dried_squid|Dried squid||seafood||=soaked,shredded,grilled
+fish_balls|Fish balls|bebola ikan|seafood||=boiled,fried,halved
+crab_paste_in_oil|Crab paste in soybean oil||sauce
+vietnamese_ham|Vietnamese pork roll|cha lua,gio lua|meat||=sliced
+longganisa|Longganisa|filipino sausage|meat||=whole,fried
+tocino|Tocino|filipino sweet cured pork|meat||=fried
+# --- rice, noodles, wrappers
+jasmine_rice|Jasmine rice|thai fragrant rice,hom mali|grain
+black_sticky_rice|Black glutinous rice|black sticky rice,forbidden rice,chak hao|grain
+red_rice|Red rice|matta rice,rosematta,kerala red rice|grain
+rice_vermicelli|Rice vermicelli|bee hoon,rice sticks thin,bun noodles,bihon,pancit bihon|pasta_noodle||=soaked,boiled,drained,fried
+rice_stick_noodles|Rice stick noodles|pad thai noodles,banh pho,sen lek,flat rice noodles|pasta_noodle||=soaked,boiled,drained
+rice_paper|Rice paper|banh trang,spring roll rice paper|pasta_noodle||=soaked,whole
+yellow_noodles|Yellow noodles|hokkien noodles,mee|pasta_noodle
+pancit_canton|Pancit canton|flour sticks|pasta_noodle
+tapioca_starch|Tapioca starch|tapioca flour,cassava starch|flour
+thai_rice_flour|Thai rice flour|erawan rice flour|flour
+krupuk|Prawn crackers|krupuk,kerupuk,keropok|pantry||=fried,whole
+tempeh|Tempeh|tempe|tofu
+# --- sweets & drinks
+pandan_extract|Pandan extract|pandan paste|baking
+boba|Tapioca boba|boba pearls,bubble tea pearls|grain||=boiled,soaked
+nata_de_coco|Nata de coco|coconut gel|baking
+attap_seeds|Attap chee|palm seeds,kaong|baking
+grass_jelly|Grass jelly|cincau,leung fun|baking||=cubed,chilled
+ube|Ube|purple yam,ratalu,kand|vegetable|grated,mashed,boiled
+ube_halaya|Ube halaya|purple yam jam|baking
+thai_tea|Thai tea mix|cha thai|drink
+vietnamese_coffee|Vietnamese coffee|ca phe|drink

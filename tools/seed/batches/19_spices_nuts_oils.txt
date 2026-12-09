@@ -1,0 +1,76 @@
+# Batch 19 - spices and blends, salts, nuts, seeds and oils of the world not already in a cuisine batch.
+# --- whole spices
+anise_seeds|Anise seeds|aniseed,vilayati saunf,patli saunf|whole_spice
+celery_seeds|Celery seeds|ajmud seeds|whole_spice
+yellow_mustard_seeds|Yellow mustard seeds|white mustard seeds,peeli sarson|whole_spice
+white_peppercorns|White peppercorns|safed mirch sabut|whole_spice||=whole,crushed,ground
+dry_ginger|Dry ginger|sonth whole,sukku,shunti|whole_spice||=whole,crushed,ground
+licorice_root|Licorice root|mulethi,jethimadh,athimadhuram|whole_spice||=whole,powdered
+white_cardamom|White cardamom|bleached cardamom|whole_spice
+dried_garlic_flakes|Dried garlic flakes|garlic flakes,dehydrated garlic|ground_spice||=whole,crushed
+dried_onion_flakes|Dried onion flakes|dried minced onion,dehydrated onion|ground_spice||=whole,crushed,soaked
+dried_dill|Dried dill|dill weed|ground_spice||=
+rubbed_sage|Dried sage|rubbed sage|ground_spice||=
+dried_tarragon|Dried tarragon||ground_spice||=
+dried_marjoram|Dried marjoram||ground_spice||=
+# --- ground spices & blends
+clove_powder|Clove powder|ground cloves,laung powder|ground_spice
+nutmeg_powder|Nutmeg powder|ground nutmeg,jaiphal powder|ground_spice||=
+ground_allspice|Ground allspice||ground_spice||=
+fenugreek_powder|Fenugreek powder|methi powder,ground fenugreek|ground_spice
+roasted_cumin_powder|Roasted cumin powder|bhuna jeera powder,roasted jeera powder|ground_spice||=
+deggi_mirch|Deggi mirch|deggi mirch powder|ground_spice
+mace_powder|Mace powder|javitri powder|ground_spice||=
+star_anise_powder|Star anise powder|ground star anise|ground_spice||=
+cajun_seasoning|Cajun seasoning||ground_spice||=
+creole_seasoning|Creole seasoning||ground_spice||=
+seafood_seasoning|Seafood seasoning|old bay|ground_spice||=
+poultry_seasoning|Poultry seasoning||ground_spice||=
+steak_seasoning|Steak seasoning|montreal steak spice|ground_spice||=
+everything_bagel_seasoning|Everything bagel seasoning||ground_spice||=
+pizza_seasoning|Pizza seasoning|oregano seasoning sachet|ground_spice||=
+peri_peri_seasoning|Peri-peri seasoning|peri peri masala,piri piri powder|ground_spice||=
+sabzi_masala|Sabzi masala|subzi masala,vegetable masala|ground_spice
+kadai_masala|Kadai masala|kadhai masala|ground_spice
+rajma_masala|Rajma masala||ground_spice
+pulao_masala|Pulao masala|pilaf spice|ground_spice
+paneer_masala|Paneer masala|shahi paneer masala|ground_spice
+egg_curry_masala|Egg curry masala|anda masala|ground_spice
+fish_curry_masala|Fish curry masala|meen masala|ground_spice
+butter_chicken_masala|Butter chicken masala|makhani masala|ground_spice
+tikka_masala|Tikka masala powder|tikka masala|ground_spice
+# --- salts
+kosher_salt|Kosher salt|coarse salt|pantry||=
+smoked_salt|Smoked salt||pantry||=
+garlic_salt|Garlic salt||pantry||=
+# --- nuts
+hazelnuts|Hazelnuts|filberts|nut_seed|toasted,skinned
+pecans|Pecans|pecan nuts|nut_seed|toasted
+macadamia|Macadamia nuts|macadamias|nut_seed|toasted
+brazil_nuts|Brazil nuts||nut_seed
+chestnuts|Chestnuts|marrons,castagne,sweet chestnuts|nut_seed||=roasted,boiled,peeled,chopped,pureed
+candlenuts|Candlenuts|kemiri,buah keras|nut_seed||=whole,crushed,ground,dry_roasted
+flaked_almonds|Flaked almonds|sliced almonds,almond flakes|nut_seed||=whole,toasted
+almond_butter|Almond butter||sauce
+cashew_butter|Cashew butter||sauce
+mixed_nuts|Mixed nuts|salted mixed nuts|nut_seed
+# --- seeds
+sunflower_seeds|Sunflower seeds|surajmukhi ke beej|nut_seed||=whole,toasted,dry_roasted
+pumpkin_seeds|Pumpkin seeds|pepitas,kaddu ke beej|nut_seed||=whole,toasted,dry_roasted
+hemp_seeds|Hemp seeds|hemp hearts|nut_seed||=whole
+black_sesame|Black sesame seeds|kala til,black til|nut_seed||=whole,dry_roasted,ground,paste
+watermelon_seeds|Watermelon seeds|tarbooz ke beej|nut_seed||=whole,dry_roasted,peeled
+psyllium|Psyllium husk|isabgol,isabgul|nut_seed||=whole,soaked
+garden_cress_seeds|Garden cress seeds|halim,aliv,haleem seeds|nut_seed||=soaked,whole
+# --- oils & fats
+avocado_oil|Avocado oil||oil_fat
+rice_bran_oil|Rice bran oil||oil_fat
+walnut_oil|Walnut oil||oil_fat
+almond_oil|Almond oil|badam rogan,badam tel|oil_fat
+grapeseed_oil|Grapeseed oil||oil_fat
+safflower_oil|Safflower oil|kardi oil,kusum oil|oil_fat
+flaxseed_oil|Flaxseed oil|linseed oil|oil_fat
+virgin_coconut_oil|Virgin coconut oil|cold-pressed coconut oil|oil_fat
+cold_pressed_groundnut_oil|Cold-pressed groundnut oil|kachi ghani mungfali tel,wood-pressed groundnut oil|oil_fat
+schmaltz|Schmaltz|chicken fat|oil_fat||=melted
+bacon_fat|Bacon fat|bacon grease|oil_fat||=melted

@@ -1,0 +1,96 @@
+# Batch 06 - Japanese and Korean.
+# --- Japanese pantry
+nori|Nori|seaweed sheets,laver,sushi nori|vegetable||=whole,torn,shredded,toasted
+kombu|Kombu|kelp,dashima,dried kelp|vegetable||=whole,soaked,cut_into_pieces
+wakame|Wakame|dried wakame|vegetable||=soaked,drained,chopped
+hijiki|Hijiki||vegetable||=soaked,drained
+aonori|Aonori|green laver flakes|ground_spice||=
+bonito_flakes|Bonito flakes|katsuobushi|seafood||=whole,crushed
+dashi_granules|Dashi granules|hondashi,instant dashi|pantry||=
+miso_white|White miso|shiro miso,mild miso|sauce
+miso_red|Red miso|aka miso|sauce
+miso|Miso|miso paste,awase miso|sauce
+japanese_soy_sauce|Japanese soy sauce|shoyu,koikuchi|sauce
+tamari|Tamari|gluten-free soy sauce|sauce
+usukuchi|Usukuchi soy sauce|light japanese soy sauce|sauce
+ponzu|Ponzu|ponzu sauce|sauce
+mirin|Mirin|sweet rice wine|drink
+sake|Sake|cooking sake,ryorishu|drink
+seasoned_rice_vinegar|Seasoned rice vinegar|sushi vinegar|souring
+teriyaki_sauce|Teriyaki sauce||sauce
+tonkatsu_sauce|Tonkatsu sauce|bulldog sauce|sauce
+okonomiyaki_sauce|Okonomiyaki sauce||sauce
+yakisoba_sauce|Yakisoba sauce||sauce
+kewpie_mayo|Japanese mayonnaise|kewpie|sauce
+unagi_sauce|Unagi sauce|eel sauce,kabayaki sauce|sauce
+sesame_dressing|Sesame dressing|goma dressing|sauce
+wasabi|Wasabi|wasabi paste|sauce
+wasabi_powder|Wasabi powder||ground_spice||=
+pickled_ginger|Pickled ginger|gari,sushi ginger|pickle||=sliced,drained
+beni_shoga|Beni shoga|red pickled ginger|pickle||=julienned,drained
+umeboshi|Umeboshi|pickled plums,ume|pickle||=pitted,paste
+takuan|Takuan|pickled daikon|pickle||=sliced,julienned
+shichimi|Shichimi togarashi|seven spice,togarashi|ground_spice||=
+furikake|Furikake|rice seasoning|ground_spice||=
+sansho|Sansho pepper|japanese pepper|ground_spice||=
+yuzu|Yuzu|yuzu juice|souring||=juiced,zested
+yuzu_kosho|Yuzu kosho||sauce
+matcha|Matcha|green tea powder|baking
+hojicha|Hojicha|roasted green tea|drink
+green_tea|Green tea|sencha,green tea leaves|drink
+panko|Panko|panko breadcrumbs,japanese breadcrumbs|bread||=whole,toasted
+tempura_flour|Tempura flour|tempura batter mix|flour
+sushi_rice|Sushi rice|japanese short-grain rice,calrose rice|grain
+mochi|Mochi|rice cakes,kirimochi|grain||=grilled,boiled,cubed
+shiso|Shiso|perilla leaves,ooba|herb||=whole,julienned,torn
+mitsuba|Mitsuba|japanese parsley|herb
+myoga|Myoga|japanese ginger bud|aromatic||=sliced,julienned
+japanese_cucumber|Japanese cucumber||vegetable|julienned
+japanese_eggplant|Japanese eggplant|nasu|vegetable|halved,grilled
+kabocha|Kabocha squash|japanese pumpkin,kabocha|vegetable|wedges,steamed,roasted
+burdock|Burdock root|gobo|vegetable|julienned,soaked
+renkon_pickles|Renkon pickles|pickled lotus root|pickle||=sliced
+shimeji|Shimeji mushrooms|beech mushrooms,bunashimeji|vegetable||=trimmed,torn
+maitake|Maitake mushrooms|hen of the woods|vegetable||=torn
+konnyaku|Konnyaku|konjac,yam cake|tofu||=sliced,cubed,boiled
+shirataki|Shirataki noodles|konjac noodles|pasta_noodle||=rinsed,drained,boiled
+udon|Udon|udon noodles|pasta_noodle
+soba|Soba|soba noodles,buckwheat noodles|pasta_noodle
+somen|Somen|somen noodles|pasta_noodle
+ramen_noodles|Ramen noodles|fresh ramen|pasta_noodle
+instant_ramen|Instant noodles|instant ramen,maggi,cup noodles|pasta_noodle||=boiled,cooked,crushed
+abura_age|Aburaage|fried tofu pouches,inari|tofu||=drained,sliced,strips
+natto|Natto|fermented soybeans|tofu||=whole,whisked
+kamaboko|Kamaboko|fish cake,narutomaki|seafood||=sliced
+surimi|Imitation crab|crab sticks,surimi,kanikama|seafood||=shredded,sliced,chopped
+unagi|Unagi|grilled eel|seafood||=sliced,warm
+tobiko|Tobiko|flying fish roe|seafood||=whole
+ikura|Ikura|salmon roe|seafood||=whole
+sashimi_tuna|Sashimi-grade tuna|maguro|seafood||=sliced,cubed
+dried_sardines|Dried sardines|niboshi,iriko|seafood||=whole,ground
+wagyu|Wagyu beef||meat||=sliced,cubed,grilled
+# --- Korean pantry
+gochujang|Gochujang|korean chilli paste,korean red pepper paste|sauce
+gochugaru|Gochugaru|korean chilli flakes,korean red pepper flakes|ground_spice||=
+doenjang|Doenjang|korean soybean paste|sauce
+ssamjang|Ssamjang||sauce
+korean_soy_sauce|Korean soup soy sauce|guk-ganjang|sauce
+korean_bbq_sauce|Korean barbecue sauce|bulgogi sauce,galbi sauce|sauce
+korean_anchovy_sauce|Korean anchovy sauce|myeolchi aekjeot|sauce
+rice_syrup|Rice syrup|ssal-yeot,jocheong,brown rice syrup|sweetener
+kimchi|Kimchi|napa cabbage kimchi,baechu kimchi|pickle||=chopped,drained
+radish_kimchi|Radish kimchi|kkakdugi|pickle||=whole,chopped
+korean_radish|Korean radish|mu|vegetable|cubed,julienned
+perilla_oil|Perilla oil|deulgireum|oil_fat
+perilla_seeds|Perilla seeds|deulkkae|nut_seed||=whole,ground,dry_roasted
+korean_rice_cakes|Korean rice cakes|tteok,garaetteok,tteokbokki rice cakes|grain||=soaked,sliced,boiled
+naengmyeon|Naengmyeon noodles|buckwheat cold noodles|pasta_noodle
+korean_pancake_mix|Korean pancake mix|buchimgaru|flour
+korean_fish_cake|Korean fish cake|eomuk,odeng|seafood||=sliced,strips
+dried_anchovies|Dried anchovies|myeolchi,nethili,kozhuva|seafood||=whole,cleaned,fried,ground
+seasoned_laver|Seasoned seaweed snack|gim,korean seaweed|vegetable||=whole,crushed,torn
+spam|Luncheon meat|spam|meat||=sliced,cubed,fried
+korean_pear|Asian pear|nashi,korean pear|fruit|grated
+jujube_tea|Jujube tea||drink
+soju|Soju||drink
+makgeolli|Makgeolli|korean rice wine|drink
