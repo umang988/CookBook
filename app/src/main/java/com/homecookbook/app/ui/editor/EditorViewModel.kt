@@ -162,6 +162,8 @@ class EditorViewModel(
     private val savedState: SavedStateHandle,
     /** The built-in Method hints; read once when the editor opens. */
     private val builtInPhrases: suspend () -> List<String> = { emptyList() },
+    /** Shown once as the editor's message after it has loaded (what an import wants checked). */
+    private val initialMessage: String? = null,
 ) : ViewModel() {
     private val isNewRecipe = recipeId == 0L
     /**
@@ -203,7 +205,7 @@ class EditorViewModel(
             val stored = storedId?.let { recipes.observeRecipe(it).first()?.toDraft() }
             knownPhotos += stored?.photos.orEmpty()
             session.update { s ->
-                when {
+                val loaded = when {
                     // A stored recipe always wins: an edit that raced its load must not replace the whole recipe.
                     stored != null -> s.copy(loading = false, draft = stored, savedVersion = s.version)
                     // A brand-new recipe keeps anything typed while the ingredient list was loading.
@@ -213,6 +215,7 @@ class EditorViewModel(
                     }
                     else -> s.copy(loading = false)
                 }
+                loaded.copy(message = initialMessage ?: loaded.message)
             }
         }
         viewModelScope.launch {
@@ -396,6 +399,7 @@ class EditorViewModel(
                 },
             )
         }
+        if (picker.editingIndex == null) viewModelScope.launch { ingredients.adopt(picker.ingredientId) }
         session.update { it.copy(picker = null, search = "") }
     }
 

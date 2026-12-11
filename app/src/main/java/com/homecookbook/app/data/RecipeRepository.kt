@@ -4,7 +4,9 @@ import androidx.room.withTransaction
 import com.homecookbook.app.domain.Amount
 import com.homecookbook.app.domain.BinnedRecipe
 import com.homecookbook.app.domain.Diet
+import com.homecookbook.app.domain.ImportDraft
 import com.homecookbook.app.domain.IngredientLine
+import com.homecookbook.app.domain.IngredientTarget
 import com.homecookbook.app.domain.IngredientOption
 import com.homecookbook.app.domain.LabelCodec
 import com.homecookbook.app.domain.MeasureUnit
@@ -13,6 +15,7 @@ import com.homecookbook.app.domain.PrepStateRef
 import com.homecookbook.app.domain.Recipe
 import com.homecookbook.app.domain.RecipeLabels
 import com.homecookbook.app.domain.RecipeSummary
+import com.homecookbook.app.domain.SavedImport
 import com.homecookbook.app.domain.Seed
 import com.homecookbook.app.domain.SeedPlanner
 import kotlinx.coroutines.flow.Flow
@@ -33,6 +36,7 @@ private fun RecipeEntity.labels() = RecipeLabels(
 
 class RecipeRepository(private val db: AppDatabase, private val clock: () -> Long = System::currentTimeMillis) {
     private val dao = db.recipeDao()
+    private val ingredientDao = db.ingredientDao()
 
     fun observeSummaries(): Flow<List<RecipeSummary>> =
         combine(dao.observeRecipes(), dao.observeAllPhotos(), dao.observeAllLines()) { recipes, photos, lines ->
@@ -155,7 +159,61 @@ class RecipeRepository(private val db: AppDatabase, private val clock: () -> Lon
             )
             dao.insertLineStates(line.states.mapIndexed { p, state -> RecipeIngredientStateEntity(lineId, p, state.id) })
         }
+        ingredientDao.deleteUnusedImported()
         id
+    }
+
+    /**
+     * Saves a recipe read from a file. Names the person's list lacks become ingredients marked as made by the
+     * import (a name already on the list, in any letter case, is reused); the states chosen are offered for
+     * their ingredients. [SavedImport.newIngredients] lists the names actually added, in line order.
+     */
+    suspend fun saveImport(draft: ImportDraft): SavedImport = db.withTransaction {
+        val created = LinkedHashMap<String, Pair<Long, IngredientEntity>>() // lower-cased name -> id and row
+        val newNames = mutableListOf<String>()
+        val lines = draft.lines.map { line ->
+            val (id, entity) = when (val target = line.target) {
+                is IngredientTarget.Existing -> {
+                    val option = target.option
+                    option.id to IngredientEntity(name = option.name, aliases = "", category = option.category, builtInKey = null)
+                }
+                is IngredientTarget.New -> {
+                    val name = target.name.trim()
+                    created.getOrPut(name.lowercase()) {
+                        val own = ingredientDao.visibleUserIngredientByName(name)
+                        if (own != null) {
+                            own.id to own
+                        } else {
+                            val row = IngredientEntity(name = name, aliases = "", category = null, builtInKey = null, addedByImport = true)
+                            newNames += name
+                            ingredientDao.insertIngredient(row) to row
+                        }
+                    }
+                }
+            }
+            line.states.forEach { state -> // IGNORE: a state already offered keeps its place
+                ingredientDao.insertIngredientStates(listOf(IngredientStateEntity(id, state.id, ingredientDao.maxStatePosition(id) + 1)))
+            }
+            val option = (line.target as? IngredientTarget.Existing)?.option
+            IngredientLine(
+                ingredientId = id,
+                ingredientName = option?.name ?: entity.name,
+                states = line.states,
+                planned = line.planned,
+                nonVeg = option?.nonVeg ?: NonVegIngredients.isNonVeg(entity.category, entity.builtInKey),
+            )
+        }
+        val recipeId = save(
+            Recipe(
+                name = draft.name,
+                description = draft.description,
+                servings = draft.servings,
+                ingredients = lines,
+                steps = draft.steps,
+                notes = draft.notes,
+            ),
+        )
+        SavedImport(recipeId, newNames)
     }
 
     /** Main ingredients typed on recipes in the list, each spelling once, for the editor to offer again. */
@@ -171,6 +229,7 @@ class RecipeRepository(private val db: AppDatabase, private val clock: () -> Lon
     suspend fun delete(id: Long): List<String> = db.withTransaction {
         val files = dao.photoFiles(id)
         dao.deleteRecipe(id)
+        ingredientDao.deleteUnusedImported()
         files
     }
 }
@@ -192,6 +251,11 @@ class IngredientRepository(private val db: AppDatabase) {
                 )
             }
         }
+
+    /** The person picked this ingredient by hand, so it is theirs now and the import cleanup leaves it alone. */
+    suspend fun adopt(id: Long) = dao.adopt(id)
+
+    suspend fun allStates(): List<PrepStateRef> = dao.allStates().map { PrepStateRef(it.id, it.name) }
 
     suspend fun addIngredient(name: String, aliases: List<String> = emptyList()): Long =
         dao.insertIngredient(

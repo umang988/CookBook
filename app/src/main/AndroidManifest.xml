@@ -3,6 +3,12 @@
 
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
+    <!-- AI import sends a picked file to Google Gemini; Settings › App updates asks GitHub for the newest version
+         and downloads it (update/AppUpdates.kt). Nothing else goes online. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Settings › App updates hands a downloaded APK to Android's installer, which asks before it updates the app. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
     <application
         android:name=".CookbookApp"
         android:allowBackup="true"

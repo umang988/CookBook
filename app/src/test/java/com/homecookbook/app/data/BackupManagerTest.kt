@@ -195,6 +195,24 @@ class BackupManagerTest {
         assertEquals(com.homecookbook.app.domain.RecipeLabels(), newPhone.recipes.observeRecipe(7).first()!!.labels)
     }
 
+    @Test fun `import marks survive a backup round trip`() = runBlocking {
+        val kirsch = phone.ingredients.addIngredient("Kirsch")
+        val unused = phone.ingredients.addIngredient("Unused")
+        phone.recipes.save(Recipe(name = "Cake", ingredients = listOf(IngredientLine(kirsch, "Kirsch"))))
+        phone.db.openHelper.writableDatabase.execSQL("UPDATE ingredients SET addedByImport = 1 WHERE id IN ($kirsch, $unused)")
+        newPhone.backup.restore(ByteArrayInputStream(phone.exportBytes()))
+        val restored = newPhone.db.backupDao().ingredients()
+        assertEquals(listOf("Kirsch"), restored.map { it.name })
+        assertTrue(restored.single().addedByImport)
+    }
+
+    @Test fun `a version 6 backup restores with nothing marked`() = runBlocking {
+        val json = """{"app":"cookbook","formatVersion":6,"exportedAt":1,"ingredients":[""" +
+            """{"id":3,"name":"Kirsch","aliases":"","category":null,"builtInKey":null,"hidden":false}]}"""
+        newPhone.backup.restore(ByteArrayInputStream(zipOf("backup.json" to json.toByteArray())))
+        assertEquals(listOf(false), newPhone.db.backupDao().ingredients().map { it.addedByImport })
+    }
+
     @Test fun `photo entries that try to escape the photo folder are ignored`() = runBlocking {
         phone.addAlooRecipe()
         val good = phone.exportBytes()

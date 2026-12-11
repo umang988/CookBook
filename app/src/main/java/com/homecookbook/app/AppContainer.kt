@@ -11,16 +11,29 @@ import com.homecookbook.app.data.RecipeRepository
 import com.homecookbook.app.data.RecipeSharer
 import com.homecookbook.app.data.RendererPdfPages
 import com.homecookbook.app.data.SettingsStore
+import com.homecookbook.app.data.importer.GeminiRecipeReader
+import com.homecookbook.app.data.importer.ImportFileLoader
+import com.homecookbook.app.data.importer.ImportKeyStore
+import com.homecookbook.app.data.importer.ImportResultStore
+import com.homecookbook.app.data.importer.RecipeImporter
+import com.homecookbook.app.data.importer.RecipeReader
+import com.homecookbook.app.data.importer.UrlConnectionTransport
 import com.homecookbook.app.domain.PhraseBook
 import com.homecookbook.app.domain.SeedParser
+import com.homecookbook.app.update.AppUpdater
+import com.homecookbook.app.update.GitHubReleases
+import com.homecookbook.app.update.Releases
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Hand-wired app dependencies; one instance lives in [CookbookApp]. */
-class AppContainer(context: Context) {
+/**
+ * Hand-wired app dependencies; one instance lives in [CookbookApp].
+ * [releases] is where App updates looks for new versions: GitHub unless given.
+ */
+class AppContainer(context: Context, private val releases: Releases? = null) {
     private val appContext = context.applicationContext
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -34,6 +47,22 @@ class AppContainer(context: Context) {
     val contentResolver = appContext.contentResolver!!
     val pdfOpener = PdfOpener { uri ->
         RendererPdfPages(requireNotNull(contentResolver.openFileDescriptor(uri, "r")) { "Can't open $uri" })
+    }
+
+    val importKey = ImportKeyStore(appContext)
+    val importResults = ImportResultStore(appContext)
+
+    /** A `var` so tests can swap in a fake reader. */
+    var recipeReader: RecipeReader = GeminiRecipeReader(UrlConnectionTransport()) { importKey.key.value }
+    val importer = RecipeImporter(ImportFileLoader(contentResolver)::load, { recipeReader }, recipes, ingredients)
+
+    /** Settings › App updates: newer versions published on GitHub. One per process, so a download outlives Settings. */
+    val updates by lazy {
+        AppUpdater(
+            releases ?: GitHubReleases(appContext.cacheDir, userAgent = "Cookbook/${BuildConfig.VERSION_NAME}"),
+            BuildConfig.VERSION_NAME,
+            CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
+        )
     }
 
     /** Adds any built-in ingredients this phone is missing (all of them on first launch). */

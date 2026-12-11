@@ -1,6 +1,7 @@
 # Cookbook — design notes
 
-Offline Android cookbook. No accounts, no server; everything lives on the phone.
+Offline Android cookbook. No accounts, no server; everything lives on the phone. The internet is used only to
+send a file you picked to Google Gemini for AI import, and for Settings › App updates (GitHub Releases).
 Personal use first (the owner tests it); Play Store later, so nothing should block shipping.
 
 ## Why two amounts per ingredient
@@ -147,6 +148,44 @@ Rice" under the description. Not on the shared PDF. Stored as `recipes.diet` (NU
 `meals`, `courses` (codes) and `mainIngredients` (names), '|'-separated (database v6, backup format 6; older
 backups restore with no labels). Spec: docs/superpowers/specs/2026-12-09-recipe-labels-design.md.
 
+## Import (v0.2.16; built as 0.2.15, released together with App updates)
+The owner asked to add recipes from a photo or PDF instead of typing them. The + button on Home opens a sheet with
+**Type it in** and **Import from a photo or PDF**. Without a key saved, the second row opens the **AI import** page
+(intro, "Get a free key" steps, a warning not to add a card or billing, a Your key field, Open Google AI Studio, Save);
+saving checks the key with Google, then the file picker opens. With a key saved, the picker (`OpenDocument`, images and
+PDFs) opens at once. The picked file goes to a **Reading your recipe...** page (Cancel), then straight into the editor
+with the message "Read from your file. Check everything before cooking." (plus "Added to your ingredients: ..." for
+new ingredients, and a note when the steps are Gemini's own words because Google wouldn't copy them). The recipe is
+already saved, so leaving the editor shows its page. Failures show one plain line with Try again and Choose another file, plus Open AI import when the key is the
+problem and Type it in when Google wouldn't read the recipe (no internet, free limit used up, key refused, no recipe found, file too big, can't open, needs an update,
+Google wouldn't read it, other).
+
+How it works: `ImportFileLoader` shrinks a picture to 3072 px on the long side, upright, JPEG 85 (PDFs go as they are;
+a PDF, or a picture after shrinking, over 14 MB is too big, and running out of memory counts as too big too). `GeminiRecipeReader` calls `gemini-flash-latest` (`GeminiRecipeReader.MODEL`)
+on `generativelanguage.googleapis.com` with the key in the `x-goog-api-key` header and a JSON schema for the answer; the
+key check is a GET of the model that uses no generate quota. `ImportMapper` (pure) turns the answer into a draft against
+the ingredient list: matched ingredients are used, unknown ones are added; the planned amount goes in the first
+amount box, and anything that doesn't fit (other units, extra words, lines under headings) is kept under
+"Ingredients as written in the file:" in Notes. Text from the file is kept as written, with no translation or fixing.
+A copyright refusal (`RECITATION`) is retried once, asking for the steps in Gemini's own words with every amount,
+temperature and time kept. Safety refusals count as "Google wouldn't read it". The request is built and read off the
+main thread, the file is encoded straight into one array and sent with a fixed length, and Cancel disconnects the
+request. A recipe name that differs from the list pick only by a plural ending is not listed in Notes; an amount
+that is a range ("2-3") or "to taste" with a number is. A blank name becomes "Imported recipe".
+
+Privacy: the key lives in its own file (`secrets.xml`), which the backup rules leave out, so it never goes to Google's
+cloud backup or another phone. Network: `INTERNET` permission; for import only `generativelanguage.googleapis.com`, only during an
+import the owner started or a key check from the AI import page (App updates is the app's only other request). Settings has an **AI import** section (Key saved with
+Change and Remove, or No key yet with Set up); Change opens the AI import page on an empty field, ready for a new key.
+Database v7, backup format 7: `ingredients.addedByImport` (AutoMigration 6 to 7) marks the ingredients an import
+created. They are removed again automatically once no recipe uses them (recipes in the recycle bin still count), so
+a cancelled or deleted import leaves no clutter; picking such an ingredient by hand in the editor keeps it (it becomes
+the owner's own). The cleanup runs when a recipe is saved, when one is deleted for good, and after a backup is
+restored. An import's saved recipe is also noted in `import_results.xml` (left out of backups like `secrets.xml`)
+until the reading page is left, so if Android ends the app after the save the restored page shows that recipe instead
+of importing again. Spec: docs/superpowers/specs/2026-12-09-import-recipe-design.md. Tests: `ImportFlowTest` walks it through the real app with a
+fake reader; the live call to Google is checked on a phone.
+
 ## Backup
 Settings → Back up writes one `.zip` (`backup.json` + `photos/`) via the system file picker
 (Downloads, Drive, …). Restore replaces everything after confirmation. Home screen nudges when the last
@@ -176,6 +215,21 @@ Example: [docs/screenshots/12-pdf-preview.png](screenshots/12-pdf-preview.png).
 Testing: Robolectric has no native `PdfDocument`, and androidx `FileProvider` can't resolve paths on a
 Windows JVM, so tests draw the same pages onto bitmaps (`RecipePdfWriter.render`) and give `RecipeSharer`
 stand-ins for those two steps. The real PDF and share menu are checked on a phone.
+
+## App updates (v0.2.16)
+Settings › App updates, ported from the Connect Us app. Each time Settings opens (the owner's choice; never at app
+start, never in the background, no notifications) the app asks
+`api.github.com/repos/umang988/CookBook/releases/latest` for the newest release; a newer version tag with an
+`.apk` asset (https only) shows "Update available: 0.2.17 (6.1 MB)" with **Update now** and a closed "What's
+new" (the release notes, i.e. the version's CHANGELOG section, as plain text). Update now downloads into
+`cacheDir/updates/` (via a `.part` file; a short download is thrown away) and hands the APK to Android's
+installer through the FileProvider; Android asks once to allow installs from Cookbook. The download belongs to
+one `AppUpdater` per process (`AppContainer.updates`), so it carries on outside Settings, and `MainActivity`
+opens the installer on whatever page is showing. One button does the next step: Check again / Update now /
+Install (reopens the installer) / Try again. Only the release JSON and the APK are fetched; nothing is sent.
+Code: `update/` (AppUpdates.kt, AppUpdater.kt, InstallUpdate.kt), `ui/settings/UpdateSection.kt`. Tests run
+`TestCookbookApp` (src/test/resources/robolectric.properties), whose updates never go online.
+Releasing: README → "Releasing a new version". Spec: docs/superpowers/specs/2026-12-11-app-updates-design.md.
 
 ## Stack (builder's call)
 Kotlin, Jetpack Compose + Material 3, Room (auto-migrations: v2 adds recipe notes, v3 the video link),

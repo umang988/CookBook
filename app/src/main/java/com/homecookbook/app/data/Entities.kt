@@ -74,6 +74,8 @@ data class IngredientEntity(
     val category: String?,
     val builtInKey: String?,
     val hidden: Boolean = false,
+    /** Added in database version 7: made by importing a recipe; removed once no recipe line uses it, unless picked by hand. Older backups get false. */
+    @ColumnInfo(defaultValue = "0") val addedByImport: Boolean = false,
 )
 
 @Serializable

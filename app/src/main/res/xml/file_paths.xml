@@ -2,4 +2,6 @@
 <paths>
     <cache-path name="camera" path="camera/" />
     <cache-path name="share" path="share/" />
+    <!-- Downloaded app updates, for Android's installer (update/AppUpdates.kt). -->
+    <cache-path name="updates" path="updates/" />
 </paths>

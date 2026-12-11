@@ -506,4 +506,31 @@ class EditorViewModelTest {
         vm.toggleMainIngredient("mushroom")
         assertEquals(emptyList<String>(), vm.state.value.draft.labels.mainIngredients)
     }
+
+    @Test fun `picking an import-made ingredient by hand adopts it`() {
+        runBlocking {
+            val id = ingredients.addIngredient("Kirsch")
+            db.openHelper.writableDatabase.execSQL("UPDATE ingredients SET addedByImport = 1 WHERE id = $id")
+        }
+        val vm = newEditor()
+        vm.awaitState { !it.loading }
+        vm.onSearch("Kirsch")
+        vm.openPicker(vm.awaitState { s -> s.chips.any { it.option.name == "Kirsch" } }.chips.first { it.option.name == "Kirsch" }.option)
+        vm.awaitState { it.picker != null }
+        vm.onPlannedQty("1")
+        vm.confirmPicker()
+        val deadline = System.currentTimeMillis() + 5_000
+        while (runBlocking { db.backupDao().ingredients() }.single { it.name == "Kirsch" }.addedByImport) {
+            check(System.currentTimeMillis() < deadline) { "Kirsch was never adopted" }
+            Thread.sleep(20)
+        }
+    }
+
+    @Test fun `import message shows once`() {
+        val vm = EditorViewModel(0, recipes, ingredients, photos, 60_000, SavedStateHandle(), { emptyList() }, "Read from your file.")
+            .also { editors += it }
+        assertEquals("Read from your file.", vm.awaitState { !it.loading }.message)
+        vm.messageShown()
+        assertNull(vm.state.value.message)
+    }
 }

@@ -37,6 +37,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -72,10 +73,10 @@ import com.homecookbook.app.ui.theme.extra
 import java.io.File
 
 @Composable
-fun EditorRoute(recipeId: Long, onFinished: (EditorResult) -> Unit) {
+fun EditorRoute(recipeId: Long, initialMessage: String? = null, onFinished: (EditorResult) -> Unit) {
     val container = appContainer()
     val vm = appViewModel(key = "editor-$recipeId") {
-        EditorViewModel(recipeId, it.recipes, it.ingredients, it.photos, savedState = createSavedStateHandle(), builtInPhrases = it::builtInPhrases)
+        EditorViewModel(recipeId, it.recipes, it.ingredients, it.photos, savedState = createSavedStateHandle(), builtInPhrases = it::builtInPhrases, initialMessage = initialMessage)
     }
     val state by vm.state.collectAsStateWithLifecycle()
 
@@ -210,7 +211,16 @@ private val NoChromeHeight = 240.dp
 fun EditorScreen(state: EditorUiState, photoFile: (String) -> File, actions: EditorActions, sheetActions: SheetActions) {
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(state.message) {
-        state.message?.let { snackbar.showSnackbar(it); actions.onMessageShown() }
+        state.message?.let { message ->
+            // A long message (what an import wants checked) stays up longer, with a way to close it.
+            val long = message.length > 60
+            snackbar.showSnackbar(
+                message,
+                withDismissAction = long,
+                duration = if (long) SnackbarDuration.Long else SnackbarDuration.Short,
+            )
+            actions.onMessageShown()
+        }
     }
 
     // True while a Method step is typed in: the hint strip takes the bottom, so Back/Next step aside.

@@ -37,6 +37,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -71,7 +74,7 @@ import java.util.concurrent.TimeUnit
 private val TABS = listOf(HomeFilter.ALL to "All", HomeFilter.FAVOURITES to "Favourites")
 
 @Composable
-fun HomeRoute(onOpenRecipe: (Long) -> Unit, onNewRecipe: () -> Unit, onOpenSettings: () -> Unit) {
+fun HomeRoute(onOpenRecipe: (Long) -> Unit, onNewRecipe: () -> Unit, onOpenSettings: () -> Unit, onImport: () -> Unit) {
     val vm = appViewModel { HomeViewModel(it.recipes, it.settings) }
     val state by vm.state.collectAsStateWithLifecycle()
     val photos = appContainer().photos
@@ -82,6 +85,7 @@ fun HomeRoute(onOpenRecipe: (Long) -> Unit, onNewRecipe: () -> Unit, onOpenSetti
         onFilterChange = vm::onFilterChange,
         onOpenRecipe = onOpenRecipe,
         onNewRecipe = onNewRecipe,
+        onImport = onImport,
         onOpenSettings = onOpenSettings,
         onLabelChange = vm::onLabelChange,
         onClearLabels = vm::clearLabels,
@@ -99,12 +103,17 @@ fun HomeScreen(
     onOpenSettings: () -> Unit,
     onLabelChange: (LabelGroup, String?) -> Unit = { _, _ -> },
     onClearLabels: () -> Unit = {},
+    onImport: () -> Unit = {},
 ) {
+    var sheetOpen by rememberSaveable { mutableStateOf(false) }
+    if (sheetOpen) {
+        NewRecipeSheet(onDismiss = { sheetOpen = false }, onTypeItIn = onNewRecipe, onImport = onImport)
+    }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         floatingActionButton = {
             FloatingActionButton(
-                onClick = onNewRecipe,
+                onClick = { sheetOpen = true },
                 shape = CircleShape,
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -176,7 +185,7 @@ fun HomeScreen(
 
                 when {
                     state.loading -> Unit
-                    state.totalCount == 0 -> fullWidth { EmptyCookbook(onNewRecipe) }
+                    state.totalCount == 0 -> fullWidth { EmptyCookbook { sheetOpen = true } }
                     state.recipes.isEmpty() && !state.labels.isEmpty -> fullWidth {
                         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth().padding(vertical = 40.dp)) {
                             Text(

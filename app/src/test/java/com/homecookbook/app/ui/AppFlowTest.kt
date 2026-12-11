@@ -148,6 +148,8 @@ class AppFlowTest {
         waitForText("Your cookbook is empty")
         shot("1-home-empty")
         compose.onNodeWithText("Add your first recipe").performClick()
+        waitForText("Import from a photo or PDF")
+        compose.onNodeWithText("Type it in").performClick()
 
         // 1 of 4 · Details
         waitForText("New recipe")

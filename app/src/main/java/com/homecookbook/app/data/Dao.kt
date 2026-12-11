@@ -162,6 +162,15 @@ interface IngredientDao {
 
     @Query("UPDATE ingredients SET hidden = 1 WHERE id = :id") suspend fun hide(id: Long)
 
+    /** Import-made ingredients no recipe line uses (recipes in the recycle bin still count). */
+    @Query("DELETE FROM ingredients WHERE addedByImport = 1 AND id NOT IN (SELECT ingredientId FROM recipe_ingredients)")
+    suspend fun deleteUnusedImported()
+
+    /** Picked by hand: from now on it stays like any ingredient the person added. */
+    @Query("UPDATE ingredients SET addedByImport = 0 WHERE id = :id") suspend fun adopt(id: Long)
+
+    @Query("SELECT * FROM prep_states") suspend fun allStates(): List<PrepStateEntity>
+
     @Query("SELECT * FROM ingredients WHERE builtInKey IS NOT NULL")
     suspend fun builtInIngredients(): List<IngredientEntity>
 

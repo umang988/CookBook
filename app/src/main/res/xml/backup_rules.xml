@@ -3,4 +3,6 @@
     <include domain="database" path="." />
     <include domain="file" path="photos/" />
     <include domain="sharedpref" path="." />
+    <exclude domain="sharedpref" path="secrets.xml" />
+    <exclude domain="sharedpref" path="import_results.xml" />
 </full-backup-content>

@@ -55,6 +55,7 @@ import com.homecookbook.app.BuildConfig
 import com.homecookbook.app.data.RecipeLayout
 import com.homecookbook.app.data.ThemeChoice
 import com.homecookbook.app.domain.Accent
+import com.homecookbook.app.ui.appContainer
 import com.homecookbook.app.ui.appViewModel
 import com.homecookbook.app.ui.components.BackTitleRow
 import com.homecookbook.app.ui.components.CookIcon
@@ -63,20 +64,27 @@ import com.homecookbook.app.ui.components.ReadableWidth
 import com.homecookbook.app.ui.components.GreenButton
 import com.homecookbook.app.ui.components.SectionHeader
 import com.homecookbook.app.ui.theme.extra
+import com.homecookbook.app.update.UpdateState
 import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
 @Composable
-fun SettingsRoute(onBack: () -> Unit, onOpenBin: () -> Unit = {}) {
+fun SettingsRoute(onBack: () -> Unit, onOpenBin: () -> Unit = {}, onOpenAiImport: () -> Unit = {}) {
     val vm = appViewModel {
         SettingsViewModel(
             it.backup, it.settings, it.contentResolver, afterRestore = it::applyBuiltInIngredients,
             binCount = it.recipes.observeBin().map { bin -> bin.size },
+            aiKeySaved = it.importKey.key.map { key -> key != null },
+            clearAiKey = it.importKey::clear,
         )
     }
     val state by vm.state.collectAsStateWithLifecycle()
+    // App updates: look for a new version each time Settings opens (the owner's choice).
+    val updates = appContainer().updates
+    LaunchedEffect(Unit) { updates.refresh() }
+    val update by updates.state.collectAsStateWithLifecycle()
     val createBackup = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
         uri?.let(vm::backUpTo)
     }
@@ -96,6 +104,10 @@ fun SettingsRoute(onBack: () -> Unit, onOpenBin: () -> Unit = {}) {
         onRestore = { openBackup.launch(arrayOf("application/zip", "application/octet-stream", "application/x-zip-compressed")) },
         onMessageShown = vm::messageShown,
         onOpenBin = onOpenBin,
+        onOpenAiImport = onOpenAiImport,
+        onRemoveAiKey = vm::removeAiKey,
+        update = update,
+        onUpdateTap = updates::onTap,
     )
 }
 
@@ -110,6 +122,11 @@ fun SettingsScreen(
     onRestore: () -> Unit,
     onMessageShown: () -> Unit,
     onOpenBin: () -> Unit = {},
+    onOpenAiImport: () -> Unit = {},
+    onRemoveAiKey: () -> Unit = {},
+    /** Settings › App updates; null hides the section. */
+    update: UpdateState? = null,
+    onUpdateTap: () -> Unit = {},
 ) {
     val snackbar = remember { SnackbarHostState() }
     var confirmRestore by rememberSaveable { mutableStateOf(false) }
@@ -175,6 +192,30 @@ fun SettingsScreen(
                 )
             }
 
+            Section("AI import") {
+                Body("Reads recipes from photos and PDFs with Google Gemini.")
+                if (state.aiKeySaved) {
+                    Text(
+                        "Key saved",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(top = 8.dp, bottom = 14.dp),
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        SettingsOutlinedButton("Change", onOpenAiImport)
+                        SettingsOutlinedButton("Remove", onRemoveAiKey)
+                    }
+                } else {
+                    Text(
+                        "No key yet",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.extra.muted,
+                        modifier = Modifier.padding(top = 8.dp, bottom = 14.dp),
+                    )
+                    SettingsOutlinedButton("Set up", onOpenAiImport)
+                }
+            }
+
             Section("Back up") {
                 Body(
                     "Saves every recipe, photo and your ingredient list into one .zip file. Keep it somewhere safe, " +
@@ -230,8 +271,15 @@ fun SettingsScreen(
                 }
             }
 
+            if (update != null) {
+                Section("App updates") { UpdateSection(update, BuildConfig.VERSION_NAME, onUpdateTap) }
+            }
+
             Section("About") {
-                Body("Cookbook ${BuildConfig.VERSION_NAME}. Everything stays on this phone: no account, no server.")
+                Body(
+                    "Cookbook ${BuildConfig.VERSION_NAME}. Your recipes stay on this phone: no account, no server. " +
+                        "The app goes online only to look for and fetch updates, and for AI import.",
+                )
                 Spacer(Modifier.height(6.dp))
                 Text(
                     "Fonts: Fraunces and Inter (SIL Open Font License). Icons: Phosphor (MIT).",
@@ -258,6 +306,18 @@ private fun Section(title: String, content: @Composable () -> Unit) {
     SectionHeader(title)
     Spacer(Modifier.height(12.dp))
     content()
+}
+
+@Composable
+private fun SettingsOutlinedButton(text: String, onClick: () -> Unit) {
+    OutlinedButton(
+        onClick = onClick,
+        shape = RoundedCornerShape(10.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+        contentPadding = PaddingValues(horizontal = 20.dp),
+        modifier = Modifier.height(48.dp),
+    ) { Text(text) }
 }
 
 @Composable

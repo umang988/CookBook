@@ -40,9 +40,9 @@ data class BackupData(
         const val APP_ID = "cookbook"
         /** Bump when the entities change shape, and teach [BackupManager.restore] to read older versions. */
         // 2: recipes.notes, 3: recipes.videoUrl, 4: recipes.favourite, 5: recipes.deletedAt (recycle bin; the bin
-        // is backed up too), 6: recipes.diet/meals/courses/mainIngredients (labels). Older files read fine: missing
+        // is backed up too), 6: recipes.diet/meals/courses/mainIngredients (labels), 7: ingredients.addedByImport. Older files read fine: missing
         // fields take their defaults ("", false, not in the bin, no labels).
-        const val FORMAT_VERSION = 6
+        const val FORMAT_VERSION = 7
     }
 }
 
@@ -116,6 +116,7 @@ class BackupManager(
                 dao.insertSteps(data.steps)
                 dao.insertRecipeIngredients(data.recipeIngredients)
                 dao.insertRecipeIngredientStates(data.recipeIngredientStates)
+                db.ingredientDao().deleteUnusedImported()
             }
 
             photoDir.mkdirs()

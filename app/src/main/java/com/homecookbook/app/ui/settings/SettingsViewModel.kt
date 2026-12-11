@@ -29,6 +29,8 @@ data class SettingsUiState(
     val message: String? = null,
     /** How many recipes wait in the recycle bin. */
     val binCount: Int = 0,
+    /** Whether a Gemini key is stored for importing recipes. */
+    val aiKeySaved: Boolean = false,
 )
 
 class SettingsViewModel(
@@ -39,6 +41,8 @@ class SettingsViewModel(
     private val afterRestore: suspend () -> Unit = {},
     private val clock: () -> Long = System::currentTimeMillis,
     binCount: Flow<Int> = flowOf(0),
+    aiKeySaved: Flow<Boolean> = flowOf(false),
+    private val clearAiKey: () -> Unit = {},
 ) : ViewModel() {
     private val work = MutableStateFlow(SettingsUiState())
 
@@ -47,6 +51,7 @@ class SettingsViewModel(
             w.copy(lastBackupAt = last, recipeLayout = layout, theme = theme, accent = accent)
         }
         .combine(binCount) { s, count -> s.copy(binCount = count) }
+        .combine(aiKeySaved) { s, saved -> s.copy(aiKeySaved = saved) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState())
 
     fun backUpTo(uri: Uri) = run("Couldn't save the backup.") {
@@ -66,6 +71,8 @@ class SettingsViewModel(
     fun setTheme(choice: ThemeChoice) = settings.setTheme(choice)
 
     fun setAccent(accent: Accent) = settings.setAccent(accent)
+
+    fun removeAiKey() = clearAiKey()
 
     fun messageShown() = work.update { it.copy(message = null) }
 

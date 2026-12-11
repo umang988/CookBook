@@ -108,4 +108,17 @@ class MigrationTest {
             db.close()
         }
     }
+
+    @Test fun `version 6 database opens with nothing marked as imported`() = runBlocking {
+        val file = createDatabase(6)
+        SQLiteDatabase.openOrCreateDatabase(file, null).use { db ->
+            db.execSQL("INSERT INTO ingredients (id, name, aliases, category, builtInKey, hidden) VALUES (1, 'Jaggery syrup', '', NULL, NULL, 0)")
+        }
+        val db = AppDatabase.open(context, DB_NAME)
+        try {
+            assertEquals(listOf(false), db.backupDao().ingredients().map { it.addedByImport })
+        } finally {
+            db.close()
+        }
+    }
 }
