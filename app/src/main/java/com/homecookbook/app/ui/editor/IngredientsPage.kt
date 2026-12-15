@@ -222,8 +222,8 @@ private fun LineRow(
             )
             Column(Modifier.weight(1f)) {
                 Text(line.ingredientName, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium))
-                if (line.states.isNotEmpty()) {
-                    Text(line.stateText, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.extra.muted)
+                if (line.detailText.isNotEmpty()) {
+                    Text(line.detailText, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.extra.muted)
                 }
             }
             Spacer(Modifier.width(12.dp))

@@ -584,6 +584,49 @@ class EditorViewModelTest {
         assertEquals("Pizza sauce", runBlocking { recipes.observeRecipe(id).first()!!.ingredients.single().part })
     }
 
+    @Test fun `ticking optional marks the line and it is saved`() {
+        val vm = newEditor()
+        vm.open("Potato")
+        assertFalse(vm.awaitState { it.picker != null }.picker!!.optional)
+        vm.toggleOptional()
+        vm.awaitState { it.picker!!.optional }
+        vm.confirmPicker()
+        assertTrue(vm.awaitState { it.picker == null && it.draft.ingredients.size == 1 }.draft.ingredients.single().optional)
+        vm.flush()
+        val id = vm.awaitState { it.saveStatus == SaveStatus.SAVED }.let { runBlocking { recipes.observeSummaries().first { s -> s.isNotEmpty() }.single().id } }
+        assertTrue(runBlocking { recipes.observeRecipe(id).first()!!.ingredients.single().optional })
+    }
+
+    @Test fun `editing an optional line keeps it optional until unticked`() {
+        val vm = newEditor()
+        vm.open("Potato"); vm.toggleOptional(); vm.confirmPicker()
+        vm.awaitState { it.picker == null && it.draft.ingredients.size == 1 }
+
+        vm.openPickerForEdit(0)
+        assertTrue(vm.awaitState { it.picker != null }.picker!!.optional)
+        vm.onPlannedQty("7")
+        vm.confirmPicker()
+        val edited = vm.awaitState { it.picker == null && it.draft.ingredients.single().planned.qty == 7.0 }
+        assertTrue(edited.draft.ingredients.single().optional)
+
+        vm.openPickerForEdit(0)
+        vm.awaitState { it.picker != null }
+        vm.toggleOptional()
+        vm.confirmPicker()
+        assertFalse(vm.awaitState { it.picker == null && !it.draft.ingredients.single().optional }.draft.ingredients.single().optional)
+    }
+
+    @Test fun `an optional line keeps its part`() {
+        val vm = newEditor()
+        vm.addPart("Topping"); vm.addLine("Potato")
+        vm.openPickerForEdit(0)
+        vm.awaitState { it.picker != null }
+        vm.toggleOptional()
+        vm.confirmPicker()
+        val done = vm.awaitState { it.picker == null && it.draft.ingredients.single().optional }
+        assertEquals(listOf("Topping"), done.parts())
+    }
+
     @Test fun `a blank part name is not added`() {
         val vm = newEditor()
         vm.awaitState { !it.loading }

@@ -515,8 +515,8 @@ private fun IngredientRow(line: IngredientLine, last: Boolean, inPart: Boolean, 
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 11.dp)) {
             Column(Modifier.weight(1f)) {
                 Text(line.ingredientName, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium))
-                if (line.states.isNotEmpty()) {
-                    Text(line.stateText, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.extra.muted)
+                if (line.detailText.isNotEmpty()) {
+                    Text(line.detailText, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.extra.muted)
                 }
             }
             Spacer(Modifier.width(12.dp))
@@ -565,8 +565,8 @@ private fun ActualAmountSheet(line: IngredientLine, onDismiss: () -> Unit, onSav
                 .padding(bottom = 24.dp),
         ) {
             Text(line.ingredientName, style = MaterialTheme.typography.headlineSmall)
-            if (line.states.isNotEmpty()) {
-                Text(line.stateText, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.extra.muted)
+            if (line.detailText.isNotEmpty()) {
+                Text(line.detailText, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.extra.muted)
             }
             if (!line.planned.isEmpty) {
                 Text(

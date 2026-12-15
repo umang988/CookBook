@@ -18,7 +18,7 @@ object ImportMapper {
             val part = partName(ing.part) ?: lastPart
             lastPart = part
             val written = ing.written.trim()
-            val name = ing.name.trim().ifEmpty { written }
+            val name = ing.name.replace(OPTIONAL_IN_NAME, "").trim().ifEmpty { written }
             if (name.isEmpty()) continue
 
             val option = byName[IngredientSearch.normalize(ing.listName)]
@@ -36,9 +36,16 @@ object ImportMapper {
             val toTasteNumber = ing.quantity > 0 && ing.unit.trim().lowercase() == MeasureUnit.TO_TASTE.code
             val lostAmount = (amount == Amount.NONE && (ing.quantity > 0 || ing.unit.isNotBlank())) || toTasteNumber
             val isRange = RANGE.containsMatchIn(written)
-            if (ing.extra.isNotBlank() || lostAmount || isRange || matched.any { it == null } || nameDiffers) listed += written
+            // Gemini should flag it, but may leave the word in extra or in the name instead.
+            val (optionalWords, otherExtra) = ing.extra.split(PHRASE_BREAK).map { phrase -> phrase.trim { it.isWhitespace() || it == '-' } }
+                .filter { it.isNotEmpty() }.partition { it.equals("optional", ignoreCase = true) }
+            val optional = ing.optional || optionalWords.isNotEmpty() || OPTIONAL_IN_NAME.containsMatchIn(ing.name)
+            // Said on the line but flagged nowhere: not ticked, since it may be about something else on the line ("plus
+            // extra for greasing (optional)"), but kept in the notes.
+            val missedOptional = !optional && written.contains("optional", ignoreCase = true)
+            if (missedOptional || otherExtra.isNotEmpty() || lostAmount || isRange || matched.any { it == null } || nameDiffers) listed += written
 
-            lines += ImportLine(target, keptStates, amount, part)
+            lines += ImportLine(target, keptStates, amount, part, optional)
         }
 
         val blockLines = listed.filter { it.isNotEmpty() }
@@ -74,6 +81,12 @@ object ImportMapper {
 
     /** "2-3", "1–2", "2 to 3" in ASCII or Devanagari digits: an amount a single number can't hold. */
     private val RANGE = Regex("""[0-9०-९]\s*(?:[-–—]|\bto\b)\s*[0-9०-९]""")
+
+    /** What separates phrases in "optional, or use almonds". A hyphen only between spaces, so "non-optional" stays whole. */
+    private val PHRASE_BREAK = Regex("""[()\[\],;:.*–—]|\s-\s""")
+
+    /** "cashews (optional)", "cashews, optional", "optional: cashews": the word is about the line, not the ingredient's name. */
+    private val OPTIONAL_IN_NAME = Regex("""(?i)\s*[(\[]\s*optional\s*[)\]]|^\s*optional\b[\s:,–—-]*|[\s:,–—-]+optional\s*$""")
 
     private fun capitalise(text: String): String = text.replaceFirstChar { it.uppercase() }
 

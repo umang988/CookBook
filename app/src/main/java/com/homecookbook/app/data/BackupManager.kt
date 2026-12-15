@@ -40,9 +40,10 @@ data class BackupData(
         const val APP_ID = "cookbook"
         /** Bump when the entities change shape, and teach [BackupManager.restore] to read older versions. */
         // 2: recipes.notes, 3: recipes.videoUrl, 4: recipes.favourite, 5: recipes.deletedAt (recycle bin; the bin
-        // is backed up too), 6: recipes.diet/meals/courses/mainIngredients (labels), 7: ingredients.addedByImport, 8: recipe_ingredients.part. Older files read fine: missing
-        // fields take their defaults ("", false, not in the bin, no labels).
-        const val FORMAT_VERSION = 8
+        // is backed up too), 6: recipes.diet/meals/courses/mainIngredients (labels), 7: ingredients.addedByImport, 8: recipe_ingredients.part,
+        // 9: recipe_ingredients.optional. Older files read fine: missing fields take their defaults ("", false, not in
+        // the bin, no labels).
+        const val FORMAT_VERSION = 9
     }
 }
 

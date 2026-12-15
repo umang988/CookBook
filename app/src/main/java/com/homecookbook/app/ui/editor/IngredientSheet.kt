@@ -8,14 +8,17 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -29,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.homecookbook.app.domain.Amount
@@ -71,7 +75,11 @@ internal fun IngredientSheet(picker: PickerState, offeredStates: List<PrepStateR
                     planned != null -> Amount(planned, picker.plannedUnit)
                     else -> Amount.NONE
                 }
-                val preview = listOfNotNull(amount.takeIf { !it.isEmpty }?.format(), picker.selectedStates.joinToString(", ") { it.name }.ifEmpty { null })
+                val preview = listOfNotNull(
+                    amount.takeIf { !it.isEmpty }?.format(),
+                    picker.selectedStates.joinToString(", ") { it.name }.ifEmpty { null },
+                    "optional".takeIf { picker.optional },
+                )
                 val unreadable = listOfNotNull(
                     picker.plannedQty.takeIf { picker.plannedUnreadable },
                     picker.actualQty.takeIf { picker.actualUnreadable },
@@ -144,6 +152,20 @@ internal fun IngredientSheet(picker: PickerState, offeredStates: List<PrepStateR
                         Spacer(Modifier.width(6.dp))
                         Text("I know the actual amount")
                     }
+                }
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .padding(top = 4.dp)
+                        .fillMaxWidth()
+                        .toggleable(value = picker.optional, role = Role.Checkbox, onValueChange = { actions.onToggleOptional() })
+                        .heightIn(min = 48.dp),
+                ) {
+                    // Shifted left by the checkbox's own padding so the box lines up with the chips above.
+                    Checkbox(checked = picker.optional, onCheckedChange = null, modifier = Modifier.offset(x = (-2).dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text("Optional", style = MaterialTheme.typography.bodyMedium)
                 }
             }
 

@@ -39,6 +39,14 @@ class RecipeSheetTest {
         assertEquals(listOf("Potato, boiled, peeled", "Ghee"), rows.map { it.name })
     }
 
+    @Test fun `an optional row says so after its name`() {
+        val rows = sheet(
+            line("Cashews", Amount(50.0, MeasureUnit.GRAM), Amount.NONE, "roasted").copy(optional = true),
+            line("Salt").copy(optional = true),
+        ).ingredients
+        assertEquals(listOf(SheetRow("Cashews, roasted (optional)", "50 g"), SheetRow("Salt (optional)", "")), rows)
+    }
+
     @Test fun `the stats line`() {
         assertEquals("Serves 3 · Makes 1.1 kg", RecipeSheet.of(Recipe(servings = 3, weight = Amount(1.1, KILOGRAM))).stats)
         assertEquals("Serves 3", RecipeSheet.of(Recipe(servings = 3)).stats)

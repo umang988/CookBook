@@ -93,6 +93,7 @@ data class PickerState(
     val defaultUnit: MeasureUnit? = null,
     /** Carried onto the line, for veg or non-veg. */
     val nonVeg: Boolean = false,
+    val optional: Boolean = false,
 ) {
     /** Typed text that isn't a number ("2-3"), for a unit that needs one: saving it would drop the amount. */
     val plannedUnreadable: Boolean get() = unreadable(plannedQty, plannedUnit)
@@ -387,6 +388,7 @@ class EditorViewModel(
                     showActual = !line.actual.isEmpty,
                     defaultUnit = DefaultUnits.planned(option?.category) ?: line.planned.unit,
                     nonVeg = line.nonVeg,
+                    optional = line.optional,
                 ),
             )
         }
@@ -426,6 +428,7 @@ class EditorViewModel(
     fun onActualQty(text: String) = editPicker { it.copy(actualQty = text) }
     fun onActualUnit(unit: MeasureUnit?) = editPicker { it.copy(actualUnit = unit) }
     fun showActual() = editPicker { it.copy(showActual = true) }
+    fun toggleOptional() = editPicker { it.copy(optional = !it.optional) }
     fun closePicker() = session.update { it.copy(picker = null) }
 
     fun confirmPicker() {
@@ -440,6 +443,7 @@ class EditorViewModel(
             actual = if (picker.showActual) amountFrom(picker.actualQty, picker.actualUnit) else existing?.actual ?: Amount.NONE,
             note = existing?.note.orEmpty(),
             nonVeg = picker.nonVeg,
+            optional = picker.optional,
         )
         val index = picker.editingIndex
         if (index != null && index in session.value.draft.ingredients.indices) {

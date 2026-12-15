@@ -124,6 +124,8 @@ data class RecipeIngredientEntity(
     val note: String,
     /** Added in database version 8: the part this line is under ("Dough"); "" = none. Older backups get "". */
     @ColumnInfo(defaultValue = "") val part: String = "",
+    /** Added in database version 9: the recipe can be made without it. Older backups get false. */
+    @ColumnInfo(defaultValue = "0") val optional: Boolean = false,
 )
 
 /** The prep states chosen on one recipe line, in the order they were tapped. */

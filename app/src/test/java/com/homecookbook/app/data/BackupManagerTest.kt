@@ -231,6 +231,33 @@ class BackupManagerTest {
         assertEquals("", newPhone.recipes.observeRecipe(5).first()!!.ingredients.single().part)
     }
 
+    @Test fun `optional survives a backup round trip`() = runBlocking {
+        val maida = phone.ingredients.addIngredient("Maida")
+        val id = phone.recipes.save(
+            Recipe(name = "Pizza", ingredients = listOf(IngredientLine(maida, "Maida"), IngredientLine(maida, "Maida", optional = true))),
+        )
+        newPhone.backup.restore(ByteArrayInputStream(phone.exportBytes()))
+        assertEquals(listOf(false, true), newPhone.recipes.observeRecipe(id).first()!!.ingredients.map { it.optional })
+    }
+
+    @Test fun `a version 8 backup restores with nothing optional`() = runBlocking {
+        val json = """{"app":"cookbook","formatVersion":8,"exportedAt":1,""" +
+            """"ingredients":[{"id":3,"name":"Maida","aliases":"","category":null,"builtInKey":null,"hidden":false}],""" +
+            """"recipes":[{"id":5,"name":"Pizza","description":"","servings":1,"weightQty":null,"weightUnit":null,"createdAt":1,"updatedAt":1}],""" +
+            """"recipeIngredients":[{"id":9,"recipeId":5,"position":0,"ingredientId":3,"plannedQty":null,"plannedUnit":null,"actualQty":null,"actualUnit":null,"note":"","part":"Dough"}]}"""
+        newPhone.backup.restore(ByteArrayInputStream(zipOf("backup.json" to json.toByteArray())))
+        assertEquals(false, newPhone.recipes.observeRecipe(5).first()!!.ingredients.single().optional)
+    }
+
+    @Test fun `a version 7 backup restores with nothing optional`() = runBlocking {
+        val json = """{"app":"cookbook","formatVersion":7,"exportedAt":1,""" +
+            """"ingredients":[{"id":3,"name":"Maida","aliases":"","category":null,"builtInKey":null,"hidden":false}],""" +
+            """"recipes":[{"id":5,"name":"Pizza","description":"","servings":1,"weightQty":null,"weightUnit":null,"createdAt":1,"updatedAt":1}],""" +
+            """"recipeIngredients":[{"id":9,"recipeId":5,"position":0,"ingredientId":3,"plannedQty":null,"plannedUnit":null,"actualQty":null,"actualUnit":null,"note":""}]}"""
+        newPhone.backup.restore(ByteArrayInputStream(zipOf("backup.json" to json.toByteArray())))
+        assertEquals(false, newPhone.recipes.observeRecipe(5).first()!!.ingredients.single().optional)
+    }
+
     @Test fun `photo entries that try to escape the photo folder are ignored`() = runBlocking {
         phone.addAlooRecipe()
         val good = phone.exportBytes()

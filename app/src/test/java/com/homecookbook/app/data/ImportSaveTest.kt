@@ -74,6 +74,11 @@ class ImportSaveTest {
         assertEquals(listOf("Dough", "Dough", "Sauce", ""), recipes.observeRecipe(saved.recipeId).first()!!.ingredients.map { it.part })
     }
 
+    @Test fun `an imported recipe keeps optional lines`() = runBlocking {
+        val saved = recipes.saveImport(draft(line(new("Cashews")).copy(optional = true), line(new("Salt"))))
+        assertEquals(listOf(true, false), recipes.observeRecipe(saved.recipeId).first()!!.ingredients.map { it.optional })
+    }
+
     @Test fun `import reuses own and repeated names`() = runBlocking {
         ingredients.addIngredient("Jaggery syrup")
         val saved = recipes.saveImport(draft(line(new("jaggery syrup")), line(new("Kirsch")), line(new("kirsch"))))

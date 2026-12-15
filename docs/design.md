@@ -243,6 +243,16 @@ lines sit right of a 2 dp line in `extra.partLine`; a recipe with no parts looks
 AI import keeps ingredient headings as part names (cleaned and capped). Database version 8 (auto-migration 7 to 8),
 backup format 8; older backups restore with no parts. Spec: docs/superpowers/specs/2026-12-14-ingredient-parts-design.md.
 
+## Optional ingredients (v0.2.18)
+Each ingredient line has a yes/no `optional`, ticked with a checkbox at the end of the ingredient sheet (a new pick
+starts unticked). `IngredientLine.detailText` is the grey line under a name everywhere in the app ("roasted ·
+optional"); the PDF row name ends " (optional)". Veg or non-veg ignores it: an optional egg still makes the recipe
+non-veg. AI import asks Gemini for the flag and also reads the word when it is left as a phrase of its own in
+`extra` or in the name (taken out of the name); that word alone no longer sends the line to the notes. A line that
+says "optional" but was flagged nowhere isn't ticked, and goes to the notes so the word isn't lost. Database version 9 (auto-migration 8 to 9), backup
+format 9; older backups restore with nothing optional. Spec:
+docs/superpowers/specs/2026-12-14-optional-ingredients-design.md.
+
 ## Stack (builder's call)
 Kotlin, Jetpack Compose + Material 3, Room (auto-migrations: v2 adds recipe notes, v3 the video link),
 kotlinx.serialization (backup format v3; v1 and v2 backups still restore), Coil 3, Navigation Compose.

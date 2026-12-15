@@ -95,6 +95,60 @@ class ImportMapperTest {
         assertEquals(listOf("", "Sauce", "Pizza dough", "A" + "a".repeat(39)), draft.lines.map { it.part })
     }
 
+    private fun cashews(optional: Boolean = false, extra: String = "") = map(
+        ing(AnswerIngredient(written = "50 g cashews (optional)", name = "cashews", quantity = 50.0, unit = "g", extra = extra, optional = optional)),
+    )
+
+    @Test
+    fun `optional comes from the answer`() {
+        assertEquals(true, cashews(optional = true).lines.single().optional)
+        assertEquals("", cashews(optional = true).notes)
+    }
+
+    @Test
+    fun `a line that says optional but was not flagged goes to the notes`() {
+        val draft = cashews()
+        assertEquals(false, draft.lines.single().optional)
+        assertEquals("${ImportMapper.NOTES_HEADING}\n• 50 g cashews (optional)", draft.notes)
+    }
+
+    @Test
+    fun `optional left in the name is taken out and marks the line`() {
+        for (name in listOf("butter (optional)", "Butter, optional", "optional: butter", "optional butter")) {
+            val draft = map(ing(AnswerIngredient(written = "10 g butter (optional)", name = name, quantity = 10.0, unit = "g")))
+            assertEquals(name, IngredientTarget.Existing(butter), draft.lines.single().target)
+            assertEquals(name, true, draft.lines.single().optional)
+            assertEquals(name, "", draft.notes)
+        }
+        val new = map(ing(AnswerIngredient(written = "50 g cashews (optional)", name = "cashews (optional)", quantity = 50.0, unit = "g", optional = true)))
+        assertEquals(IngredientTarget.New("Cashews"), new.lines.single().target)
+    }
+
+    @Test
+    fun `optional left in extra still marks the line and adds no note`() {
+        for (extra in listOf("(optional)", "Optional", "optional:", " - optional")) {
+            val draft = cashews(extra = extra)
+            assertEquals(extra, true, draft.lines.single().optional)
+            assertEquals(extra, "", draft.notes)
+        }
+    }
+
+    @Test
+    fun `optional with other extra words is marked and still listed`() {
+        val draft = cashews(extra = "optional, or use almonds")
+        assertEquals(true, draft.lines.single().optional)
+        assertEquals("${ImportMapper.NOTES_HEADING}\n• 50 g cashews (optional)", draft.notes)
+    }
+
+    @Test
+    fun `an optional extra amount does not make the ingredient optional`() {
+        val draft = map(
+            ing(AnswerIngredient(written = "100 g butter, plus optional extra for greasing", name = "butter", quantity = 100.0, unit = "g", extra = "plus optional extra for greasing")),
+        )
+        assertEquals(false, draft.lines.single().optional)
+        assertEquals("${ImportMapper.NOTES_HEADING}\n• 100 g butter, plus optional extra for greasing", draft.notes)
+    }
+
     private fun partsOf(vararg parts: String) =
         map(ing(*parts.map { AnswerIngredient(written = "1 cup sugar", name = "sugar", quantity = 1.0, unit = "cup", part = it) }.toTypedArray()))
             .lines.map { it.part }

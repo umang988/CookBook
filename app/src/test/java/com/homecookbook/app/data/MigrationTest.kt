@@ -135,4 +135,20 @@ class MigrationTest {
             db.close()
         }
     }
+
+    @Test fun `version 8 database opens with nothing optional`() = runBlocking {
+        val file = createDatabase(8)
+        SQLiteDatabase.openOrCreateDatabase(file, null).use { db ->
+            db.execSQL("INSERT INTO ingredients (id, name, aliases, category, builtInKey, hidden, addedByImport) VALUES (1, 'Potato', '', NULL, NULL, 0, 0)")
+            db.execSQL("INSERT INTO recipe_ingredients (id, recipeId, position, ingredientId, plannedQty, plannedUnit, actualQty, actualUnit, note, part) VALUES (1, 1, 0, 1, 2.0, 'PIECE', NULL, NULL, '', 'Sauce')")
+        }
+        val db = AppDatabase.open(context, DB_NAME)
+        try {
+            val line = RecipeRepository(db).observeRecipe(1).first()!!.ingredients.single()
+            assertEquals(false, line.optional)
+            assertEquals("Sauce", line.part)
+        } finally {
+            db.close()
+        }
+    }
 }

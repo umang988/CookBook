@@ -6,7 +6,13 @@ sealed interface IngredientTarget {
     data class New(val name: String) : IngredientTarget
 }
 
-data class ImportLine(val target: IngredientTarget, val states: List<PrepStateRef>, val planned: Amount, val part: String = "")
+data class ImportLine(
+    val target: IngredientTarget,
+    val states: List<PrepStateRef>,
+    val planned: Amount,
+    val part: String = "",
+    val optional: Boolean = false,
+)
 
 /** A recipe read from a file, ready to save. */
 data class ImportDraft(

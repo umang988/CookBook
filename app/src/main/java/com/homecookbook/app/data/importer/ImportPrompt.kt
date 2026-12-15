@@ -15,6 +15,7 @@ object ImportPrompt {
         appendLine("unit is one of: g kg ml l tsp tbsp cup pcs clove slice katori glass handful pinch to_taste, or \"\". Counted things without a unit use pcs.")
         appendLine("prep holds words from the Prep words list below where they fit the line.")
         appendLine("extra is anything on the line that the other fields did not capture.")
+        appendLine("optional is true only when the line marks the ingredient as optional, such as \"(optional)\" or \"optional:\"; then leave that word out of name and extra.")
         appendLine("If an amount is a range or not a single number, set quantity to 0 and put the amount as written in extra.")
         appendLine("written is the ingredient line exactly as in the file.")
         appendLine("description is the introduction text, if any.")
@@ -67,6 +68,7 @@ object ImportPrompt {
                             "prep" to strings(),
                             "extra" to type("string"),
                             "part" to type("string"),
+                            "optional" to type("boolean"),
                         ),
                     ),
                 )

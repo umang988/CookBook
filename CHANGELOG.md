@@ -3,6 +3,17 @@
 What changed in each version of Cookbook, written for the person using the app. Settings › App updates shows a
 version's section under "What's new", and `scripts/publish-release.ps1` copies it onto the GitHub release.
 
+## [0.2.18] - 2026-12-15
+
+### Added
+- Mark an ingredient as optional. In the editor, tap an ingredient and tick Optional. It then says "optional" under
+  its name in the editor and on the recipe page, and "(optional)" after its name in a shared PDF.
+- AI import ticks Optional for you when the recipe says an ingredient is optional.
+
+### Changed
+- Backups now remember which ingredients are optional. A backup made by an older version still restores, with
+  nothing marked optional.
+
 ## [0.2.17] - 2026-12-15
 
 ### Added

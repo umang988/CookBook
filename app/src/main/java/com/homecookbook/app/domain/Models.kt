@@ -27,8 +27,12 @@ data class IngredientLine(
     val nonVeg: Boolean = false,
     /** The part of the recipe this line belongs to ("Dough", "Sauce"); empty when the recipe has no parts. */
     val part: String = "",
+    /** The recipe can be made without it. */
+    val optional: Boolean = false,
 ) {
     val stateText: String get() = states.joinToString(", ") { it.name }
+    /** The grey line under the name: "boiled, peeled · optional"; "" when there's nothing to say. */
+    val detailText: String get() = listOfNotNull(stateText.ifEmpty { null }, "optional".takeIf { optional }).joinToString(" · ")
     val display: AmountDisplay get() = AmountDisplay.of(planned, actual)
 }
 

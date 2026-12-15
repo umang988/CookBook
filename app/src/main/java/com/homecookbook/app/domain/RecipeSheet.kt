@@ -31,7 +31,7 @@ data class RecipeSheet(
                 ).joinToString(" · ").ifEmpty { null },
                 ingredients = recipe.ingredients.map { line ->
                     val name = if (line.states.isEmpty()) line.ingredientName else "${line.ingredientName}, ${line.stateText}"
-                    SheetRow(name, line.display.primary, line.part)
+                    SheetRow(if (line.optional) "$name (optional)" else name, line.display.primary, line.part)
                 },
                 steps = recipe.steps.map { it.trim() }.filter { it.isNotEmpty() },
                 notes = recipe.notes.trim().ifEmpty { null },

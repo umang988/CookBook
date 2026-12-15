@@ -146,6 +146,7 @@ fun EditorRoute(recipeId: Long, initialMessage: String? = null, onFinished: (Edi
             onConfirm = vm::confirmPicker,
             onRemove = vm::removePickedLine,
             onDismiss = vm::closePicker,
+            onToggleOptional = vm::toggleOptional,
         ),
         partActions = PartSheetActions(onSave = vm::savePart, onRemove = vm::removePart, onDismiss = vm::closePartSheet),
     )
@@ -201,6 +202,7 @@ class SheetActions(
     val onConfirm: () -> Unit,
     val onRemove: () -> Unit,
     val onDismiss: () -> Unit,
+    val onToggleOptional: () -> Unit = {},
 )
 
 class PartSheetActions(val onSave: (String) -> Unit, val onRemove: () -> Unit, val onDismiss: () -> Unit)

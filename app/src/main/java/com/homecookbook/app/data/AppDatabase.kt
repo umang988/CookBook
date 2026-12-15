@@ -12,7 +12,7 @@ import androidx.room.RoomDatabase
         IngredientEntity::class, PrepStateEntity::class, IngredientStateEntity::class,
         RecipeIngredientEntity::class, RecipeIngredientStateEntity::class,
     ],
-    version = 8,
+    version = 9,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2), // 2: recipes.notes
@@ -22,6 +22,7 @@ import androidx.room.RoomDatabase
         AutoMigration(from = 5, to = 6), // 6: recipes.diet, meals, courses, mainIngredients (labels)
         AutoMigration(from = 6, to = 7), // 7: ingredients.addedByImport
         AutoMigration(from = 7, to = 8), // 8: recipe_ingredients.part
+        AutoMigration(from = 8, to = 9), // 9: recipe_ingredients.optional
     ],
 )
 abstract class AppDatabase : RoomDatabase() {

@@ -24,4 +24,5 @@ data class AnswerIngredient(
     val prep: List<String> = emptyList(),
     val extra: String = "",
     val part: String = "",
+    val optional: Boolean = false,
 )

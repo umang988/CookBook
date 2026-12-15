@@ -200,7 +200,7 @@ class GeminiRecipeReaderTest {
     fun `prompt defines the fields, keeps ranges and keeps the language when reworded`() {
         val plain = ImportPrompt.text(listOf("Onion"), listOf("sliced"), reworded = false)
         assertTrue(plain.contains("If an amount is a range or not a single number, set quantity to 0 and put the amount as written in extra."))
-        for (field in listOf("written", "description", "steps", "notes", "servings", "part")) {
+        for (field in listOf("written", "description", "steps", "notes", "servings", "part", "optional")) {
             assertTrue(field, plain.contains("$field "))
         }
         assertTrue(plain.contains("or \"\" when the line is under no heading."))
@@ -210,6 +210,9 @@ class GeminiRecipeReaderTest {
         assertFalse(plain.contains("ingredientLines"))
         assertFalse(ImportPrompt.schema.toString().contains("hasHeadings"))
         assertTrue(ImportPrompt.schema.toString().contains("\"part\""))
+        val item = ImportPrompt.schema["properties"]!!.jsonObject["ingredients"]!!.jsonObject["items"]!!.jsonObject
+        assertEquals("boolean", item["properties"]!!.jsonObject["optional"]!!.jsonObject["type"]!!.jsonPrimitive.content)
+        assertTrue(item["required"]!!.jsonArray.any { it.jsonPrimitive.content == "optional" })
         assertFalse(plain.contains("own words"))
         val reworded = ImportPrompt.text(listOf("Onion"), listOf("sliced"), reworded = true)
         assertTrue(reworded.contains("own words"))
