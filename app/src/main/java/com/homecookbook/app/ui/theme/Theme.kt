@@ -45,6 +45,8 @@ data class ExtraColors(
     val muted: Color,
     /** The accent on the always-white photo buttons (the favourite heart): the deep shade in both looks. */
     val overlayAccent: Color,
+    /** The thin line beside a part's ingredients: a softer accent shade, at least 3:1 on the page. */
+    val partLine: Color,
 )
 
 private fun lightExtra(a: Accent) = ExtraColors(
@@ -55,6 +57,7 @@ private fun lightExtra(a: Accent) = ExtraColors(
     saved = Color(a.lightSaved),
     muted = Color(0xFF6B6B6B),
     overlayAccent = Color(a.light),
+    partLine = Color(a.lightSaved),
 )
 
 private fun darkExtra(a: Accent) = ExtraColors(
@@ -65,6 +68,7 @@ private fun darkExtra(a: Accent) = ExtraColors(
     saved = Color(a.dark),
     muted = Color(0xFFA3A8A4),
     overlayAccent = Color(a.light),
+    partLine = Color(a.dark),
 )
 
 // Everything but the accent; [lightScheme] and [darkScheme] add the chosen colour.

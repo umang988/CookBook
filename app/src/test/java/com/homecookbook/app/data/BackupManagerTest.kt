@@ -213,6 +213,24 @@ class BackupManagerTest {
         assertEquals(listOf(false), newPhone.db.backupDao().ingredients().map { it.addedByImport })
     }
 
+    @Test fun `parts survive a backup and restore`() = runBlocking {
+        val maida = phone.ingredients.addIngredient("Maida")
+        val id = phone.recipes.save(
+            Recipe(name = "Pizza", ingredients = listOf(IngredientLine(maida, "Maida", part = "Dough"), IngredientLine(maida, "Maida"))),
+        )
+        newPhone.backup.restore(ByteArrayInputStream(phone.exportBytes()))
+        assertEquals(listOf("Dough", ""), newPhone.recipes.observeRecipe(id).first()!!.ingredients.map { it.part })
+    }
+
+    @Test fun `a format 7 backup restores with no parts`() = runBlocking {
+        val json = """{"app":"cookbook","formatVersion":7,"exportedAt":1,""" +
+            """"ingredients":[{"id":3,"name":"Maida","aliases":"","category":null,"builtInKey":null,"hidden":false}],""" +
+            """"recipes":[{"id":5,"name":"Pizza","description":"","servings":1,"weightQty":null,"weightUnit":null,"createdAt":1,"updatedAt":1}],""" +
+            """"recipeIngredients":[{"id":9,"recipeId":5,"position":0,"ingredientId":3,"plannedQty":null,"plannedUnit":null,"actualQty":null,"actualUnit":null,"note":""}]}"""
+        newPhone.backup.restore(ByteArrayInputStream(zipOf("backup.json" to json.toByteArray())))
+        assertEquals("", newPhone.recipes.observeRecipe(5).first()!!.ingredients.single().part)
+    }
+
     @Test fun `photo entries that try to escape the photo folder are ignored`() = runBlocking {
         phone.addAlooRecipe()
         val good = phone.exportBytes()

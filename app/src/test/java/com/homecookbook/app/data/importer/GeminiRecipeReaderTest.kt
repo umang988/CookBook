@@ -23,7 +23,7 @@ class GeminiRecipeReaderTest {
          "steps":["Mix","Bake"],"notes":"Nice","hasHeadings":false,
          "ingredientLines":["a","b","c","d","e","f","g"],
          "ingredients":[
-          {"written":"1 cup Refined flour","name":"Refined flour","listName":"Flour","quantity":1,"unit":"cup","prep":[],"extra":""},
+          {"written":"1 cup Refined flour","name":"Refined flour","listName":"Flour","quantity":1,"unit":"cup","prep":[],"extra":"","part":"Dough"},
           {"written":"2","name":"b","listName":"","quantity":2,"unit":"pcs","prep":["softened"],"extra":""},
           {"written":"3","name":"c","listName":"","quantity":3,"unit":"g","prep":[],"extra":""},
           {"written":"4","name":"d","listName":"","quantity":4,"unit":"g","prep":[],"extra":""},
@@ -72,6 +72,7 @@ class GeminiRecipeReaderTest {
         val out = reader(t).go() as ReadOutcome.Answer
         assertEquals(7, out.answer.ingredients.size)
         assertEquals("Plum Cake", out.answer.name)
+        assertEquals("Dough", out.answer.ingredients[0].part) // the old hasHeadings/ingredientLines keys are ignored
     }
 
     @Test
@@ -199,9 +200,16 @@ class GeminiRecipeReaderTest {
     fun `prompt defines the fields, keeps ranges and keeps the language when reworded`() {
         val plain = ImportPrompt.text(listOf("Onion"), listOf("sliced"), reworded = false)
         assertTrue(plain.contains("If an amount is a range or not a single number, set quantity to 0 and put the amount as written in extra."))
-        for (field in listOf("written", "description", "steps", "notes", "servings", "hasHeadings", "ingredientLines")) {
+        for (field in listOf("written", "description", "steps", "notes", "servings", "part")) {
             assertTrue(field, plain.contains("$field "))
         }
+        assertTrue(plain.contains("or \"\" when the line is under no heading."))
+        assertTrue(plain.contains("The list's own title (such as \"Ingredients\") is not a heading."))
+        assertFalse(plain.contains("when the list has no headings"))
+        assertFalse(plain.contains("hasHeadings"))
+        assertFalse(plain.contains("ingredientLines"))
+        assertFalse(ImportPrompt.schema.toString().contains("hasHeadings"))
+        assertTrue(ImportPrompt.schema.toString().contains("\"part\""))
         assertFalse(plain.contains("own words"))
         val reworded = ImportPrompt.text(listOf("Onion"), listOf("sliced"), reworded = true)
         assertTrue(reworded.contains("own words"))

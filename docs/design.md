@@ -231,6 +231,18 @@ Code: `update/` (AppUpdates.kt, AppUpdater.kt, InstallUpdate.kt), `ui/settings/U
 `TestCookbookApp` (src/test/resources/robolectric.properties), whose updates never go online.
 Releasing: README → "Releasing a new version". Spec: docs/superpowers/specs/2026-12-11-app-updates-design.md.
 
+## Ingredient parts (v0.2.17)
+Ingredients can be grouped into parts (Dough, Sauce, ...). Each ingredient line stores its part name (empty = no
+part); there is no separate parts table, so a title shows wherever the part name changes from one line to the next.
+Two separated parts with the same name (Sauce, Dough, Sauce) stay separate: two titles, and the PDF numbering
+restarts each time. Names are trimmed, spaces collapsed, a leading "for the "/"for " and a trailing ":" dropped,
+first letter capitalised, at most 40 characters. Editor: Add part sheet ("New part", quick picks), a title tap opens
+rename/remove (removing keeps the lines, which join the part above), no drag handle on a title, and one drag carries
+a line past a title into the next part. A part left empty stays until the editor closes, then is dropped. A part's
+lines sit right of a 2 dp line in `extra.partLine`; a recipe with no parts looks as before. The method is untouched.
+AI import keeps ingredient headings as part names (cleaned and capped). Database version 8 (auto-migration 7 to 8),
+backup format 8; older backups restore with no parts. Spec: docs/superpowers/specs/2026-12-14-ingredient-parts-design.md.
+
 ## Stack (builder's call)
 Kotlin, Jetpack Compose + Material 3, Room (auto-migrations: v2 adds recipe notes, v3 the video link),
 kotlinx.serialization (backup format v3; v1 and v2 backups still restore), Coil 3, Navigation Compose.

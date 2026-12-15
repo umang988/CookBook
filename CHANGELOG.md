@@ -3,6 +3,21 @@
 What changed in each version of Cookbook, written for the person using the app. Settings › App updates shows a
 version's section under "What's new", and `scripts/publish-release.ps1` copies it onto the GitHub release.
 
+## [0.2.17] - 2026-12-15
+
+### Added
+- Group a recipe's ingredients into parts like Pizza sauce and Dough. In the editor, on the Ingredients page, tap
+  Add part, type a name or tap one of Dough, Sauce, Toppings, Filling, Gravy, Marinade, Tadka, Batter or Garnish.
+  The ingredients you add next go under that part. Tap a part's title to rename it or remove it (Remove part keeps
+  its ingredients), and drag an ingredient past a title to move it into that part.
+- Each part shows as a green title with a thin green line down its ingredients, in the editor and on the recipe
+  page. In a shared PDF each part has its own title, and the numbers start again at 1 in each part.
+
+### Changed
+- AI import: when the ingredient list has headings like "For the dough:", they now become parts. Before, the
+  whole list was copied into the notes.
+- Backups now carry parts. A backup made by an older version still restores, just without parts.
+
 ## [0.2.16] - 2026-12-11
 
 ### Added

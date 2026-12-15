@@ -20,6 +20,7 @@ data class LineRow(
     val actualQty: Double?,
     val actualUnit: String?,
     val note: String,
+    val part: String,
 )
 
 data class LineStateRow(val recipeIngredientId: Long, val position: Int, val stateId: Long, val stateName: String)
@@ -57,7 +58,7 @@ interface RecipeDao {
 
     @Query(
         """SELECT ri.id, ri.recipeId, ri.position, ri.ingredientId, i.name AS ingredientName,
-                  i.category AS ingredientCategory, i.builtInKey AS ingredientKey, ri.plannedQty, ri.plannedUnit, ri.actualQty, ri.actualUnit, ri.note
+                  i.category AS ingredientCategory, i.builtInKey AS ingredientKey, ri.plannedQty, ri.plannedUnit, ri.actualQty, ri.actualUnit, ri.note, ri.part
            FROM recipe_ingredients ri JOIN ingredients i ON i.id = ri.ingredientId
            ORDER BY ri.recipeId, ri.position""",
     )
@@ -65,7 +66,7 @@ interface RecipeDao {
 
     @Query(
         """SELECT ri.id, ri.recipeId, ri.position, ri.ingredientId, i.name AS ingredientName,
-                  i.category AS ingredientCategory, i.builtInKey AS ingredientKey, ri.plannedQty, ri.plannedUnit, ri.actualQty, ri.actualUnit, ri.note
+                  i.category AS ingredientCategory, i.builtInKey AS ingredientKey, ri.plannedQty, ri.plannedUnit, ri.actualQty, ri.actualUnit, ri.note, ri.part
            FROM recipe_ingredients ri JOIN ingredients i ON i.id = ri.ingredientId
            WHERE ri.recipeId = :id ORDER BY ri.position""",
     )

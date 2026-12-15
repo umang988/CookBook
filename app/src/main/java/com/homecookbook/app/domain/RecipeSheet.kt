@@ -1,7 +1,7 @@
 package com.homecookbook.app.domain
 
-/** One ingredient row of a shared recipe: "Potato, boiled, peeled" and "340 g" (or "" with no amount). */
-data class SheetRow(val name: String, val amount: String)
+/** One ingredient row of a shared recipe: "Potato, boiled, peeled" and "340 g" (or "" with no amount), under the part named [part] ("" for none). */
+data class SheetRow(val name: String, val amount: String, val part: String = "")
 
 /**
  * What a shared recipe says, decided before anything is drawn. Amounts follow the owner's rule: the
@@ -31,7 +31,7 @@ data class RecipeSheet(
                 ).joinToString(" · ").ifEmpty { null },
                 ingredients = recipe.ingredients.map { line ->
                     val name = if (line.states.isEmpty()) line.ingredientName else "${line.ingredientName}, ${line.stateText}"
-                    SheetRow(name, line.display.primary)
+                    SheetRow(name, line.display.primary, line.part)
                 },
                 steps = recipe.steps.map { it.trim() }.filter { it.isNotEmpty() },
                 notes = recipe.notes.trim().ifEmpty { null },

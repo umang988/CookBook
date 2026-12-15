@@ -12,7 +12,11 @@ object ImportMapper {
 
         val lines = ArrayList<ImportLine>()
         val listed = ArrayList<String>()
+        // Each line's part is the nearest heading above it: a line given no part after a heading stays under it.
+        var lastPart = ""
         for (ing in answer.ingredients) {
+            val part = partName(ing.part) ?: lastPart
+            lastPart = part
             val written = ing.written.trim()
             val name = ing.name.trim().ifEmpty { written }
             if (name.isEmpty()) continue
@@ -34,11 +38,10 @@ object ImportMapper {
             val isRange = RANGE.containsMatchIn(written)
             if (ing.extra.isNotBlank() || lostAmount || isRange || matched.any { it == null } || nameDiffers) listed += written
 
-            lines += ImportLine(target, keptStates, amount)
+            lines += ImportLine(target, keptStates, amount, part)
         }
 
-        val headingLines = answer.ingredientLines.map { it.trim() }.filter { it.isNotEmpty() }
-        val blockLines = if (answer.hasHeadings && headingLines.isNotEmpty()) headingLines else listed.filter { it.isNotEmpty() }
+        val blockLines = listed.filter { it.isNotEmpty() }
         val block = if (blockLines.isEmpty()) "" else (listOf(NOTES_HEADING) + blockLines.map { "• $it" }).joinToString("\n")
 
         return ImportDraft(
@@ -73,4 +76,10 @@ object ImportMapper {
     private val RANGE = Regex("""[0-9०-९]\s*(?:[-–—]|\bto\b)\s*[0-9०-९]""")
 
     private fun capitalise(text: String): String = text.replaceFirstChar { it.uppercase() }
+
+    /** A heading as a part name; one written in capitals ("PIZZA DOUGH") reads as "Pizza dough". Null when blank. */
+    private fun partName(heading: String): String? {
+        val capitals = heading.any { it.isLetter() } && heading.none { it.isLowerCase() }
+        return IngredientParts.cleanName(if (capitals) heading.lowercase() else heading)
+    }
 }

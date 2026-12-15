@@ -64,6 +64,23 @@ class RecipeRepositoryTest {
         assertEquals("peeled, boiled", loaded.ingredients[0].stateText)
     }
 
+    @Test fun `parts are saved and read back in order`() = runBlocking {
+        val maida = ingredients.addIngredient("Maida")
+        val id = recipes.save(
+            Recipe(
+                name = "Pizza",
+                ingredients = listOf(
+                    IngredientLine(salt, "Salt"),
+                    IngredientLine(potato, "Potato", part = "Sauce"),
+                    IngredientLine(maida, "Maida", part = "Dough"),
+                ),
+            ),
+        )
+        val lines = recipes.observeRecipe(id).first()!!.ingredients
+        assertEquals(listOf("", "Sauce", "Dough"), lines.map { it.part })
+        assertEquals(listOf("Salt", "Potato", "Maida"), lines.map { it.ingredientName })
+    }
+
     @Test fun `notes are saved and loaded`() = runBlocking {
         val id = recipes.save(Recipe(name = "Dal", notes = "Less salt"))
         assertEquals("Less salt", recipes.observeRecipe(id).first()!!.notes)

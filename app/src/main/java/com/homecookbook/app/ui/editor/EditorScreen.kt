@@ -90,7 +90,8 @@ fun EditorRoute(recipeId: Long, initialMessage: String? = null, onFinished: (Edi
     // Leaving the app mid-typing must not lose anything still waiting for the autosave delay.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { vm.flush() }
     LaunchedEffect(state.finished) { state.finished?.let(onFinished) }
-    BackHandler(enabled = state.picker == null && state.finished == null) { if (!vm.back()) vm.close() }
+    // An open sheet takes Back first (it closes); only then does Back change page or leave.
+    BackHandler(enabled = state.picker == null && state.partSheet == null && state.finished == null) { if (!vm.back()) vm.close() }
 
     EditorScreen(
         state = state,
@@ -117,7 +118,7 @@ fun EditorRoute(recipeId: Long, initialMessage: String? = null, onFinished: (Edi
             onSearch = vm::onSearch,
             onPick = vm::openPicker,
             onEditLine = vm::openPickerForEdit,
-            onMoveLine = vm::moveIngredient,
+            onMoveLine = vm::moveRow,
             onAddNewIngredient = vm::addNewIngredient,
             onStep = vm::onStep,
             onRemoveStep = vm::removeStep,
@@ -131,6 +132,8 @@ fun EditorRoute(recipeId: Long, initialMessage: String? = null, onFinished: (Edi
             onToggleCourse = vm::toggleCourse,
             onToggleMainIngredient = vm::toggleMainIngredient,
             onAddMainIngredient = vm::addMainIngredient,
+            onNewPart = vm::openNewPart,
+            onEditPart = vm::openPart,
         ),
         sheetActions = SheetActions(
             onToggleState = vm::toggleState,
@@ -144,6 +147,7 @@ fun EditorRoute(recipeId: Long, initialMessage: String? = null, onFinished: (Edi
             onRemove = vm::removePickedLine,
             onDismiss = vm::closePicker,
         ),
+        partActions = PartSheetActions(onSave = vm::savePart, onRemove = vm::removePart, onDismiss = vm::closePartSheet),
     )
 }
 
@@ -164,7 +168,9 @@ class EditorActions(
     val onMakeCover: (String) -> Unit,
     val onSearch: (String) -> Unit,
     val onPick: (IngredientOption) -> Unit,
+    /** The line's index in the saved list (not its row on the page). */
     val onEditLine: (Int) -> Unit,
+    /** Row positions as the Ingredients page lists them, part titles included; a line moved past a title joins that part. */
     val onMoveLine: (Int, Int) -> Unit,
     val onAddNewIngredient: (String) -> Unit,
     val onStep: (Int, String) -> Unit,
@@ -179,6 +185,9 @@ class EditorActions(
     val onToggleCourse: (Course) -> Unit = {},
     val onToggleMainIngredient: (String) -> Unit = {},
     val onAddMainIngredient: (String) -> Unit = {},
+    val onNewPart: () -> Unit = {},
+    /** [row] is the part title's row on the Ingredients page. */
+    val onEditPart: (row: Int) -> Unit = {},
 )
 
 class SheetActions(
@@ -194,6 +203,8 @@ class SheetActions(
     val onDismiss: () -> Unit,
 )
 
+class PartSheetActions(val onSave: (String) -> Unit, val onRemove: () -> Unit, val onDismiss: () -> Unit)
+
 /** Room left at the bottom of every page so the round Back/Next buttons never cover content. */
 internal val PageBottomSpace = 104.dp
 
@@ -208,7 +219,13 @@ private val OneRowHeight = 480.dp
 private val NoChromeHeight = 240.dp
 
 @Composable
-fun EditorScreen(state: EditorUiState, photoFile: (String) -> File, actions: EditorActions, sheetActions: SheetActions) {
+fun EditorScreen(
+    state: EditorUiState,
+    photoFile: (String) -> File,
+    actions: EditorActions,
+    sheetActions: SheetActions,
+    partActions: PartSheetActions = PartSheetActions({}, {}, {}),
+) {
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(state.message) {
         state.message?.let { message ->
@@ -284,6 +301,7 @@ fun EditorScreen(state: EditorUiState, photoFile: (String) -> File, actions: Edi
     }
 
     state.picker?.let { picker -> IngredientSheet(picker, state.pickerOptionStates, sheetActions) }
+    state.partSheet?.let { sheet -> PartNameSheet(sheet, partActions) }
 }
 
 /** Close on the left and the save status on the right; sideways the progress and Back/Next join the same row. */

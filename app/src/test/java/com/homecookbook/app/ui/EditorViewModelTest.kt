@@ -9,7 +9,10 @@ import com.homecookbook.app.data.PhotoStore
 import com.homecookbook.app.data.RecipeRepository
 import com.homecookbook.app.data.inMemoryDb
 import com.homecookbook.app.domain.Amount
+import com.homecookbook.app.domain.EmptyPart
 import com.homecookbook.app.domain.HintIngredient
+import com.homecookbook.app.domain.IngredientParts
+import com.homecookbook.app.domain.IngredientRow
 import com.homecookbook.app.domain.MeasureUnit
 import com.homecookbook.app.domain.Recipe
 import com.homecookbook.app.domain.RecipeSummary
@@ -448,9 +451,9 @@ class EditorViewModelTest {
         assertNull(withChicken.labels.diet)
 
         vm.pickDiet(com.homecookbook.app.domain.Diet.VEG)
-        assertEquals(com.homecookbook.app.domain.Diet.VEG, vm.state.value.draft.labels.diet)
+        vm.awaitState { it.draft.labels.diet == com.homecookbook.app.domain.Diet.VEG }
         vm.pickDiet(com.homecookbook.app.domain.Diet.VEG)
-        assertNull(vm.state.value.draft.labels.diet)
+        vm.awaitState { it.draft.labels.diet == null }
     }
 
     @Test fun `a new main ingredient is picked, takes a known spelling, and is offered in the next recipe`() {
@@ -460,8 +463,7 @@ class EditorViewModelTest {
         vm.addMainIngredient("  soya chunks ")
         vm.addMainIngredient("rice")
         vm.addMainIngredient("Soya Chunks")
-        assertEquals(listOf("soya chunks", "Rice"), vm.state.value.draft.labels.mainIngredients)
-        assertTrue("soya chunks" in vm.state.value.mainIngredientChoices)
+        vm.awaitState { it.draft.labels.mainIngredients == listOf("soya chunks", "Rice") && "soya chunks" in it.mainIngredientChoices }
         vm.flush()
         awaitSummaries { it.isNotEmpty() }
 
@@ -494,9 +496,9 @@ class EditorViewModelTest {
         vm.pickDiet(com.homecookbook.app.domain.Diet.VEG)
         assertNull(vm.state.value.draft.labels.diet)
         vm.pickDiet(com.homecookbook.app.domain.Diet.NON_VEG)
-        assertEquals(com.homecookbook.app.domain.Diet.NON_VEG, vm.state.value.draft.labels.diet)
+        vm.awaitState { it.draft.labels.diet == com.homecookbook.app.domain.Diet.NON_VEG }
         vm.pickDiet(com.homecookbook.app.domain.Diet.NON_VEG)
-        assertNull(vm.state.value.draft.labels.diet)
+        vm.awaitState { it.draft.labels.diet == null }
     }
 
     @Test fun `a main ingredient is unpicked whatever its letter case`() {
@@ -531,6 +533,135 @@ class EditorViewModelTest {
             .also { editors += it }
         assertEquals("Read from your file.", vm.awaitState { !it.loading }.message)
         vm.messageShown()
-        assertNull(vm.state.value.message)
+        vm.awaitState { it.message == null }
+    }
+
+    // --- parts
+
+    private fun EditorViewModel.addLine(name: String) {
+        val before = awaitState { !it.loading }.draft.ingredients.size
+        open(name); onPlannedQty("1"); confirmPicker()
+        awaitState { it.picker == null && it.draft.ingredients.size == before + 1 }
+    }
+
+    /** Adds a part from the new-part sheet and waits until its title shows. */
+    private fun EditorViewModel.addPart(name: String) {
+        val before = awaitState { !it.loading }.titles()
+        openNewPart(); savePart(name)
+        awaitState { it.partSheet == null && it.titles() == before + 1 }
+    }
+
+    // Read from a state that awaitState returned, never from state.value straight after an action: the state is
+    // built off the main thread whenever the ingredient list changes (each new line adopts its ingredient), so a
+    // read made at once can still see the state from before the action.
+    private fun EditorUiState.rows() = IngredientParts.rows(draft.ingredients, draft.emptyParts)
+    private fun EditorUiState.parts() = draft.ingredients.map { it.part }
+    private fun EditorUiState.titles() = rows().count { it is IngredientRow.Title }
+
+    /** Sauce[Potato, Onion], Dough[Toor dal]. */
+    private fun twoParts(): EditorViewModel {
+        val vm = newEditor()
+        vm.awaitState { !it.loading }
+        vm.addPart("Sauce"); vm.addLine("Potato"); vm.addLine("Onion")
+        vm.addPart("Dough"); vm.addLine("Toor dal")
+        return vm
+    }
+
+    @Test fun `a new part takes the next ingredients`() {
+        val vm = newEditor()
+        vm.awaitState { !it.loading }
+        vm.openNewPart()
+        assertNull(vm.awaitState { it.partSheet != null }.partSheet!!.row)
+        vm.savePart("  pizza sauce ")
+        val added = vm.awaitState { it.partSheet == null && it.draft.emptyParts.isNotEmpty() }
+        assertEquals(listOf(IngredientRow.Title("Pizza sauce", empty = true)), added.rows())
+        vm.addLine("Potato")
+        val withLine = vm.awaitState { it.draft.ingredients.size == 1 }
+        assertEquals(listOf("Pizza sauce"), withLine.parts())
+        assertTrue(withLine.draft.emptyParts.isEmpty())
+        vm.flush()
+        val id = vm.awaitState { it.saveStatus == SaveStatus.SAVED }.let { runBlocking { recipes.observeSummaries().first { s -> s.isNotEmpty() }.single().id } }
+        assertEquals("Pizza sauce", runBlocking { recipes.observeRecipe(id).first()!!.ingredients.single().part })
+    }
+
+    @Test fun `a blank part name is not added`() {
+        val vm = newEditor()
+        vm.awaitState { !it.loading }
+        vm.openNewPart()
+        vm.awaitState { it.partSheet != null }
+        vm.savePart("   ")
+        // The sheet stays open, so a name typed next still saves, and only that part is added.
+        vm.savePart("Dough")
+        assertEquals(listOf(EmptyPart("Dough", 0)), vm.awaitState { it.partSheet == null }.draft.emptyParts)
+    }
+
+    @Test fun `renaming a part renames all its lines`() {
+        val vm = newEditor()
+        vm.awaitState { !it.loading }
+        vm.addPart("Dough"); vm.addLine("Potato"); vm.addLine("Onion")
+        vm.openPart(0)
+        val sheet = vm.awaitState { it.partSheet != null }.partSheet!!
+        assertEquals("Dough", sheet.name)
+        assertEquals(2, sheet.lineCount)
+        vm.savePart("Pizza dough")
+        vm.awaitState { it.partSheet == null && it.parts() == listOf("Pizza dough", "Pizza dough") }
+    }
+
+    @Test fun `removing a part keeps its ingredients under the part above`() {
+        val vm = twoParts()
+        vm.openPart(3)
+        val sheet = vm.awaitState { it.partSheet != null }.partSheet!!
+        assertEquals("Sauce", sheet.partAbove)
+        assertEquals(1, sheet.lineCount)
+        vm.removePart()
+        vm.awaitState { it.partSheet == null && it.parts() == listOf("Sauce", "Sauce", "Sauce") }
+
+        vm.openPart(0)
+        assertNull(vm.awaitState { it.partSheet != null }.partSheet!!.partAbove)
+        vm.removePart()
+        val after = vm.awaitState { it.partSheet == null && it.parts() == listOf("", "", "") }
+        assertEquals(3, after.draft.ingredients.size)
+    }
+
+    @Test fun `dragging a line past a title moves it into that part`() {
+        val vm = twoParts()
+        vm.moveRow(2, 3)
+        val moved = vm.awaitState { it.parts() == listOf("Sauce", "Dough", "Dough") }
+        assertEquals(listOf("Potato", "Onion", "Toor dal"), moved.draft.ingredients.map { it.ingredientName })
+        vm.moveRow(0, 1) // a title never moves
+        vm.onName("Pizza") // an edit made after it, so the state that shows it also shows anything the move did
+        assertEquals(moved.draft, vm.awaitState { it.draft.name == "Pizza" }.draft.copy(name = ""))
+    }
+
+    @Test fun `removing the only line of a part leaves the part empty`() {
+        val vm = twoParts()
+        vm.openPickerForEdit(2)
+        vm.removePickedLine()
+        val after = vm.awaitState { it.picker == null && it.draft.ingredients.size == 2 }
+        assertEquals(IngredientRow.Title("Dough", empty = true), after.rows().last())
+    }
+
+    @Test fun `updating a line keeps its part`() {
+        val vm = twoParts()
+        vm.openPickerForEdit(1) // Onion, the second line of Sauce
+        vm.awaitState { it.picker?.editingIndex == 1 }
+        vm.onPlannedQty("3")
+        vm.confirmPicker()
+        val after = vm.awaitState { it.picker == null && it.draft.ingredients[1].planned.qty == 3.0 }
+        assertEquals("Onion", after.draft.ingredients[1].ingredientName)
+        assertEquals(listOf("Sauce", "Sauce", "Dough"), after.parts())
+    }
+
+    @Test fun `an empty part is not kept after reopening`() {
+        val vm = newEditor()
+        vm.awaitState { !it.loading }
+        vm.onName("Pizza")
+        vm.addPart("Toppings")
+        assertEquals(listOf(EmptyPart("Toppings", 0)), vm.awaitState { it.draft.name == "Pizza" && it.partSheet == null }.draft.emptyParts)
+        vm.close()
+        vm.awaitState { it.finished != null }
+        val id = runBlocking { recipes.observeSummaries().first { it.isNotEmpty() }.single().id }
+        val again = newEditor(id)
+        assertTrue(again.awaitState { !it.loading }.draft.emptyParts.isEmpty())
     }
 }

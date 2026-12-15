@@ -29,6 +29,11 @@ class RecipeSheetTest {
         assertEquals(listOf("340 g", "1 tsp", ""), rows.map { it.amount })
     }
 
+    @Test fun `rows carry their part`() {
+        val rows = sheet(line("Salt"), line("Tomato").copy(part = "Sauce")).ingredients
+        assertEquals(listOf("", "Sauce"), rows.map { it.part })
+    }
+
     @Test fun `the row name joins the prepared states`() {
         val rows = sheet(line("Potato", Amount.NONE, Amount.NONE, "boiled", "peeled"), line("Ghee")).ingredients
         assertEquals(listOf("Potato, boiled, peeled", "Ghee"), rows.map { it.name })

@@ -18,6 +18,7 @@ import androidx.core.graphics.withTranslation
 import com.homecookbook.app.R
 import com.homecookbook.app.domain.Accent
 import com.homecookbook.app.domain.Block
+import com.homecookbook.app.domain.IngredientParts
 import com.homecookbook.app.domain.Paginator
 import com.homecookbook.app.domain.PhotoSizing
 import com.homecookbook.app.domain.RecipeSheet
@@ -59,7 +60,7 @@ class RecipePdfWriter(private val context: Context, private val accent: () -> Ac
         val picture = cover?.let(::coverBitmap)
         try {
             val fonts = fonts()
-            val pieces = Pieces(Paints(fonts, accent().light.toInt())).of(sheet, picture)
+            val pieces = Pieces(Paints(fonts, accent().light.toInt(), accent().lightSaved.toInt())).of(sheet, picture)
             val placed = Paginator.place(pieces.map { Block(it.height, it.keepWithNext) }, CONTENT_H)
             val count = (placed.maxOrNull() ?: 0) + 1
             val footer = Paints.text(fonts.regular, 8f, MUTED).apply { textAlign = Paint.Align.CENTER }
@@ -114,7 +115,7 @@ class RecipePdfWriter(private val context: Context, private val accent: () -> Ac
 
     private class Fonts(val display: Typeface, val text: Typeface, val medium: Typeface, val regular: Typeface, val semibold: Typeface)
 
-    private class Paints(fonts: Fonts, accent: Int) {
+    private class Paints(fonts: Fonts, accent: Int, partLineColor: Int) {
         val title = text(fonts.display, 26f, INK)
         val description = text(fonts.regular, 12f, MUTED)
         val stats = text(fonts.regular, 11f, MUTED)
@@ -122,6 +123,8 @@ class RecipePdfWriter(private val context: Context, private val accent: () -> Ac
         val body = text(fonts.regular, 11f, INK)
         val amount = text(fonts.semibold, 11f, INK)
         val number = text(fonts.text, 13f, accent)
+        val partTitle = text(fonts.medium, 11f, accent)
+        val partLine = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = partLineColor; style = Paint.Style.FILL }
         val rule = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = HAIRLINE; strokeWidth = 0.75f }
         val softRule = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = HAIRLINE; strokeWidth = 0.4f }
         val picture = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
@@ -147,7 +150,16 @@ class RecipePdfWriter(private val context: Context, private val accent: () -> Ac
             sheet.stats?.let { addAll(paragraph(it, p.stats)) }
             if (sheet.ingredients.isNotEmpty()) {
                 add(label("INGREDIENTS"))
-                sheet.ingredients.forEachIndexed { i, row -> add(ingredient(i + 1, row, last = i == sheet.ingredients.lastIndex)) }
+                val parts = sheet.ingredients.map { it.part }
+                val numbers = IngredientParts.numbers(parts) // starting again at 1 in each part
+                for (run in IngredientParts.runs(parts)) {
+                    val inPart = run.part.isNotBlank()
+                    if (inPart) add(partTitle(run.part))
+                    for (i in run.indices) {
+                        // A part's last row has no rule under it.
+                        add(ingredient(numbers[i], sheet.ingredients[i], last = i == run.indices.last, inPart = inPart))
+                    }
+                }
             }
             if (sheet.steps.isNotEmpty()) {
                 add(label("METHOD"))
@@ -175,20 +187,35 @@ class RecipePdfWriter(private val context: Context, private val accent: () -> Ac
             }
         }
 
-        /** A numbered row: the number in the same column and colour as the method's step numbers. */
-        private fun ingredient(number: Int, row: SheetRow, last: Boolean): Piece {
+        /** A part's title, kept with its first row (and, above the first part, the label kept with both). */
+        private fun partTitle(name: String): Piece {
+            val layout = layout(name, p.partTitle, CONTENT_W)
+            return Piece(PART_TITLE_TOP + layout.height + PART_TITLE_BOTTOM, keepWithNext = true) { canvas, left, top ->
+                draw(canvas, layout, left, top + PART_TITLE_TOP)
+            }
+        }
+
+        /**
+         * A numbered row: the number in the same column and colour as the method's step numbers. In a part it is
+         * indented by [PART_INDENT], with a line at the content's left edge that joins the part's other rows.
+         */
+        private fun ingredient(number: Int, row: SheetRow, last: Boolean, inPart: Boolean = false): Piece {
+            val indent = if (inPart) PART_INDENT else 0f
+            val width = CONTENT_W - indent
             val digits = layout("$number", p.number, NUMBER_W)
             val amountWidth = if (row.amount.isEmpty()) 0f else min(ceil(p.amount.measureText(row.amount)), MAX_AMOUNT_W)
             val amount = row.amount.takeIf { it.isNotEmpty() }?.let { layout(it, p.amount, amountWidth, Layout.Alignment.ALIGN_OPPOSITE) }
-            val name = layout(row.name, p.body, CONTENT_W - NUMBER_W - amountWidth - if (amount != null) AMOUNT_GAP else 0f)
+            val name = layout(row.name, p.body, width - NUMBER_W - amountWidth - if (amount != null) AMOUNT_GAP else 0f)
             // Line the number's baseline up with the first line of the name.
             val nudge = (name.getLineBaseline(0) - digits.getLineBaseline(0)).toFloat()
             val height = ROW_PAD + max(max(name.height, amount?.height ?: 0).toFloat(), digits.height + nudge) + ROW_PAD
             return Piece(height) { canvas, left, top ->
-                draw(canvas, digits, left, top + ROW_PAD + nudge)
-                draw(canvas, name, left + NUMBER_W, top + ROW_PAD)
+                if (inPart) canvas.drawRect(left, top, left + PART_LINE_W, top + height, p.partLine)
+                val x = left + indent
+                draw(canvas, digits, x, top + ROW_PAD + nudge)
+                draw(canvas, name, x + NUMBER_W, top + ROW_PAD)
                 amount?.let { draw(canvas, it, left + CONTENT_W - amountWidth, top + ROW_PAD) }
-                if (!last) canvas.drawLine(left, top + height, left + CONTENT_W, top + height, p.softRule)
+                if (!last) canvas.drawLine(x, top + height, left + CONTENT_W, top + height, p.softRule)
             }
         }
 
@@ -273,6 +300,10 @@ class RecipePdfWriter(private val context: Context, private val accent: () -> Ac
         const val AMOUNT_GAP = 16f
         const val MAX_AMOUNT_W = 200f
         const val NUMBER_W = 28f
+        const val PART_INDENT = 10f
+        const val PART_LINE_W = 1.5f
+        const val PART_TITLE_TOP = 12f
+        const val PART_TITLE_BOTTOM = 4f
         const val STEP_GAP = 10f
         const val LINE_SPACING = 1.15f
         const val INK = 0xFF151515.toInt()

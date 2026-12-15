@@ -11,8 +11,6 @@ data class ImportAnswer(
     val servings: Int = 0,
     val steps: List<String> = emptyList(),
     val notes: String = "",
-    val hasHeadings: Boolean = false,
-    val ingredientLines: List<String> = emptyList(),
     val ingredients: List<AnswerIngredient> = emptyList(),
 )
 
@@ -25,4 +23,5 @@ data class AnswerIngredient(
     val unit: String = "",
     val prep: List<String> = emptyList(),
     val extra: String = "",
+    val part: String = "",
 )

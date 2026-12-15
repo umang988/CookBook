@@ -1,6 +1,7 @@
 """Gives meal, course and main-ingredient labels to the 15 recipes on the owner's phone (the 14 samples and their
 own Paneer Butter Masala). Veg or non-veg is left alone: the app works it out from the ingredients. A recipe that
-already has any label is skipped, so nothing the owner picked is overwritten. Everything else is copied as it is.
+already has any label, or is in the recycle bin, is skipped, so nothing the owner picked is overwritten. Everything
+else is copied as it is.
 
 Needs a backup made by version 0.2.14 or later (backup format 6): an older app would drop the labels on restore.
 Restore replaces everything on the phone, so always start from a fresh backup made on the phone.
@@ -33,9 +34,11 @@ LABELS = {
     "gajar ka halwa": ([], ["dessert"], []),
 }
 
-labelled, skipped, unknown = [], [], []
+labelled, skipped, unknown, binned = [], [], [], []
 for rec in data["recipes"]:
     key = rec["name"].strip().lower()
+    if rec.get("deletedAt") is not None:  # in the recycle bin: the owner put it there, leave it as it is
+        binned.append(rec["name"]); continue
     if key not in LABELS:
         unknown.append(rec["name"]); continue
     if rec.get("meals") or rec.get("courses") or rec.get("mainIngredients") or rec.get("diet"):
@@ -54,4 +57,5 @@ with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as z:
 print(f"labelled ({len(labelled)}): {', '.join(labelled) or '-'}")
 if skipped: print(f"already labelled, left alone: {', '.join(skipped)}")
 if unknown: print(f"not in the list, left alone: {', '.join(unknown)}")
+if binned: print(f"in the recycle bin, left alone: {', '.join(binned)}")
 print(f"ok: {len(data['recipes'])} recipes -> {dst}")

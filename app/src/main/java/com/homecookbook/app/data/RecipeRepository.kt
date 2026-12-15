@@ -83,6 +83,7 @@ class RecipeRepository(private val db: AppDatabase, private val clock: () -> Lon
                         actual = amountOf(line.actualQty, line.actualUnit),
                         note = line.note,
                         nonVeg = line.nonVeg(),
+                        part = line.part,
                     )
                 },
                 steps = steps.map { it.text },
@@ -155,6 +156,7 @@ class RecipeRepository(private val db: AppDatabase, private val clock: () -> Lon
                     actualQty = line.actual.qty,
                     actualUnit = line.actual.unit?.code,
                     note = line.note,
+                    part = line.part,
                 ),
             )
             dao.insertLineStates(line.states.mapIndexed { p, state -> RecipeIngredientStateEntity(lineId, p, state.id) })
@@ -201,6 +203,7 @@ class RecipeRepository(private val db: AppDatabase, private val clock: () -> Lon
                 states = line.states,
                 planned = line.planned,
                 nonVeg = option?.nonVeg ?: NonVegIngredients.isNonVeg(entity.category, entity.builtInKey),
+                part = line.part,
             )
         }
         val recipeId = save(

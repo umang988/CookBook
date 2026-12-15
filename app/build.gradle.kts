@@ -14,8 +14,8 @@ android {
         applicationId = "com.homecookbook.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 18
-        versionName = "0.2.16"
+        versionCode = 19
+        versionName = "0.2.17"
     }
 
     buildTypes {

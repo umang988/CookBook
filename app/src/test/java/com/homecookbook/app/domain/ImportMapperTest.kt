@@ -88,14 +88,35 @@ class ImportMapperTest {
     }
 
     @Test
-    fun `headings put the whole list in the block`() {
-        val all = listOf("For the dough:", "2 cups maida", "For the topping:", "1 tbsp sugar")
-        val draft = map(
-            ing(AnswerIngredient(written = "2 cups maida", name = "maida", quantity = 2.0, unit = "cup")).copy(
-                hasHeadings = true, ingredientLines = all,
-            ),
-        )
-        assertEquals((listOf(ImportMapper.NOTES_HEADING) + all.map { "• $it" }).joinToString("\n"), draft.notes)
+    fun `parts come from the answer, cleaned`() {
+        val sixty = "a".repeat(60)
+        val parts = listOf("", "For the sauce:", "  pizza  dough ", sixty)
+        val draft = map(ing(*parts.map { AnswerIngredient(written = "1 cup sugar", name = "sugar", quantity = 1.0, unit = "cup", part = it) }.toTypedArray()))
+        assertEquals(listOf("", "Sauce", "Pizza dough", "A" + "a".repeat(39)), draft.lines.map { it.part })
+    }
+
+    private fun partsOf(vararg parts: String) =
+        map(ing(*parts.map { AnswerIngredient(written = "1 cup sugar", name = "sugar", quantity = 1.0, unit = "cup", part = it) }.toTypedArray()))
+            .lines.map { it.part }
+
+    @Test
+    fun `a line with no part after a heading stays under that heading`() {
+        // Each line's part is the nearest heading above it; lines before the first heading have none.
+        assertEquals(listOf("", "Sauce", "Sauce", "Dough", "Dough"), partsOf("", "Sauce", "", "Dough", ""))
+    }
+
+    @Test
+    fun `a heading in capitals reads as a sentence`() {
+        assertEquals(listOf("Sauce", "Pizza dough", "Gravy", "BBQ sauce"), partsOf("  SAUCE ", "PIZZA DOUGH", "FOR THE GRAVY:", "BBQ sauce"))
+    }
+
+    @Test
+    fun `headings no longer copy the whole list into notes`() {
+        val clean = AnswerIngredient(written = "2 cups maida", name = "maida", quantity = 2.0, unit = "cup", part = "Dough")
+        assertEquals("", map(ing(clean)).notes)
+        val odd = AnswerIngredient(written = "2-3 limes", name = "limes", quantity = 2.0, unit = "pcs", part = "Topping", extra = "2-3")
+        val notes = map(ing(clean, odd)).notes
+        assertEquals("${ImportMapper.NOTES_HEADING}\n• 2-3 limes", notes)
     }
 
     @Test
@@ -175,17 +196,6 @@ class ImportMapperTest {
         }
         val plainLine = mapPlain(AnswerIngredient(written = "2 green chillies", name = "green chillies", quantity = 2.0, unit = "pcs"))
         assertEquals("", plainLine.notes)
-    }
-
-    @Test
-    fun `headings without ingredient lines fall back to the listed lines`() {
-        val answer = ImportAnswer(
-            found = true, name = "X", hasHeadings = true, ingredientLines = listOf(" ", ""),
-            ingredients = listOf(AnswerIngredient(written = "2-3 limes", name = "limes", quantity = 2.0, unit = "pcs")),
-        )
-        assertTrue(ImportMapper.map(answer, plain, states).notes.contains("• 2-3 limes"))
-        val noLines = answer.copy(ingredientLines = emptyList())
-        assertTrue(ImportMapper.map(noLines, plain, states).notes.contains("• 2-3 limes"))
     }
 
     @Test

@@ -21,7 +21,7 @@ object ImportPrompt {
         appendLine("steps has one entry per numbered step or paragraph, in order.")
         appendLine("notes holds everything else worth keeping: yield, pan or tin size, tips, storage.")
         appendLine("servings is a whole number, or 0 when unclear.")
-        appendLine("hasHeadings says whether the ingredient list has headings such as \"For the dough:\". ingredientLines is the ingredient list exactly as written, including any headings.")
+        appendLine("part is the heading this ingredient line sits under, as its short name (\"For the dough:\" gives \"Dough\"), or \"\" when the line is under no heading. The list's own title (such as \"Ingredients\") is not a heading.")
         if (reworded) {
             appendLine("Write the description and the steps in your own words, but keep every amount, temperature, time and ingredient. Keep the file's language; do not translate.")
         }
@@ -53,8 +53,6 @@ object ImportPrompt {
             "servings" to type("integer"),
             "steps" to strings(),
             "notes" to type("string"),
-            "hasHeadings" to type("boolean"),
-            "ingredientLines" to strings(),
             "ingredients" to buildJsonObject {
                 put("type", "array")
                 put(
@@ -68,6 +66,7 @@ object ImportPrompt {
                             "unit" to type("string"),
                             "prep" to strings(),
                             "extra" to type("string"),
+                            "part" to type("string"),
                         ),
                     ),
                 )

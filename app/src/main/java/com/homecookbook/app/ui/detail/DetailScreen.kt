@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -69,6 +70,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -78,6 +80,7 @@ import com.homecookbook.app.data.RecipeSharer
 import com.homecookbook.app.domain.Amount
 import com.homecookbook.app.domain.DefaultUnits
 import com.homecookbook.app.domain.IngredientLine
+import com.homecookbook.app.domain.IngredientParts
 import com.homecookbook.app.domain.MeasureUnit
 import com.homecookbook.app.domain.QuantityText
 import com.homecookbook.app.domain.Recipe
@@ -97,6 +100,7 @@ import com.homecookbook.app.ui.components.GreenButton
 import com.homecookbook.app.ui.components.RecipeImage
 import com.homecookbook.app.ui.components.SectionHeader
 import com.homecookbook.app.ui.components.isSideways
+import com.homecookbook.app.ui.components.partLine
 import com.homecookbook.app.ui.theme.extra
 import java.io.File
 
@@ -260,8 +264,16 @@ private fun LazyListScope.recipeText(
                 }
             }
         }
-        itemsIndexed(recipe.ingredients) { index, line ->
-            IngredientRow(line, last = index == recipe.ingredients.lastIndex, onClick = onIngredient?.let { { it(index) } })
+        for (run in IngredientParts.runs(recipe.ingredients.map { it.part })) {
+            val inPart = run.part.isNotBlank()
+            if (inPart) item { PartTitle(run.part) }
+            // The tap keeps the line's index in the whole list, not in its part.
+            items(run.indices.toList()) { index ->
+                IngredientRow(
+                    recipe.ingredients[index], last = index == run.indices.last, inPart = inPart,
+                    onClick = onIngredient?.let { { it(index) } },
+                )
+            }
         }
     }
     if (recipe.steps.isNotEmpty()) {
@@ -486,8 +498,20 @@ private fun OverlayButton(
 }
 
 @Composable
-private fun IngredientRow(line: IngredientLine, last: Boolean, onClick: (() -> Unit)?) {
-    Column(Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).padding(horizontal = 20.dp)) {
+private fun PartTitle(name: String) {
+    Text(
+        name,
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 6.dp).semantics { heading() },
+    )
+}
+
+/** In a part ([inPart]) the row has the part's line at the margin, and [partLine] adds the start padding itself. */
+@Composable
+private fun IngredientRow(line: IngredientLine, last: Boolean, inPart: Boolean, onClick: (() -> Unit)?) {
+    val padding = if (inPart) Modifier.partLine().padding(end = 20.dp) else Modifier.padding(horizontal = 20.dp)
+    Column(Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).then(padding)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 11.dp)) {
             Column(Modifier.weight(1f)) {
                 Text(line.ingredientName, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium))

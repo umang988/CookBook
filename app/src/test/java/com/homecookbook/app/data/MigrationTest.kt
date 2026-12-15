@@ -121,4 +121,18 @@ class MigrationTest {
             db.close()
         }
     }
+
+    @Test fun `version 7 database opens with no parts`() = runBlocking {
+        val file = createDatabase(7)
+        SQLiteDatabase.openOrCreateDatabase(file, null).use { db ->
+            db.execSQL("INSERT INTO ingredients (id, name, aliases, category, builtInKey, hidden, addedByImport) VALUES (1, 'Potato', '', NULL, NULL, 0, 0)")
+            db.execSQL("INSERT INTO recipe_ingredients (id, recipeId, position, ingredientId, plannedQty, plannedUnit, actualQty, actualUnit, note) VALUES (1, 1, 0, 1, 2.0, 'PIECE', NULL, NULL, '')")
+        }
+        val db = AppDatabase.open(context, DB_NAME)
+        try {
+            assertEquals("", RecipeRepository(db).observeRecipe(1).first()!!.ingredients.single().part)
+        } finally {
+            db.close()
+        }
+    }
 }

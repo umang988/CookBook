@@ -122,4 +122,40 @@ class RecipePdfWriterTest {
         val middle = drawn[0].getPixel(297, 48 + 150)
         assertTrue("expected the red photo, got #${Integer.toHexString(middle)}", Color.red(middle) > 150 && Color.green(middle) < 80)
     }
+
+    private fun Bitmap.columnHas(argb: Long, from: Int, to: Int, top: Int, bottom: Int): Boolean {
+        val want = argb.toInt()
+        return (from until to).any { x ->
+            (top until bottom).any { y ->
+                val p = getPixel(x, y)
+                abs(Color.red(p) - Color.red(want)) <= 12 && abs(Color.green(p) - Color.green(want)) <= 12 && abs(Color.blue(p) - Color.blue(want)) <= 12
+            }
+        }
+    }
+
+    /** Whether the 3 px column at the content's left edge has [argb] anywhere between [top] and [bottom]. */
+    private fun Bitmap.edgeHas(argb: Long, top: Int, bottom: Int): Boolean {
+        val want = argb.toInt()
+        return (48..50).any { x ->
+            (top until bottom).any { y ->
+                val p = getPixel(x, y)
+                abs(Color.red(p) - Color.red(want)) <= 12 && abs(Color.green(p) - Color.green(want)) <= 12 && abs(Color.blue(p) - Color.blue(want)) <= 12
+            }
+        }
+    }
+
+    @Test fun `a part draws its title and a line in the accent`() {
+        val withParts = sheet(rows = 4, steps = 0).let { s ->
+            s.copy(ingredients = s.ingredients.mapIndexed { i, row -> row.copy(part = if (i < 2) "Sauce" else "Dough") })
+        }
+        val drawn = pages(withParts)
+        assertEquals(1, drawn.size)
+        // Well inside the ingredients: the header, description and stats take about 140 pt from the top margin.
+        assertTrue("no part line at the left edge", drawn[0].edgeHas(Accent.GREEN.lightSaved, top = 230, bottom = 330))
+        // The title is the darker `light`. Columns 51-56 pt hold only the title's first letters: the line ends at 49.5
+        // and the row numbers start at 58, so a title painted lightSaved would leave nothing here.
+        assertTrue("the part title is not in the accent's light colour", drawn[0].columnHas(Accent.GREEN.light, from = 51, to = 57, top = 150, bottom = 330))
+        val plain = pages(sheet(rows = 4, steps = 0))[0]
+        assertFalse("a sheet without parts has a part line", plain.edgeHas(Accent.GREEN.lightSaved, top = 230, bottom = 330))
+    }
 }

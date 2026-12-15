@@ -41,8 +41,8 @@ class ImportSaveTest {
     @After fun tearDown() = db.close()
 
     private fun draft(vararg lines: ImportLine) = ImportDraft("Cake", "", 4, listOf("Mix."), "", lines.toList())
-    private fun line(target: IngredientTarget, states: List<PrepStateRef> = emptyList(), qty: Double = 1.0) =
-        ImportLine(target, states, Amount(qty, MeasureUnit.CUP))
+    private fun line(target: IngredientTarget, states: List<PrepStateRef> = emptyList(), qty: Double = 1.0, part: String = "") =
+        ImportLine(target, states, Amount(qty, MeasureUnit.CUP), part)
     private fun new(name: String) = IngredientTarget.New(name)
 
     private suspend fun rows() = db.backupDao().ingredients()
@@ -60,6 +60,18 @@ class ImportSaveTest {
         assertTrue(row("Kirsch").single().addedByImport)
         assertFalse(row("Sugar").single().addedByImport)
         assertEquals(listOf("Kirsch"), saved.newIngredients)
+    }
+
+    @Test fun `an imported recipe keeps its parts`() = runBlocking {
+        val saved = recipes.saveImport(
+            draft(
+                line(new("Flour"), part = "Dough"),
+                line(IngredientTarget.Existing(sugar), part = "Dough"),
+                line(new("Tomato"), part = "Sauce"),
+                line(new("Salt")),
+            ),
+        )
+        assertEquals(listOf("Dough", "Dough", "Sauce", ""), recipes.observeRecipe(saved.recipeId).first()!!.ingredients.map { it.part })
     }
 
     @Test fun `import reuses own and repeated names`() = runBlocking {

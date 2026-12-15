@@ -11,8 +11,11 @@ import com.homecookbook.app.domain.Amount
 import com.homecookbook.app.domain.Course
 import com.homecookbook.app.domain.Diet
 import com.homecookbook.app.domain.DefaultUnits
+import com.homecookbook.app.domain.EmptyPart
 import com.homecookbook.app.domain.HintIngredient
 import com.homecookbook.app.domain.IngredientLine
+import com.homecookbook.app.domain.IngredientParts
+import com.homecookbook.app.domain.IngredientRow
 import com.homecookbook.app.domain.IngredientOption
 import com.homecookbook.app.domain.IngredientIndex
 import com.homecookbook.app.domain.MainIngredients
@@ -57,6 +60,8 @@ data class EditorDraft(
     val weightUnit: MeasureUnit = MeasureUnit.GRAM,
     val photos: List<String> = emptyList(),
     val ingredients: List<IngredientLine> = emptyList(),
+    /** Part titles that have no ingredient yet. Editor-only: never saved, so not part of [hasContent]. */
+    val emptyParts: List<EmptyPart> = emptyList(),
     val steps: List<String> = emptyList(),
     val notes: String = "",
     val videoUrl: String = "",
@@ -97,6 +102,9 @@ data class PickerState(
         text.isNotBlank() && unit?.takesQuantity != false && QuantityText.parse(text) == null
 }
 
+/** The open part sheet: [row] null is a new part; [partAbove] is the title above [row], if any. */
+data class PartSheet(val row: Int?, val name: String, val lineCount: Int, val partAbove: String?)
+
 data class IngredientChip(val option: IngredientOption, val added: Boolean)
 
 data class EditorUiState(
@@ -106,6 +114,7 @@ data class EditorUiState(
     val draft: EditorDraft = EditorDraft(),
     val saveStatus: SaveStatus = SaveStatus.IDLE,
     val picker: PickerState? = null,
+    val partSheet: PartSheet? = null,
     /** The prep states the open sheet's ingredient offers. */
     val pickerOptionStates: List<PrepStateRef> = emptyList(),
     val search: String = "",
@@ -141,6 +150,7 @@ private data class Session(
     val savedVersion: Int = 0,
     val savedId: Long? = null,
     val picker: PickerState? = null,
+    val partSheet: PartSheet? = null,
     val search: String = "",
     val focusStep: Int? = null,
     val busy: Boolean = false,
@@ -298,7 +308,49 @@ class EditorViewModel(
     // --- ingredients page
 
     fun onSearch(text: String) = session.update { it.copy(search = text) }
-    fun moveIngredient(from: Int, to: Int) = edit { it.copy(ingredients = it.ingredients.moved(from, to)) }
+
+    /** Changes the ingredients as the editor lists them (part titles and lines), then stores the result. */
+    private fun editRows(change: (List<IngredientRow>) -> List<IngredientRow>) = edit { d ->
+        val (lines, empty) = IngredientParts.fromRows(change(IngredientParts.rows(d.ingredients, d.emptyParts)))
+        d.copy(ingredients = lines, emptyParts = empty)
+    }
+
+    /** Positions are rows; a part title never moves. */
+    fun moveRow(from: Int, to: Int) = editRows { rows ->
+        if (rows.getOrNull(from) is IngredientRow.Line) rows.moved(from, to) else rows
+    }
+
+    fun openNewPart() = session.update { it.copy(partSheet = PartSheet(null, "", 0, null)) }
+
+    fun openPart(row: Int) {
+        val d = session.value.draft
+        val rows = IngredientParts.rows(d.ingredients, d.emptyParts)
+        val title = rows.getOrNull(row) as? IngredientRow.Title ?: return
+        val lineCount = rows.drop(row + 1).takeWhile { it is IngredientRow.Line }.size
+        val above = rows.take(row).filterIsInstance<IngredientRow.Title>().lastOrNull()?.part
+        session.update { it.copy(partSheet = PartSheet(row, title.part, lineCount, above)) }
+    }
+
+    /** A new part goes after the last row; renaming changes the title, so all its lines follow. A blank name does nothing. */
+    fun savePart(name: String) {
+        val sheet = session.value.partSheet ?: return
+        val clean = IngredientParts.cleanName(name) ?: return
+        editRows { rows ->
+            if (sheet.row == null) rows + IngredientRow.Title(clean, empty = true)
+            else rows.mapIndexed { i, r -> if (i == sheet.row && r is IngredientRow.Title) IngredientRow.Title(clean) else r }
+        }
+        closePartSheet()
+    }
+
+    /** Takes away only the title; its lines join the part above (or have none). */
+    fun removePart() {
+        val sheet = session.value.partSheet ?: return
+        val row = sheet.row ?: return
+        editRows { rows -> rows.filterIndexed { i, r -> !(i == row && r is IngredientRow.Title) } }
+        closePartSheet()
+    }
+
+    fun closePartSheet() = session.update { it.copy(partSheet = null) }
 
     fun openPicker(option: IngredientOption) {
         val planned = DefaultUnits.planned(option.category)
@@ -389,15 +441,12 @@ class EditorViewModel(
             note = existing?.note.orEmpty(),
             nonVeg = picker.nonVeg,
         )
-        edit { d ->
-            val index = picker.editingIndex
-            d.copy(
-                ingredients = if (index != null && index in d.ingredients.indices) {
-                    d.ingredients.mapIndexed { i, old -> if (i == index) line else old }
-                } else {
-                    d.ingredients + line
-                },
-            )
+        val index = picker.editingIndex
+        if (index != null && index in session.value.draft.ingredients.indices) {
+            edit { d -> d.copy(ingredients = d.ingredients.mapIndexed { i, old -> if (i == index) line.copy(part = old.part) else old }) }
+        } else {
+            // A new line goes last, so it takes the last title's part.
+            editRows { rows -> rows + IngredientRow.Line(rows.size, line) }
         }
         if (picker.editingIndex == null) viewModelScope.launch { ingredients.adopt(picker.ingredientId) }
         session.update { it.copy(picker = null, search = "") }
@@ -405,7 +454,7 @@ class EditorViewModel(
 
     fun removePickedLine() {
         val index = session.value.picker?.editingIndex ?: return
-        edit { d -> d.copy(ingredients = d.ingredients.filterIndexed { i, _ -> i != index }) }
+        editRows { rows -> rows.filterNot { it is IngredientRow.Line && it.index == index } }
         session.update { it.copy(picker = null) }
     }
 
@@ -438,7 +487,7 @@ class EditorViewModel(
     fun goTo(page: EditorPage) {
         session.update { s ->
             val steps = if (page == EditorPage.METHOD && s.draft.steps.isEmpty()) listOf("") else s.draft.steps
-            s.copy(page = page, picker = null, draft = s.draft.copy(steps = steps))
+            s.copy(page = page, picker = null, partSheet = null, draft = s.draft.copy(steps = steps))
         }
         flush()
     }
@@ -517,6 +566,7 @@ class EditorViewModel(
                 else -> SaveStatus.IDLE
             },
             picker = s.picker,
+            partSheet = s.partSheet,
             pickerOptionStates = s.picker?.let { byId[it.ingredientId]?.states }.orEmpty(),
             search = s.search,
             chips = shown.take(SEARCH_CHIPS).map { IngredientChip(it, it.id in added) },

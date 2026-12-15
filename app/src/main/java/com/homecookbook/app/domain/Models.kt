@@ -25,6 +25,8 @@ data class IngredientLine(
     val note: String = "",
     /** The ingredient makes the recipe non-veg; filled in when the line is read or picked, never stored. */
     val nonVeg: Boolean = false,
+    /** The part of the recipe this line belongs to ("Dough", "Sauce"); empty when the recipe has no parts. */
+    val part: String = "",
 ) {
     val stateText: String get() = states.joinToString(", ") { it.name }
     val display: AmountDisplay get() = AmountDisplay.of(planned, actual)
